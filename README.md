@@ -31,7 +31,7 @@ Double-click `run_local.bat` or run:
 ```powershell
 .\run_local.ps1
 ```
-This automatically boots both the FastAPI backend (port 8000) and Next.js frontend (port 3000) in separate terminals with hot reload.
+This automatically boots both the FastAPI backend (port 8000) and Next.js frontend (port 3000) in separate terminals with a local SQLite database.
 
 ### Option B: Docker Compose
 ```bash
@@ -42,14 +42,6 @@ cp .env.example .env
 docker compose up --build
 ```
 ```
-
-Services will be available at:
-- **Web Application (Next.js)**: [http://localhost:3000](http://localhost:3000)
-- **REST API (FastAPI Docs)**: [http://localhost:8000/docs](http://localhost:8000/docs)
-- **Dev Email Outbox**: [http://localhost:8000/dev/outbox](http://localhost:8000/dev/outbox)
-- **PostgreSQL + PostGIS**: `localhost:5432`
-
----
 
 ## 4. Running Locally Without Docker
 
@@ -78,7 +70,6 @@ uvicorn app.main:app --reload --port 8000
 cd frontend
 npm install
 npm run dev
-# Accessible at http://localhost:3000
 ```
 
 ---
