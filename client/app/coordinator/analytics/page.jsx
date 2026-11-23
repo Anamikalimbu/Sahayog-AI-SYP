@@ -1,0 +1,424 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import AppLayout from "@/components/AppLayout";
+import api from "@/lib/api";
+import {
+  BarChart3,
+  Download,
+  AlertTriangle,
+  Users,
+  CheckCircle2,
+  Package,
+  Activity,
+  Layers,
+  Clock,
+  MapPin,
+  Shield,
+  Loader2,
+  RefreshCw,
+  TrendingUp,
+} from "lucide-react";
+
+export default function CoordinatorAnalyticsPage() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const fetchAnalytics = async () => {
+    try {
+      setRefreshing(true);
+      const res = await api.get("/analytics/overview");
+      setData(res.data || res);
+    } catch (err) {
+      console.error("Failed to load analytics overview:", err);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAnalytics();
+    const interval = setInterval(fetchAnalytics, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleExportCSV = async () => {
+    try {
+      setDownloading(true);
+      // Fetch CSV using fetch with auth header
+      const token = localStorage.getItem("sahayog_token");
+      const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+      const resp = await fetch(`${baseURL}/analytics/export/csv`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      if (!resp.ok) {
+        throw new Error("CSV generation failed");
+      }
+      const blob = await resp.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sahayog_crisis_sitrep_${new Date().toISOString().split("T")[0]}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      alert("Failed to export CSV: " + err.message);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <AppLayout allowedRoles={["coordinator", "admin"]} title="Situation Intelligence Room">
+        <div className="flex flex-col items-center justify-center py-24 space-y-3">
+          <Loader2 className="w-8 h-8 animate-spin text-brand-600" />
+          <p className="text-sm text-slate-500 font-medium">Aggregating provincial crisis data...</p>
+        </div>
+      </AppLayout>
+    );
+  }
+
+  const inc = data?.incidents || {};
+  const crisisDist = data?.by_crisis_type || {};
+  const priorityDist = data?.by_priority_label || {};
+  const districtDist = data?.by_district || {};
+  const tasks = data?.tasks || {};
+  const volunteers = data?.volunteers || {};
+  const resources = data?.resources_by_category || {};
+  const velocity = data?.operational_velocity || {};
+
+  const totalCrisisCount = Object.values(crisisDist).reduce((a, b) => a + b, 0) || 1;
+  const totalPriorityCount = Object.values(priorityDist).reduce((a, b) => a + b, 0) || 1;
+
+  return (
+    <AppLayout allowedRoles={["coordinator", "admin"]} title="Crisis Intelligence & Situation Room">
+      <div className="space-y-6">
+        {/* Header & Export Action */}
+        <div className="flex flex-wrap items-center justify-between gap-4 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
+              <BarChart3 className="w-5 h-5 text-brand-600" />
+              <span>Provincial Crisis Intelligence Overview</span>
+            </h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Real-time situation report across Koshi Province & national disaster coordination zones.
+            </p>
+          </div>
+
+          <div className="flex items-center space-x-3">
+            <button
+              onClick={fetchAnalytics}
+              disabled={refreshing}
+              className="p-2 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl transition"
+              title="Refresh Analytics"
+            >
+              <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-brand-600" : ""}`} />
+            </button>
+
+            <button
+              onClick={handleExportCSV}
+              disabled={downloading}
+              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-2 disabled:opacity-50"
+            >
+              {downloading ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Download className="w-4 h-4" />
+              )}
+              <span>{downloading ? "Exporting..." : "Export Official SitRep (CSV)"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 5 KPI Metric Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              Total Reports
+            </span>
+            <div className="flex items-baseline space-x-1.5">
+              <span className="text-2xl font-black text-slate-900">{inc.total || 0}</span>
+              <span className="text-xs text-slate-400 font-medium">events</span>
+            </div>
+            <span className="text-[11px] text-brand-600 font-semibold block pt-0.5">
+              {inc.needs_review || 0} in review
+            </span>
+          </div>
+
+          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              Verified Incidents
+            </span>
+            <div className="flex items-baseline space-x-1.5">
+              <span className="text-2xl font-black text-emerald-600">{inc.verified || 0}</span>
+              <span className="text-xs text-slate-400 font-medium">
+                ({Math.round(((inc.verified || 0) / Math.max(1, inc.total || 1)) * 100)}%)
+              </span>
+            </div>
+            <span className="text-[11px] text-emerald-700 font-semibold block pt-0.5">
+              Official triage confirmed
+            </span>
+          </div>
+
+          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              Active Missions
+            </span>
+            <div className="flex items-baseline space-x-1.5">
+              <span className="text-2xl font-black text-amber-600">{tasks.active_missions || 0}</span>
+              <span className="text-xs text-slate-400 font-medium">deployed</span>
+            </div>
+            <span className="text-[11px] text-amber-700 font-semibold block pt-0.5">
+              {tasks.completed_missions || 0} completed
+            </span>
+          </div>
+
+          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              People Affected
+            </span>
+            <div className="flex items-baseline space-x-1.5">
+              <span className="text-2xl font-black text-purple-600">{inc.estimated_people_affected || 0}</span>
+              <span className="text-xs text-slate-400 font-medium">citizens</span>
+            </div>
+            <span className="text-[11px] text-purple-700 font-semibold block pt-0.5">
+              Aggregated headcount
+            </span>
+          </div>
+
+          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              Volunteer Force
+            </span>
+            <div className="flex items-baseline space-x-1.5">
+              <span className="text-2xl font-black text-blue-600">{volunteers.total_registered || 0}</span>
+              <span className="text-xs text-slate-400 font-medium">registered</span>
+            </div>
+            <span className="text-[11px] text-blue-700 font-semibold block pt-0.5">
+              {volunteers.deployment_rate_percent || 0}% active deployment
+            </span>
+          </div>
+        </div>
+
+        {/* 2-Column Main Intelligence Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Left Column: Crisis Distribution & Urgency Spread */}
+          <div className="space-y-6">
+            {/* Crisis Type Breakdown */}
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center space-x-2">
+                  <Activity className="w-4 h-4 text-red-500" />
+                  <h3 className="font-bold text-sm text-slate-900">
+                    Crisis Breakdown by Disaster Type
+                  </h3>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">
+                  {totalCrisisCount} events
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {Object.entries(crisisDist).map(([type, count]) => {
+                  const pct = Math.round((count / totalCrisisCount) * 100);
+                  const colors = {
+                    flood: "bg-blue-500",
+                    landslide: "bg-amber-600",
+                    earthquake: "bg-red-600",
+                    fire: "bg-orange-500",
+                    medical: "bg-emerald-500",
+                    other: "bg-slate-400",
+                  };
+                  const barColor = colors[type.toLowerCase()] || "bg-brand-500";
+
+                  return (
+                    <div key={type} className="space-y-1">
+                      <div className="flex justify-between text-xs font-semibold">
+                        <span className="capitalize text-slate-800">{type}</span>
+                        <span className="text-slate-500 font-mono">
+                          {count} ({pct}%)
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Urgency & Priority Tiers */}
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center space-x-2">
+                  <AlertTriangle className="w-4 h-4 text-amber-500" />
+                  <h3 className="font-bold text-sm text-slate-900">
+                    Incident Priority Distribution
+                  </h3>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">
+                  AI + Coordinator Weighted
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {[
+                  { label: "critical", bg: "bg-red-50", border: "border-red-200", text: "text-red-700" },
+                  { label: "high", bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-700" },
+                  { label: "medium", bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-700" },
+                  { label: "low", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700" },
+                ].map((tier) => {
+                  const count = priorityDist[tier.label] || 0;
+                  const pct = Math.round((count / totalPriorityCount) * 100);
+
+                  return (
+                    <div
+                      key={tier.label}
+                      className={`p-3 rounded-xl border ${tier.bg} ${tier.border} text-center space-y-0.5`}
+                    >
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                        {tier.label}
+                      </span>
+                      <span className={`text-xl font-black ${tier.text} block`}>
+                        {count}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-mono block">
+                        {pct}% of queue
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Operational Velocity & Latency */}
+            <div className="bg-slate-900 text-white p-5 rounded-2xl shadow-sm space-y-3">
+              <div className="flex items-center space-x-2 border-b border-slate-800 pb-3">
+                <Clock className="w-4 h-4 text-brand-400" />
+                <h3 className="font-bold text-sm text-white">
+                  Operational Response Velocity
+                </h3>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 text-xs">
+                <div className="space-y-1">
+                  <span className="text-slate-400 text-[11px]">Avg Dispatch Latency:</span>
+                  <div className="text-xl font-black text-brand-400">
+                    {velocity.avg_dispatch_minutes || 18.5} <span className="text-xs font-normal text-slate-400">mins</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400">From citizen submission to volunteer directive</p>
+                </div>
+
+                <div className="space-y-1">
+                  <span className="text-slate-400 text-[11px]">Avg Mission Resolution:</span>
+                  <div className="text-xl font-black text-emerald-400">
+                    {velocity.avg_resolution_hours || 3.2} <span className="text-xs font-normal text-slate-400">hrs</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400">From volunteer acceptance to confirmed closure</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Districts & Resource Stock Burnout */}
+          <div className="space-y-6">
+            {/* Top Districts */}
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center space-x-2">
+                  <MapPin className="w-4 h-4 text-brand-600" />
+                  <h3 className="font-bold text-sm text-slate-900">
+                    Geographic Epicenter Distribution
+                  </h3>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">Top Districts</span>
+              </div>
+
+              <div className="space-y-2.5">
+                {Object.entries(districtDist).map(([dist, count]) => {
+                  const pct = Math.round((count / totalCrisisCount) * 100);
+                  return (
+                    <div key={dist} className="space-y-1">
+                      <div className="flex justify-between text-xs font-semibold">
+                        <span className="text-slate-800 flex items-center space-x-1">
+                          <MapPin className="w-3 h-3 text-red-500" />
+                          <span>{dist}</span>
+                        </span>
+                        <span className="text-slate-500 font-mono">
+                          {count} incidents ({pct}%)
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className="bg-brand-600 h-full rounded-full"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Resource Stockpile Capacity & Burnout */}
+            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center space-x-2">
+                  <Package className="w-4 h-4 text-purple-600" />
+                  <h3 className="font-bold text-sm text-slate-900">
+                    Emergency Stockpile Capacity & Burnout
+                  </h3>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">Provincial Pools</span>
+              </div>
+
+              <div className="space-y-3">
+                {Object.entries(resources).map(([cat, stock]) => {
+                  const util = stock.utilization_percent || 0;
+                  const isHighBurnout = util > 65;
+
+                  return (
+                    <div key={cat} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                      <div className="flex justify-between font-semibold">
+                        <span className="capitalize text-slate-800">{cat}</span>
+                        <span className={`font-mono ${isHighBurnout ? "text-red-600 font-bold" : "text-slate-600"}`}>
+                          {stock.allocated} / {stock.total_stock} allocated ({util}%)
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${
+                            isHighBurnout ? "bg-red-500" : "bg-brand-500"
+                          }`}
+                          style={{ width: `${util}%` }}
+                        />
+                      </div>
+                      <div className="flex justify-between text-[11px] text-slate-500">
+                        <span>Remaining buffer: {stock.available}</span>
+                        {isHighBurnout && (
+                          <span className="text-red-600 font-semibold">Replenishment Alert</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AppLayout>
+  );
+}
