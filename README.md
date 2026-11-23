@@ -1,123 +1,161 @@
-# Sahayog AI (AI-Assisted Community Crisis Intelligence)
+# Sahayog AI (AI Assisted Community Crisis Intelligence)
 
-## 1. System Overview
-
-Sahayog AI is a community crisis coordination platform designed for disaster response in Nepal (floods in the Terai/Koshi basin, landslides along mountain corridors, earthquakes, and urban fires).
-
-### Core Principles
-- **Human in the Loop**: AI assists coordinators with report structuring, confidence scoring, and duplicate detection; AI never auto-verifies or auto-dispatches.
-- **Explainable Decisions**: Prioritisation and task matches expose explicit reasoning and confidence metrics.
-- **Official Responders Complement**: *In an emergency, call local emergency services first (Nepal Police 100, Fire 101, Ambulance 102). Sahayog AI supports community coordination; it does not replace official emergency services.*
-- **Strict Role-Based Access Control**: Minimal personal data exposure, double-submit CSRF, argon2id hashing, and an append-only audit trail.
+> **Crisis response coordination platform for Nepal.**
+> Second Year Project (SYP) at Itahari International College (LMU).
 
 ---
 
-## 2. Technology Stack
+## 1. Important Public Safety Disclaimer
 
-| Layer | Technology | Details |
-|---|---|---|
-| **Frontend** | **Next.js 14 (App Router) + React (JSX)** | JavaScript only (no TypeScript), Tailwind CSS, PWA, bilingual i18n (EN/NE), Leaflet mapping |
-| **Backend** | **Python FastAPI REST API** | Versioned `/api/v1`, Pydantic v2 schemas, SQLAlchemy 2.x + Alembic, async, SlowAPI rate limiting |
-| **Database** | **PostgreSQL + PostGIS** | Geospatial index (`geography(Point,4326)`), PostGIS proximity queries. Local SQLite fallback for non-containerized host dev |
-| **Auth** | **JWT + Rotating Refresh Tokens** | httpOnly SameSite=Lax cookies, argon2id password hashing, CSRF double-submit, RBAC matrix |
-| **Audit** | **Append-only Audit Log** | Sanitized metadata (passwords, tokens, and secrets strictly redacted) |
+> [!IMPORTANT]
+> **In an emergency, call local emergency services first.**
+> Sahayog AI supports crisis coordination; **it does not replace official emergency responders.**
+> - **Nepal Police:** `100`
+> - **Fire Service (Damkal):** `101`
+> - **Emergency Ambulance:** `102`
 
 ---
 
-## 3. Quickstart
+## 2. Core Principles
+- **Human in the Loop:** AI assists; it never auto-verifies, auto-merges or auto-dispatches. Coordinators confirm all verifications, duplicate merges, and resource allocations.
+- **Explainable:** Every AI output displays confidence metrics; every priority score shows its underlying weights and contributing factors.
+- **PostgreSQL + PostGIS:** Native indexed geospatial queries (`geography(Point, 4326)`), transactional resource allocation, and full append-only audit trail.
+- **Resilient & Offline-First:** Runs without an LLM API key using deterministic heuristics/mock data, and functions on mobile devices with an offline report queue.
 
-### Option A: One-Click Local Launcher (Windows)
-Double-click `run_local.bat` or run:
-```powershell
-.\run_local.ps1
-```
-This automatically boots both the FastAPI backend (port 8000) and Next.js frontend (port 3000) in separate terminals with a local SQLite database.
+---
 
-### Option B: Docker Compose
+## 3. Demo Credentials
+
+The database comes pre-seeded with the following demo accounts:
+
+| Role | Email | Password | Description |
+|---|---|---|---|
+| **System Admin** | `admin@sahayog.test` | `Admin123!` | Full user management, volunteer approvals, system settings |
+| **Crisis Coordinator** | `coordinator@sahayog.test` | `Coordinator123!` | Verification, duplicate merge, task assignment, priority queue |
+| **Field Volunteer** | `volunteer@sahayog.test` | `Volunteer123!` | Approved responder, task progress updates, evidence uploads |
+| **Pending Volunteer** | `pending_volunteer@sahayog.test` | `Volunteer123!` | Under review; demonstrates admin approval gate |
+| **Citizen Reporter** | `citizen@sahayog.test` | `Citizen123!` | Distress reporting, status tracking (`SG-xxxx`), localized alerts |
+
+---
+
+## 4. Quick Start (Single Command via Docker Compose)
+
 ```bash
-# 1. Copy environment variables
+# Clone and enter the directory
+git clone https://github.com/your-org/sahayog-ai.git
+cd sahayog-ai
+
+# Copy environment variables
 cp .env.example .env
 
-# 2. Start all services
+# Start all services (Database + Backend API + Frontend)
 docker compose up --build
 ```
-```
 
-## 4. Running Locally Without Docker
+- **Frontend Web Application:** [http://localhost:3000](http://localhost:3000)
+- **FastAPI Documentation (Swagger UI):** [http://localhost:8000/docs](http://localhost:8000/docs)
+- **API Health Check:** [http://localhost:8000/health](http://localhost:8000/health)
 
-### Prerequisites
-- Python 3.12+ (or 3.14)
-- Node.js 18+ and npm
+---
 
-### Backend Setup
+## 5. Local Development Setup (Without Docker)
+
+### Backend (Python 3.12+):
 ```bash
-# In workspace root:
-cd backend
-python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
+cd server
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-alembic upgrade head
+
+# Run migrations and seed data
 python -m app.seed.seed
-uvicorn app.main:app --reload --port 8000
+
+# Run tests
+pytest -v
+
+# Start FastAPI server
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### Frontend Setup
+### Frontend (Next.js 14, JavaScript JSX):
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
 ```
 
 ---
 
-## 5. Seed Demo Accounts
+## 6. Architecture & Implementation Decisions
 
-The database seeds automatically on first launch with idempotent test accounts:
-
-| Role | Name | Email | Password | Status | Notes |
-|---|---|---|---|---|---|
-| **Admin** | Anamika Limbu | `admin@sahayog.test` | `SahayogAdmin2026!` | Active / Approved | System Administrator |
-| **Coordinator** | Anamika Limbu | `coordinator@sahayog.test` | `CoordinatorPass2026!` | Active / Approved | DRRM Crisis Coordinator |
-| **Volunteer** | Anamika Limbu | `volunteer@sahayog.test` | `VolunteerPass2026!` | Active / Approved | Field responder with skills |
-| **Volunteer (Pending)**| Anamika Limbu | `volunteer.pending@sahayog.test` | `PendingPass2026!` | Active / Pending | Awaiting admin approval |
-| **Citizen** | Anamika Limbu | `citizen@sahayog.test` | `CitizenPass2026!` | Active | Community reporter |
-| **Deactivated** | Anamika Limbu | `deactivated@sahayog.test` | `Deactivated2026!` | Inactive | Deactivated state demo |
-| **Locked** | Anamika Limbu | `locked@sahayog.test` | `LockedUser2026!` | Locked | 5 failed attempts lockout demo |
-
-> ⚠️ **Notice**: Passwords shown above are for demonstration and grading only. In production deployments, change all passwords and set secure 32+ character secrets in `.env`.
+See [`docs/ARCHITECTURE.md`](file:///c:/Users/anami/OneDrive/Desktop/Sahayog%20AI%20SYP/docs/ARCHITECTURE.md), [`docs/DECISIONS.md`](file:///c:/Users/anami/OneDrive/Desktop/Sahayog%20AI%20SYP/docs/DECISIONS.md), and [`docs/LANDING_DECISIONS.md`](file:///c:/Users/anami/OneDrive/Desktop/Sahayog%20AI%20SYP/docs/LANDING_DECISIONS.md) for detailed architectural documentation:
+- **ADR-001:** PostgreSQL 16 + PostGIS over MongoDB (spatial querying, ACID transactions for resource allocations, relational integrity).
+- **ADR-002:** Frontend in pure JavaScript (`.jsx` / `.js`) with Zod runtime schemas and JSDoc `@typedef` type contracts instead of TypeScript.
+- **ADR-003:** Self-registration restricted to Citizen and Volunteer roles only; Volunteers require admin approval; Coordinators/Admins provisioned by Admin.
+- **ADR-004:** Dual authentication transport: HTTP-only secure cookies + Bearer token support with Argon2id password hashing and sliding refresh tokens.
+- **ADR-005:** Dual-language internationalization (English & authentic Nepali translations).
+- **ADR-LP-001:** Dedicated `#about` section detailing Nepal's crisis vulnerabilities and Human-in-the-Loop guarantee.
+- **ADR-LP-002:** Public contact feedback form with honeypot bot trap and IP rate limiting.
+- **ADR-LP-003:** Accessible "View as list" alternative alongside Leaflet crisis map (WCAG 2.1 AA).
+- **ADR-LP-004:** ~500m grid coordinate snapping on public incident maps to prevent PII/location leakage.
+- **ADR-LP-005:** 100% offline fallback data (`frontend/lib/fallbackData.js`) ensuring the landing page never crashes during connectivity outages.
 
 ---
 
-## 6. Official Emergency Dispatch Numbers
+## 7. Public Landing Page & Emergency Information
 
-- **Nepal Police**: `100`
-- **Fire Brigade (दमकल)**: `101`
-- **Ambulance Service**: `102`
-- **Traffic Police**: `103`
-- **Armed Police Force (APF)**: `1114`
+- **Live Landing Page:** [http://localhost:3000/](http://localhost:3000/)
+- **About Sahayog AI:** [http://localhost:3000/about](http://localhost:3000/about)
+- **Privacy Policy:** [http://localhost:3000/privacy](http://localhost:3000/privacy)
+- **Active Crisis Bulletins:** [http://localhost:3000/alerts](http://localhost:3000/alerts)
+- **Forgot Password Recovery:** [http://localhost:3000/forgot-password](http://localhost:3000/forgot-password)
+- **Nepal Emergency Hotlines (Verified):**
+  - **Nepal Police:** `100`
+  - **Fire Service (Damkal):** `101`
+  - **Emergency Ambulance:** `102`
 
-> ⚠️ Always confirm local dispatch channels before field deployment in disaster zones.
+### Role Portals & Add-On Modules:
+- **Citizen Portal:**
+  - Dashboard: `/citizen`
+  - Report Crisis: `/citizen/report`
+  - My Reports: `/citizen/reports`
+  - Track Status: `/citizen/track`
+  - Community Safety Alerts: `/citizen/alerts`
+  - Community Relief Resources & Shelters: `/citizen/resources`
+  - Notifications & Profile: `/citizen/notifications`, `/citizen/profile`
+- **Field Volunteer Portal:**
+  - Task Directives: `/volunteer`
+  - Interactive Task Map: `/volunteer/map`
+  - Mission History: `/volunteer/history`
+  - Notifications & Profile: `/volunteer/notifications`, `/volunteer/profile`
+- **Coordinator Portal:**
+  - Situation Room: `/coordinator`
+  - Incident Intelligence Hub: `/coordinator/incidents`
+  - Incident Triage Inspector: `/coordinator/incidents/[id]`
+  - Task Dispatch: `/coordinator/tasks`
+  - Resource Staging: `/coordinator/resources`
+  - Analytics & Settings: `/coordinator/analytics`, `/coordinator/settings`
+- **Admin Portal:**
+  - Administration Overview: `/admin`
+  - Master Incident Reports Oversight: `/admin/reports`
+  - User & Volunteer Management: `/admin/users`
+  - Department Management: `/admin/departments`
+  - System Engine & AI Settings: `/admin/settings`
+  - Immutable Audit Logs: `/admin/audit`
+  - Security Notifications & Profile: `/admin/notifications`, `/admin/profile`
+
+- **Public API Endpoints:**
+  - `GET /api/v1/public/stats` (Active incidents, resolved count, resource totals)
+  - `GET /api/v1/public/map` (Anonymized GeoJSON FeatureCollection with ~500m snapping)
+  - `GET /api/v1/public/alerts` (Active emergency warnings & bulletins)
+  - `GET /api/v1/public/safety-tips` (Earthquake, flood, landslide safety checklists)
+  - `GET /api/v1/public/emergency-contacts` (Official national hotlines)
+  - `POST /api/v1/public/contact` (Citizen inquiries & feedback)
 
 ---
 
-## 7. Testing
+## 8. REST API Documentation & Evaluation
 
-### Run Backend Test Suite
-```bash
-python -m pytest backend/tests -v
-```
-Checks:
-- Health and status endpoints
-- Public stats aggregation
-- Public map GeoJSON coordinates fuzzing & privacy protection (no personal data)
-- Emergency contacts and bilingual safety checklists (English & Nepali)
-- Contact form submission, rate limiting, and honeypot spam protection
-- Password policy and Argon2id verification
-- Access token claims and expiration
-- CSRF double-submit token verification
-- Audit log metadata sanitization
-- RBAC permissions matrix consistency across all 4 roles
+- **Complete API Reference:** [`docs/API.md`](file:///c:/Users/anami/OneDrive/Desktop/Sahayog%20AI%20SYP/docs/API.md)
+- **Evaluation Harness & Benchmarks:** Run `python eval/evaluate.py` to evaluate bilingual NLP extraction accuracy, mathematical scoring monotonicity, and spatial duplicate clustering. Results saved to `eval/results.json`.
+- **Pytest Test Suite:** Run `pytest` to execute all 31 automated backend integration tests.
