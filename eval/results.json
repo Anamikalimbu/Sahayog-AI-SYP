@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-18T20:30:52Z",
+  "platform": "Sahayog AI v1.0",
+  "nlp_extraction": {
+    "total_test_cases": 5,
+    "crisis_classification_accuracy": 100.0,
+    "needs_extraction_recall": 75.0,
+    "vulnerable_demographics_recall": 100.0,
+    "low_confidence_flagging_accuracy": 100.0,
+    "latency_ms_per_doc": 0.0
+  },
+  "priority_scoring": {
+    "monotonicity_verified": true,
+    "vulnerability_weighting_verified": true,
+    "human_verification_boost_verified": true,
+    "boundary_constraints_verified": true,
+    "deterministic_math_valid": true
+  },
+  "duplicate_detection": {
+    "haversine_accuracy_meters": 73.1,
+    "text_similarity_overlap": 35.2,
+    "combined_match_score": 58.2,
+    "true_positive_detection": true,
+    "false_positive_resistance": true,
+    "spatial_clustering_valid": true
+  },
+  "system_status": "EXCELLENT - DEMO & DEFENSE READY"
+}

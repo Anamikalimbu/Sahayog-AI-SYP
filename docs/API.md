@@ -1,0 +1,112 @@
+# Sahayog AI — REST API Documentation (`/api/v1`)
+
+Sahayog AI exposes a structured RESTful API developed with FastAPI, Pydantic v2 schemas, and SQLAlchemy 2.x async ORM.
+
+## Base URL
+- Local Development: `http://localhost:8000/api/v1`
+- Interactive OpenAPI Docs: `http://localhost:8000/docs`
+- Redoc Reference: `http://localhost:8000/redoc`
+
+---
+
+## 1. Authentication & Session Management (`/auth`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/auth/register` | Public | Citizen and volunteer registration (Argon2id hashed) |
+| `POST` | `/auth/login` | Public | Issues access token + sets `httpOnly` refresh cookie |
+| `POST` | `/auth/refresh` | Cookie / Bearer | Sliding session refresh |
+| `POST` | `/auth/logout` | Authenticated | Clears cookies and revokes active token |
+| `GET` | `/auth/me` | Authenticated | Current user profile, role, and department metadata |
+
+---
+
+## 2. Crisis Incidents & Intelligence (`/incidents`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/incidents` | Authenticated | Submits report with client UUID idempotency & background AI |
+| `GET` | `/incidents` | Authenticated | Paginated incident list (Role-filtered: Citizen vs Coordinator) |
+| `GET` | `/incidents/map` | Public | Lightweight map pins (`id`, `lat`, `lon`, `priority_label`, `score`) |
+| `GET` | `/incidents/track/{public_id}` | Public | Citizen lookup by human-readable `SG-xxxx` code |
+| `GET` | `/incidents/duplicates/candidates` | Coordinator | Spatial radius (<1km) & trigram text similarity candidate pairs |
+| `POST` | `/incidents/{primary_id}/merge/{dup_id}` | Coordinator | Executes coordinator-verified merge with audit trail |
+| `POST` | `/incidents/{id}/reprocess-ai` | Coordinator | Re-triggers bilingual NLP extraction & scoring pipeline |
+| `GET` | `/incidents/{id}/recommendations` | Coordinator | Rule-based ranked volunteer & staging resource recommendations |
+| `GET` | `/incidents/{id}` | Authenticated | Full incident inspection & explainable factor breakdown |
+| `PATCH` | `/incidents/{id}` | Coordinator | Edits incident fields, notes, and priority override |
+| `POST` | `/incidents/{id}/verify` | Coordinator | Confirms verification (+10 verification factor boost) |
+| `POST` | `/incidents/{id}/reject` | Coordinator | Marks incident rejected/invalid (0 score boost) |
+
+---
+
+## 3. Mission Tasks & Field Directives (`/tasks`)
+
+Governed by a strict finite state machine (`VALID_TASK_TRANSITIONS`):  
+`assigned` ➔ `accepted` ➔ `on_the_way` ➔ `in_progress` ➔ `completed` ➔ `confirmed`
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/tasks` | Coordinator | Dispatches mission, decrements resource stock transactionally |
+| `GET` | `/tasks` | Authenticated | Filterable mission task registry |
+| `GET` | `/tasks/{id}` | Authenticated | Mission details with evidence and resource allocations |
+| `POST` | `/tasks/{id}/accept` | Volunteer | Volunteer commits to assigned mission |
+| `POST` | `/tasks/{id}/reject` | Volunteer | Rejects task, automatically restores reserved resource inventory |
+| `POST` | `/tasks/{id}/progress` | Volunteer | Transitions status (`on_the_way`, `in_progress`) |
+| `POST` | `/tasks/{id}/evidence` | Volunteer | Uploads photo/text evidence (`TaskEvidence`) |
+| `POST` | `/tasks/{id}/complete` | Volunteer | Submits mission for coordinator confirmation |
+| `POST` | `/tasks/{id}/confirm` | Coordinator | Officially confirms resolution and marks terminal status |
+| `POST` | `/tasks/{id}/cancel` | Coordinator | Cancels mission, transactionally restores allocated resources |
+
+---
+
+## 4. Resource Pool & Staging Hub (`/resources`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/resources` | Authenticated | Filter by category, location, and low stock status |
+| `POST` | `/resources` | Coordinator | Registers new resource pool or supply stockpile |
+| `GET` | `/resources/{id}` | Authenticated | Specific resource pool inspection |
+| `PATCH` | `/resources/{id}` | Coordinator | Updates stock levels, allocation thresholds, or coordinates |
+| `DELETE` | `/resources/{id}` | Coordinator | Soft-deactivates resource pool |
+
+---
+
+## 5. Volunteer Force Readiness (`/volunteers`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/volunteers` | Coordinator | Lists approved volunteers with GPS locus and skill tags |
+| `GET` | `/volunteers/me` | Volunteer | Fetches current volunteer profile and standby toggle |
+| `PATCH` | `/volunteers/me` | Volunteer | Updates skills, vehicle type, GPS, or `is_available` flag |
+| `GET` | `/volunteers/{user_id}`| Coordinator | Inspects single volunteer profile |
+
+---
+
+## 6. Multi-Channel Notifications (`/notifications`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/notifications` | Authenticated | User notification feed |
+| `GET` | `/notifications/unread-count` | Authenticated | Badge counter for unread alerts |
+| `POST` | `/notifications/{id}/read` | Authenticated | Marks single notification as read |
+| `POST` | `/notifications/read-all` | Authenticated | Marks entire inbox as read |
+| `POST` | `/notifications/subscribe` | Authenticated | Registers Web Push VAPID browser subscription |
+| `POST` | `/notifications/test` | Authenticated | Fires multi-channel test notification |
+
+---
+
+## 7. Append-Only Tamper-Evident Audit Ledger (`/audit`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/audit` | Admin Only | Full audit log query with actor, action, and before/after diffs |
+
+---
+
+## 8. Situation Analytics & SitRep Export (`/analytics`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/analytics/overview` | Coordinator | Aggregated KPIs, crisis type, district, and velocity metrics |
+| `GET` | `/analytics/export/csv` | Coordinator | Streams official CSV crisis situation report download |

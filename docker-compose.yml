@@ -4,15 +4,15 @@ services:
     container_name: sahayog_db
     restart: unless-stopped
     environment:
-      POSTGRES_USER: sahayog
-      POSTGRES_PASSWORD: sahayog_dev_password
-      POSTGRES_DB: sahayog
+      POSTGRES_USER: ${POSTGRES_USER:-sahayog_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sahayog_secure_password}
+      POSTGRES_DB: ${POSTGRES_DB:-sahayog_db}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sahayog -d sahayog"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sahayog_user} -d ${POSTGRES_DB:-sahayog_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -23,24 +23,35 @@ services:
       dockerfile: Dockerfile
     container_name: sahayog_api
     restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DEBUG: ${DEBUG:-true}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://sahayog_user:sahayog_secure_password@db:5432/sahayog_db}
+      JWT_SECRET: ${JWT_SECRET:-super_secret_jwt_key_sahayog_ai_development_2026_demo_only}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      AI_MODE: ${AI_MODE:-demo}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.60}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-AVz0F-6t8q-Gf7bZ-x_6U3dJ2uY8z-XyV9u1bC4a_8E}
+      VAPID_CLAIMS_EMAIL: ${VAPID_CLAIMS_EMAIL:-admin@sahayog.test}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - upload_data:/app/uploads
     command: >
       sh -c "alembic upgrade head &&
              python -m app.seed.seed &&
              uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
-    environment:
-      - DATABASE_URL=postgresql+asyncpg://sahayog:sahayog_dev_password@db:5432/sahayog
-      - DATABASE_URL_SYNC=postgresql://sahayog:sahayog_dev_password@db:5432/sahayog
-      - ENVIRONMENT=development
-      - FRONTEND_URL=http://localhost:3000
-    env_file:
-      - .env
-    volumes:
-      - ./backend:/app
-    ports:
-      - "8000:8000"
-    depends_on:
-      db:
-        condition: service_healthy
 
   web:
     build:
@@ -48,17 +59,18 @@ services:
       dockerfile: Dockerfile
     container_name: sahayog_web
     restart: unless-stopped
+    depends_on:
+      - api
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
-      - NODE_ENV=development
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
+      NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${NEXT_PUBLIC_VAPID_PUBLIC_KEY:-BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U}
+    ports:
+      - "3000:3000"
     volumes:
       - ./frontend:/app
       - /app/node_modules
       - /app/.next
-    ports:
-      - "3000:3000"
-    depends_on:
-      - api
 
 volumes:
   postgres_data:
+  upload_data:
