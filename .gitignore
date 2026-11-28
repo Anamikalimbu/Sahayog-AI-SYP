@@ -5,7 +5,9 @@ __pycache__/
 *.so
 .Python
 env/
-.venv/
+.venv*/
+server/test_sahayog.db
+test_sahayog.db
 build/
 develop-eggs/
 dist/
