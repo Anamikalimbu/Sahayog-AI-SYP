@@ -13,7 +13,6 @@ import {
   Truck,
   Droplet,
   Utensils,
-  FirstAid,
   Home,
   Wrench,
   Users,
@@ -23,7 +22,17 @@ import {
   Loader2,
   X,
   Edit2,
+  Sparkles,
+  Send,
+  ArrowRight,
+  TrendingUp,
+  ShieldAlert,
+  Flame,
+  CheckCircle2,
+  Activity,
+  BarChart3,
 } from "lucide-react";
+import Link from "next/link";
 
 const CATEGORIES = [
   { id: "all", label: "All Resources", icon: Package },
@@ -42,11 +51,29 @@ export default function CoordinatorResourcesPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [lowStockOnly, setLowStockOnly] = useState(false);
+  const [activeTab, setActiveTab] = useState("ai_priority"); // "ai_priority", "inventory", "gap_analysis"
+
+  // AI Prioritization state
+  const [aiPrioritization, setAiPrioritization] = useState({
+    prioritized_allocations: [],
+    demand_summary: [],
+    total_active_incidents: 0,
+    critical_allocations_count: 0,
+  });
+  const [aiLoading, setAiLoading] = useState(true);
 
   // Modals state
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [selectedResource, setSelectedResource] = useState(null);
+
+  // Allocate modal state
+  const [showAllocateModal, setShowAllocateModal] = useState(false);
+  const [allocationTarget, setAllocationTarget] = useState(null);
+  const [allocateQty, setAllocateQty] = useState(1);
+  const [allocateNotes, setAllocateNotes] = useState("");
+  const [allocating, setAllocating] = useState(false);
+  const [actionToast, setActionToast] = useState("");
 
   // Form states
   const [formSubmitting, setFormSubmitting] = useState(false);
@@ -102,6 +129,27 @@ export default function CoordinatorResourcesPage() {
     }
   };
 
+  const fetchAiPrioritization = async () => {
+    try {
+      setAiLoading(true);
+      const res = await api.get("/resources/prioritization");
+      setAiPrioritization(res || {
+        prioritized_allocations: [],
+        demand_summary: [],
+        total_active_incidents: 0,
+        critical_allocations_count: 0,
+      });
+    } catch (err) {
+      console.error("Failed to fetch AI prioritization:", err);
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchAiPrioritization();
+  }, []);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchResources();
@@ -124,6 +172,7 @@ export default function CoordinatorResourcesPage() {
       const createdItem = res.data || res;
       setShowAddModal(false);
       setResources((prev) => [createdItem, ...prev]);
+      fetchAiPrioritization();
       setNewResource({
         name: "",
         resource_type: "water",
@@ -158,10 +207,49 @@ export default function CoordinatorResourcesPage() {
       setResources((prev) =>
         prev.map((r) => (r.id === selectedResource.id ? updatedItem : r))
       );
+      fetchAiPrioritization();
     } catch (err) {
       alert("Failed to update stock: " + (err.response?.data?.detail || err.message));
     } finally {
       setFormSubmitting(false);
+    }
+  };
+
+  const openAllocateModal = (item) => {
+    setAllocationTarget(item);
+    setAllocateQty(item.suggested_dispatch_quantity || 1);
+    setAllocateNotes("");
+    setShowAllocateModal(true);
+  };
+
+  const handleConfirmAllocation = async (e) => {
+    e.preventDefault();
+    if (!allocationTarget) return;
+
+    setAllocating(true);
+    try {
+      const resourceId = allocationTarget.resource_id;
+      const incidentId = allocationTarget.incident_id;
+      const res = await api.post(`/resources/${resourceId}/allocate`, {
+        incident_id: incidentId,
+        quantity: parseFloat(allocateQty),
+        notes: allocateNotes.trim() || undefined,
+      });
+
+      const updated = res.data || res;
+      setResources((prev) =>
+        prev.map((r) => (r.id === resourceId ? updated : r))
+      );
+      setShowAllocateModal(false);
+      setActionToast(
+        `Successfully allocated ${allocateQty} ${allocationTarget.resource_unit || "units"} of ${allocationTarget.resource_name} to incident ${allocationTarget.public_id}!`
+      );
+      setTimeout(() => setActionToast(""), 5000);
+      fetchAiPrioritization();
+    } catch (err) {
+      alert("Allocation failed: " + (err.message || "Unknown error"));
+    } finally {
+      setAllocating(false);
     }
   };
 
@@ -171,278 +259,718 @@ export default function CoordinatorResourcesPage() {
   const totalAvailable = resources.reduce((acc, r) => acc + (r.available_quantity || 0), 0);
   const totalAllocated = resources.reduce((acc, r) => acc + (r.allocated_quantity || 0), 0);
 
+  // Find priority match for individual resource items in inventory table
+  const getResourceAiPriorityTag = (resourceId) => {
+    const match = aiPrioritization.prioritized_allocations?.find(
+      (a) => a.resource_id === resourceId
+    );
+    return match || null;
+  };
+
   return (
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Resource Pool & Staging">
       <div className="space-y-6">
         {/* Header with Title and Add Button */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
-                <Package className="w-5 h-5" />
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+                <Package className="w-6 h-6" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-slate-800">
-                  Crisis Resource Pool & Staging Hub
-                </h1>
-                <p className="text-xs text-slate-500">
-                  Manage emergency supply inventories, vehicles, equipment, and medical allocations
+                <div className="flex items-center space-x-2">
+                  <h1 className="text-xl font-black text-slate-900 tracking-tight">
+                    Crisis Resource Pool & Staging Hub
+                  </h1>
+                  <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-xs font-bold border border-brand-200">
+                    AI Prioritized
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  AI-assisted supply triage, deficit forecasting, and rapid crisis staging
                 </p>
               </div>
             </div>
           </div>
 
-          <button
-            onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold shadow-sm transition shrink-0"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Add New Resource</span>
-          </button>
+          <div className="flex items-center space-x-2">
+            <button
+              onClick={() => fetchAiPrioritization()}
+              disabled={aiLoading}
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition"
+              title="Refresh AI Prioritization Matrix"
+            >
+              <Sparkles className={`w-3.5 h-3.5 text-brand-600 ${aiLoading ? "animate-spin" : ""}`} />
+              <span>Refresh AI Triage</span>
+            </button>
+
+            <button
+              onClick={() => setShowAddModal(true)}
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-xs transition shrink-0"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add New Resource</span>
+            </button>
+          </div>
         </div>
 
-        {/* Inventory KPI Summary Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Total Cataloged
-            </p>
-            <p className="text-2xl font-bold text-slate-800 mt-1">{totalItems}</p>
-            <span className="text-[11px] text-slate-400">Tracked items</span>
-          </div>
-
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Available Units
-            </p>
-            <p className="text-2xl font-bold text-emerald-600 mt-1">
-              {Math.round(totalAvailable).toLocaleString()}
-            </p>
-            <span className="text-[11px] text-emerald-600/80 font-medium">Ready for dispatch</span>
-          </div>
-
-          <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              Currently Allocated
-            </p>
-            <p className="text-2xl font-bold text-blue-600 mt-1">
-              {Math.round(totalAllocated).toLocaleString()}
-            </p>
-            <span className="text-[11px] text-blue-600/80 font-medium">Committed to missions</span>
-          </div>
-
-          <div
-            className={`p-4 rounded-xl border shadow-sm ${
-              lowStockCount > 0
-                ? "bg-red-50/50 border-red-200 text-red-900"
-                : "bg-white border-slate-200 text-slate-800"
-            }`}
-          >
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Low Stock Alerts
-              </p>
-              {lowStockCount > 0 && <AlertTriangle className="w-4 h-4 text-red-600" />}
+        {actionToast && (
+          <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-bold flex items-center justify-between shadow-2xs animate-in slide-in-from-top">
+            <div className="flex items-center space-x-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>{actionToast}</span>
             </div>
-            <p
-              className={`text-2xl font-bold mt-1 ${
-                lowStockCount > 0 ? "text-red-600" : "text-slate-800"
+            <button onClick={() => setActionToast("")} className="text-emerald-700 font-bold ml-2">
+              &times;
+            </button>
+          </div>
+        )}
+
+        {/* Top AI Urgency Overview Banner */}
+        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+          <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+            <div>
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold mb-2 backdrop-blur-md">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <span>AI Dispatch Prioritization Active</span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black tracking-tight">
+                Crisis Supply Triage & Prioritized Allocation
+              </h2>
+              <p className="text-xs text-slate-300 mt-1 max-w-2xl">
+                Evaluating {aiPrioritization.total_active_incidents} active incidents across Koshi Basin.
+                Resources are prioritized by casualty density, immediate life-safety needs, and depot transit time.
+              </p>
+            </div>
+
+            <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
+              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <div className="text-2xl font-black text-rose-400 font-mono">
+                  {aiPrioritization.critical_allocations_count}
+                </div>
+                <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                  Critical Demands
+                </div>
+              </div>
+
+              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <div className="text-2xl font-black text-emerald-400 font-mono">
+                  {Math.round(totalAvailable).toLocaleString()}
+                </div>
+                <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                  Available Units
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation View Switcher */}
+          <div className="mt-6 pt-4 border-t border-white/10 flex items-center space-x-2 text-xs font-bold">
+            <button
+              onClick={() => setActiveTab("ai_priority")}
+              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+                activeTab === "ai_priority"
+                  ? "bg-white text-slate-900 shadow-md"
+                  : "bg-white/5 text-slate-300 hover:bg-white/10"
               }`}
             >
-              {lowStockCount}
-            </p>
-            <span className="text-[11px] text-slate-500">Below threshold</span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span>AI Prioritized Demands ({aiPrioritization.prioritized_allocations?.length || 0})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("inventory")}
+              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+                activeTab === "inventory"
+                  ? "bg-white text-slate-900 shadow-md"
+                  : "bg-white/5 text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              <Package className="w-3.5 h-3.5" />
+              <span>Staging Pool Inventory ({totalItems})</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("gap_analysis")}
+              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+                activeTab === "gap_analysis"
+                  ? "bg-white text-slate-900 shadow-md"
+                  : "bg-white/5 text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5 text-sky-400" />
+              <span>Supply vs Demand Gaps</span>
+            </button>
           </div>
         </div>
 
-        {/* Filters & Category Pills */}
-        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            {/* Search Bar */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search resources by name, location, or provider..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
-              />
+        {/* TAB 1: AI Prioritized Demands View */}
+        {activeTab === "ai_priority" && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-extrabold text-sm text-slate-900">
+                  Top Urgency Crisis Allocations
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Ranked by AI triage score based on incident severity, vulnerable populations, and depot proximity.
+                </p>
+              </div>
             </div>
 
-            {/* Low Stock Filter Checkbox */}
-            <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
-              <input
-                type="checkbox"
-                checked={lowStockOnly}
-                onChange={(e) => setLowStockOnly(e.target.checked)}
-                className="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500"
-              />
-              <span>Show Low Stock Items Only</span>
-            </label>
-          </div>
+            {aiLoading ? (
+              <div className="p-12 text-center text-slate-400 bg-white rounded-3xl border border-slate-200">
+                <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-600" />
+                <p className="text-sm font-semibold">Analyzing active incidents and supply inventory...</p>
+              </div>
+            ) : aiPrioritization.prioritized_allocations.length === 0 ? (
+              <div className="p-12 text-center text-slate-400 bg-white rounded-3xl border border-slate-200">
+                <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-emerald-500" />
+                <p className="text-sm font-bold text-slate-800">No Pending Emergency Demands</p>
+                <p className="text-xs text-slate-400 mt-1">
+                  All active incident needs have either been allocated or no high-priority shortages exist.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {aiPrioritization.prioritized_allocations.map((item, idx) => {
+                  const isCritical = item.urgency_label === "CRITICAL";
+                  const isHigh = item.urgency_label === "HIGH";
 
-          {/* Category Pills */}
-          <div className="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-thin">
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              const isSelected = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
-                    isSelected
-                      ? "bg-brand-600 text-white shadow-sm"
-                      : "bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200"
+                  return (
+                    <div
+                      key={`${item.incident_id}-${item.resource_id}-${idx}`}
+                      className={`bg-white rounded-3xl p-5 border shadow-sm transition hover:shadow-md flex flex-col justify-between ${
+                        isCritical
+                          ? "border-red-200 ring-1 ring-red-400/20"
+                          : isHigh
+                          ? "border-amber-200"
+                          : "border-slate-200"
+                      }`}
+                    >
+                      <div>
+                        {/* Header: Urgency Score & Public ID */}
+                        <div className="flex items-center justify-between mb-2.5">
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                              isCritical
+                                ? "bg-red-50 text-red-700 border border-red-200"
+                                : isHigh
+                                ? "bg-amber-50 text-amber-700 border border-amber-200"
+                                : "bg-blue-50 text-blue-700"
+                            }`}
+                          >
+                            {item.urgency_label} • {item.urgency_score} pts
+                          </span>
+
+                          <Link
+                            href={`/coordinator/incidents/${item.incident_id}`}
+                            className="font-mono font-bold text-xs text-brand-600 hover:underline"
+                          >
+                            {item.public_id}
+                          </Link>
+                        </div>
+
+                        {/* Incident Title & Locus */}
+                        <h4 className="font-bold text-sm text-slate-900 line-clamp-1">
+                          {item.incident_title}
+                        </h4>
+                        <div className="flex items-center space-x-1.5 text-xs text-slate-500 mt-1">
+                          <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                          <span className="truncate">{item.incident_location}</span>
+                        </div>
+
+                        {/* Supply Matching Box */}
+                        <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                          <div className="flex justify-between items-center text-xs">
+                            <span className="text-slate-500 font-medium">Needed Resource:</span>
+                            <span className="font-extrabold text-slate-900">{item.resource_name}</span>
+                          </div>
+
+                          <div className="flex justify-between items-center text-xs">
+                            <span className="text-slate-500 font-medium">Fulfills Need:</span>
+                            <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 font-bold uppercase text-[10px]">
+                              {item.immediate_need}
+                            </span>
+                          </div>
+
+                          <div className="flex justify-between items-center text-xs">
+                            <span className="text-slate-500 font-medium">Depot Transit:</span>
+                            <span className="font-mono font-bold text-slate-700">{item.distance_km} km</span>
+                          </div>
+
+                          <div className="flex justify-between items-center text-xs pt-1 border-t border-slate-200">
+                            <span className="text-slate-600 font-medium">Suggested Dispatch:</span>
+                            <span className="font-mono font-black text-brand-700">
+                              {item.suggested_dispatch_quantity} {item.resource_unit}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Explainable AI Rationale */}
+                        <div className="mt-3 text-[11px] text-slate-600 bg-amber-50/60 p-2.5 rounded-xl border border-amber-200/60 leading-relaxed">
+                          <span className="font-bold text-amber-900">AI Priority Rationale: </span>
+                          {item.ai_rationale}
+                        </div>
+                      </div>
+
+                      {/* Action Button */}
+                      <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span className="text-[11px] text-slate-400 font-mono">
+                          Available: {item.available_quantity} {item.resource_unit}
+                        </span>
+
+                        <button
+                          onClick={() => openAllocateModal(item)}
+                          className="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold transition shadow-xs flex items-center space-x-1"
+                        >
+                          <Send className="w-3 h-3" />
+                          <span>Dispatch Units</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 2: Inventory Staging Pool (Existing Table + AI Priority Badges) */}
+        {activeTab === "inventory" && (
+          <div className="space-y-4">
+            {/* KPI Summary Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  Total Cataloged
+                </p>
+                <p className="text-2xl font-bold text-slate-800 mt-1">{totalItems}</p>
+                <span className="text-[11px] text-slate-400">Tracked items</span>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  Available Units
+                </p>
+                <p className="text-2xl font-bold text-emerald-600 mt-1">
+                  {Math.round(totalAvailable).toLocaleString()}
+                </p>
+                <span className="text-[11px] text-emerald-600/80 font-medium">Ready for dispatch</span>
+              </div>
+
+              <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  Currently Allocated
+                </p>
+                <p className="text-2xl font-bold text-blue-600 mt-1">
+                  {Math.round(totalAllocated).toLocaleString()}
+                </p>
+                <span className="text-[11px] text-blue-600/80 font-medium">Committed to missions</span>
+              </div>
+
+              <div
+                className={`p-4 rounded-2xl border shadow-sm ${
+                  lowStockCount > 0
+                    ? "bg-red-50/50 border-red-200 text-red-900"
+                    : "bg-white border-slate-200 text-slate-800"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Low Stock Alerts
+                  </p>
+                  {lowStockCount > 0 && <AlertTriangle className="w-4 h-4 text-red-600" />}
+                </div>
+                <p
+                  className={`text-2xl font-bold mt-1 ${
+                    lowStockCount > 0 ? "text-red-600" : "text-slate-800"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{cat.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Resources Table / Grid */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          {loading ? (
-            <div className="p-12 text-center text-slate-400">
-              <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
-              <p className="text-sm">Loading crisis resources...</p>
+                  {lowStockCount}
+                </p>
+                <span className="text-[11px] text-slate-500">Below threshold</span>
+              </div>
             </div>
-          ) : resources.length === 0 ? (
-            <div className="p-12 text-center text-slate-400">
-              <Package className="w-12 h-12 mx-auto mb-2 text-slate-300" />
-              <p className="text-base font-semibold text-slate-700">No resources found</p>
-              <p className="text-xs text-slate-400 mt-1">
-                Try adjusting your search criteria or add new supply items.
+
+            {/* Filters & Category Pills */}
+            <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                {/* Search Bar */}
+                <div className="relative flex-1 max-w-md">
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    placeholder="Search resources by name, location, or provider..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+
+                {/* Low Stock Filter Checkbox */}
+                <label className="flex items-center space-x-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={lowStockOnly}
+                    onChange={(e) => setLowStockOnly(e.target.checked)}
+                    className="w-4 h-4 text-red-600 rounded border-slate-300 focus:ring-red-500"
+                  />
+                  <span>Show Low Stock Items Only</span>
+                </label>
+              </div>
+
+              {/* Category Pills */}
+              <div className="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-thin">
+                {CATEGORIES.map((cat) => {
+                  const Icon = cat.icon;
+                  const isSelected = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                        isSelected
+                          ? "bg-brand-600 text-white shadow-sm"
+                          : "bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200"
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{cat.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Resources Table */}
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+              {loading ? (
+                <div className="p-12 text-center text-slate-400">
+                  <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
+                  <p className="text-sm">Loading crisis resources...</p>
+                </div>
+              ) : resources.length === 0 ? (
+                <div className="p-12 text-center text-slate-400">
+                  <Package className="w-12 h-12 mx-auto mb-2 text-slate-300" />
+                  <p className="text-base font-semibold text-slate-700">No resources found</p>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Try adjusting your search criteria or add new supply items.
+                  </p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm text-slate-600">
+                    <thead className="bg-slate-50 text-xs font-bold text-slate-500 uppercase border-b border-slate-200">
+                      <tr>
+                        <th className="px-6 py-3.5">Resource Name & Type</th>
+                        <th className="px-6 py-3.5">Stock Status</th>
+                        <th className="px-6 py-3.5">AI Triage Demand</th>
+                        <th className="px-6 py-3.5">Location & Staging Hub</th>
+                        <th className="px-6 py-3.5 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {resources.map((item) => {
+                        const percentAvailable =
+                          item.quantity > 0
+                            ? Math.max(0, Math.min(100, (item.available_quantity / item.quantity) * 100))
+                            : 0;
+                        const prioMatch = getResourceAiPriorityTag(item.id);
+
+                        return (
+                          <tr key={item.id} className="hover:bg-slate-50/70 transition">
+                            {/* Name & Type */}
+                            <td className="px-6 py-4">
+                              <div className="flex items-start space-x-3">
+                                <div className="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
+                                  <Package className="w-4 h-4" />
+                                </div>
+                                <div>
+                                  <p className="font-bold text-slate-900 text-sm">{item.name}</p>
+                                  <div className="flex items-center space-x-2 mt-1">
+                                    <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-semibold rounded-md uppercase">
+                                      {item.resource_type}
+                                    </span>
+                                    {item.is_low_stock && (
+                                      <span className="inline-flex items-center space-x-1 px-2 py-0.5 bg-red-50 text-red-700 text-[10px] font-bold rounded-md border border-red-200">
+                                        <AlertTriangle className="w-3 h-3" />
+                                        <span>LOW STOCK</span>
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+
+                            {/* Stock Progress & Numbers */}
+                            <td className="px-6 py-4">
+                              <div className="space-y-1.5 min-w-[140px]">
+                                <div className="flex justify-between text-xs">
+                                  <span className="font-black text-slate-900">
+                                    {item.available_quantity} {item.unit}
+                                  </span>
+                                  <span className="text-slate-400">Total: {item.quantity}</span>
+                                </div>
+                                <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                  <div
+                                    className={`h-full rounded-full ${
+                                      item.is_low_stock
+                                        ? "bg-red-500"
+                                        : percentAvailable > 50
+                                        ? "bg-emerald-500"
+                                        : "bg-amber-500"
+                                    }`}
+                                    style={{ width: `${percentAvailable}%` }}
+                                  ></div>
+                                </div>
+                                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                                  <span>Allocated: {item.allocated_quantity}</span>
+                                  <span>Min: {item.low_stock_threshold}</span>
+                                </div>
+                              </div>
+                            </td>
+
+                            {/* AI Demand Indicator */}
+                            <td className="px-6 py-4">
+                              {prioMatch ? (
+                                <div className="space-y-1">
+                                  <span
+                                    className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                                      prioMatch.urgency_label === "CRITICAL"
+                                        ? "bg-red-50 text-red-700 border border-red-200"
+                                        : "bg-amber-50 text-amber-700 border border-amber-200"
+                                    }`}
+                                  >
+                                    <Sparkles className="w-3 h-3" />
+                                    <span>{prioMatch.urgency_label} Demand</span>
+                                  </span>
+                                  <p className="text-[11px] text-slate-600 line-clamp-1">
+                                    Target: <span className="font-bold">{prioMatch.public_id}</span> ({prioMatch.distance_km} km)
+                                  </p>
+                                </div>
+                              ) : (
+                                <span className="text-xs text-slate-400">Normal Stock Reserve</span>
+                              )}
+                            </td>
+
+                            {/* Location */}
+                            <td className="px-6 py-4">
+                              <div className="text-xs space-y-0.5">
+                                <p className="font-medium text-slate-800 flex items-center space-x-1">
+                                  <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                                  <span className="truncate max-w-[200px]">{item.location_text}</span>
+                                </p>
+                                <p className="text-[11px] text-slate-400 pl-4">{item.provider_org}</p>
+                              </div>
+                            </td>
+
+                            {/* Actions */}
+                            <td className="px-6 py-4 text-right">
+                              <div className="flex items-center justify-end space-x-2">
+                                {prioMatch && (
+                                  <button
+                                    onClick={() => openAllocateModal(prioMatch)}
+                                    className="px-2.5 py-1.5 bg-slate-900 hover:bg-brand-600 text-white rounded-lg text-xs font-bold transition flex items-center space-x-1"
+                                    title="Quick dispatch to high-priority incident"
+                                  >
+                                    <Send className="w-3 h-3" />
+                                    <span>Dispatch</span>
+                                  </button>
+                                )}
+
+                                <button
+                                  onClick={() => {
+                                    setSelectedResource(item);
+                                    setEditQuantity(item.quantity);
+                                    setEditAvailability(item.availability);
+                                    setShowEditModal(true);
+                                  }}
+                                  className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition"
+                                >
+                                  <Edit2 className="w-3 h-3" />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: Deficit & Gap Analysis */}
+        {activeTab === "gap_analysis" && (
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <div>
+              <h3 className="font-extrabold text-sm text-slate-900">
+                Regional Demand vs Supply Gap Analysis
+              </h3>
+              <p className="text-xs text-slate-500">
+                Calculated by aggregating immediate disaster needs from active incident triage against regional warehouse inventories.
               </p>
             </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm text-slate-600">
-                <thead className="bg-slate-50 text-xs font-bold text-slate-500 uppercase border-b border-slate-200">
-                  <tr>
-                    <th className="px-6 py-3.5">Resource Name & Type</th>
-                    <th className="px-6 py-3.5">Stock Status</th>
-                    <th className="px-6 py-3.5">Location & Staging Hub</th>
-                    <th className="px-6 py-3.5">Provider Organization</th>
-                    <th className="px-6 py-3.5 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {resources.map((item) => {
-                    const percentAvailable =
-                      item.quantity > 0
-                        ? Math.max(0, Math.min(100, (item.available_quantity / item.quantity) * 100))
-                        : 0;
 
-                    return (
-                      <tr key={item.id} className="hover:bg-slate-50/70 transition">
-                        {/* Name & Type */}
-                        <td className="px-6 py-4">
-                          <div className="flex items-start space-x-3">
-                            <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5">
-                              <Package className="w-4 h-4" />
-                            </div>
-                            <div>
-                              <p className="font-semibold text-slate-800 text-sm">{item.name}</p>
-                              <div className="flex items-center space-x-2 mt-1">
-                                <span className="inline-block px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-semibold rounded-md uppercase">
-                                  {item.resource_type}
-                                </span>
-                                {item.is_low_stock && (
-                                  <span className="inline-flex items-center space-x-1 px-2 py-0.5 bg-red-50 text-red-700 text-[10px] font-bold rounded-md border border-red-200 animate-pulse">
-                                    <AlertTriangle className="w-3 h-3" />
-                                    <span>LOW STOCK</span>
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+              {aiPrioritization.demand_summary?.map((summaryItem) => {
+                const isDeficit = summaryItem.has_deficit;
 
-                        {/* Stock Progress & Numbers */}
-                        <td className="px-6 py-4">
-                          <div className="space-y-1.5 min-w-[140px]">
-                            <div className="flex justify-between text-xs">
-                              <span className="font-bold text-slate-800">
-                                {item.available_quantity} {item.unit}
-                              </span>
-                              <span className="text-slate-400">Total: {item.quantity}</span>
-                            </div>
-                            {/* Stock Bar */}
-                            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                              <div
-                                className={`h-full rounded-full ${
-                                  item.is_low_stock
-                                    ? "bg-red-500"
-                                    : percentAvailable > 50
-                                    ? "bg-emerald-500"
-                                    : "bg-amber-500"
-                                }`}
-                                style={{ width: `${percentAvailable}%` }}
-                              ></div>
-                            </div>
-                            <div className="flex justify-between text-[10px] text-slate-400">
-                              <span>Allocated: {item.allocated_quantity}</span>
-                              <span>Threshold: {item.low_stock_threshold}</span>
-                            </div>
-                          </div>
-                        </td>
+                return (
+                  <div
+                    key={summaryItem.resource_type}
+                    className={`p-5 rounded-2xl border transition ${
+                      isDeficit ? "bg-red-50/40 border-red-200" : "bg-slate-50/60 border-slate-200"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-black text-sm uppercase text-slate-900">
+                        {summaryItem.resource_type}
+                      </span>
+                      {isDeficit ? (
+                        <span className="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-[10px] uppercase">
+                          Deficit Alert
+                        </span>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">
+                          Sufficient
+                        </span>
+                      )}
+                    </div>
 
-                        {/* Location */}
-                        <td className="px-6 py-4">
-                          <div className="text-xs space-y-0.5">
-                            <p className="font-medium text-slate-800 flex items-center space-x-1">
-                              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="truncate max-w-[200px]">{item.location_text}</span>
-                            </p>
-                            <p className="text-[11px] text-slate-400 pl-4">
-                              {item.latitude.toFixed(4)}, {item.longitude.toFixed(4)}
-                            </p>
-                          </div>
-                        </td>
+                    <div className="mt-4 space-y-2 text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Total Demanded:</span>
+                        <span className="font-bold text-slate-900 font-mono">
+                          {summaryItem.demanded_quantity} units
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-500">Available Stock:</span>
+                        <span className="font-bold text-emerald-600 font-mono">
+                          {summaryItem.available_quantity} units
+                        </span>
+                      </div>
 
-                        {/* Provider */}
-                        <td className="px-6 py-4">
-                          <div className="text-xs space-y-0.5">
-                            <p className="font-medium text-slate-700 flex items-center space-x-1">
-                              <Building className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                              <span className="truncate max-w-[180px]">{item.provider_org}</span>
-                            </p>
-                            <p className="text-[11px] text-slate-400 pl-4 flex items-center space-x-1">
-                              <Phone className="w-3 h-3 text-slate-300" />
-                              <span>{item.contact_info}</span>
-                            </p>
-                          </div>
-                        </td>
+                      {isDeficit && (
+                        <div className="flex justify-between pt-2 border-t border-red-200 text-red-700 font-extrabold">
+                          <span>Regional Shortfall:</span>
+                          <span className="font-mono">-{summaryItem.deficit_quantity} units</span>
+                        </div>
+                      )}
+                    </div>
 
-                        {/* Actions */}
-                        <td className="px-6 py-4 text-right">
-                          <button
-                            onClick={() => {
-                              setSelectedResource(item);
-                              setEditQuantity(item.quantity);
-                              setEditAvailability(item.availability);
-                              setShowEditModal(true);
-                            }}
-                            className="inline-flex items-center space-x-1 px-3 py-1.5 bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-xs font-semibold rounded-lg transition"
-                          >
-                            <Edit2 className="w-3.5 h-3.5" />
-                            <span>Adjust Stock</span>
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                    <div className="mt-3 pt-2 text-[11px] text-slate-500">
+                      Impacts {summaryItem.incident_count} active incident(s) (
+                      {summaryItem.critical_incident_count} critical)
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          )}
-        </div>
+          </div>
+        )}
+
+        {/* Modal: Allocate Resource to Incident */}
+        {showAllocateModal && allocationTarget && (
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 animate-in fade-in zoom-in-95">
+              <button
+                onClick={() => setShowAllocateModal(false)}
+                className="absolute top-5 right-5 text-slate-400 hover:text-slate-600 font-bold"
+              >
+                &times;
+              </button>
+
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+                  <Send className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-black text-slate-900">
+                    Dispatch Resource to Incident
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Target: <span className="font-bold text-brand-700">{allocationTarget.public_id}</span> ({allocationTarget.incident_location})
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-1.5 mb-4">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Resource:</span>
+                  <span className="font-bold text-slate-800">{allocationTarget.resource_name}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Depot Available:</span>
+                  <span className="font-mono font-bold text-emerald-600">
+                    {allocationTarget.available_quantity} {allocationTarget.resource_unit}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">AI Suggested Quantity:</span>
+                  <span className="font-mono font-black text-brand-700">
+                    {allocationTarget.suggested_dispatch_quantity} {allocationTarget.resource_unit}
+                  </span>
+                </div>
+              </div>
+
+              <form onSubmit={handleConfirmAllocation} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Quantity to Allocate ({allocationTarget.resource_unit}) *
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max={allocationTarget.available_quantity}
+                    step="any"
+                    required
+                    value={allocateQty}
+                    onChange={(e) => setAllocateQty(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    Dispatch Log Notes (Optional)
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="e.g. Priority dispatch for Koshi embankment community evacuation..."
+                    value={allocateNotes}
+                    onChange={(e) => setAllocateNotes(e.target.value)}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+
+                <div className="pt-2 flex items-center justify-end space-x-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllocateModal(false)}
+                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={allocating}
+                    className="px-5 py-2 bg-gradient-to-r from-red-600 to-brand-600 hover:from-red-500 hover:to-brand-500 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center space-x-1.5 disabled:opacity-50"
+                  >
+                    {allocating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                    <span>Confirm Dispatch & Update Stock</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
 
         {/* Modal: Add New Resource */}
         {showAddModal && (

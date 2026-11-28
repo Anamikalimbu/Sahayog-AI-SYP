@@ -27,6 +27,7 @@ from app.schemas.auth import (
 from app.schemas.user import UserCreate, UserOut
 from app.schemas.common import MessageResponse
 from app.services.audit import log_audit_event
+from app.services.notifications.dispatcher import dispatch_notification
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -126,6 +127,17 @@ async def register(
         after={"email": new_user.email, "role": new_user.role.value, "approval_status": new_user.approval_status.value},
         ip=client_ip
     )
+
+    # Initial safety & preparedness notification
+    await dispatch_notification(
+        db=db,
+        user_id=new_user.id,
+        type="weather_alert",
+        title="Welcome to Sahayog AI Crisis Network",
+        body="Your account is active. You can report emergencies, monitor community alerts, and request relief aid.",
+        link="/citizen" if new_user.role == RoleEnum.CITIZEN else f"/{new_user.role.value}"
+    )
+
     await db.commit()
     await db.refresh(new_user)
 
@@ -267,6 +279,17 @@ async def google_auth(
             after={"email": user.email, "role": user.role.value, "provider": "google"},
             ip=client_ip
         )
+
+        # Initial welcome notification for new Google citizen
+        await dispatch_notification(
+            db=db,
+            user_id=user.id,
+            type="weather_alert",
+            title="Welcome to Sahayog AI Crisis Network",
+            body="Your Google account is connected. You can report incidents, monitor alerts, and access community resources anytime.",
+            link="/citizen"
+        )
+
         await db.commit()
         await db.refresh(user)
 

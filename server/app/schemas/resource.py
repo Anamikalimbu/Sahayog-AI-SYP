@@ -52,3 +52,10 @@ class ResourceOut(ResourceBase):
     updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class ResourceAllocationIn(BaseModel):
+    incident_id: uuid.UUID
+    quantity: float = Field(gt=0, description="Quantity of units to allocate")
+    notes: Optional[str] = None
+
