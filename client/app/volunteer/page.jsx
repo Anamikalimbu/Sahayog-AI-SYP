@@ -24,6 +24,9 @@ import {
   ChevronRight,
   X,
   ExternalLink,
+  Sparkles,
+  ShieldAlert,
+  ListChecks,
 } from "lucide-react";
 
 export default function VolunteerDashboard() {
@@ -47,9 +50,31 @@ export default function VolunteerDashboard() {
   const [actionLoading, setActionLoading] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
+  // AI Mission Guidance Modal State
+  const [guidanceModalOpen, setGuidanceModalOpen] = useState(false);
+  const [activeGuidance, setActiveGuidance] = useState(null);
+  const [guidanceLoading, setGuidanceLoading] = useState(false);
+  const [checkedGear, setCheckedGear] = useState({});
+
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
+  };
+
+  const handleOpenAiGuidance = async (taskId) => {
+    try {
+      setGuidanceLoading(true);
+      setGuidanceModalOpen(true);
+      setActiveGuidance(null);
+      const res = await api.get(`/tasks/${taskId}/ai-guidance`);
+      setActiveGuidance(res.data || res);
+      setCheckedGear({});
+    } catch (err) {
+      alert(err.response?.data?.detail || "Failed to load AI field protocol");
+      setGuidanceModalOpen(false);
+    } finally {
+      setGuidanceLoading(false);
+    }
   };
 
   const fetchData = async () => {
@@ -485,16 +510,27 @@ export default function VolunteerDashboard() {
                       </span>
                     </div>
 
-                    {/* Directions External Link */}
-                    <a
-                      href={`https://www.google.com/maps/dir/?api=1&destination=26.8378,87.1592`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg transition"
-                    >
-                      <Navigation className="w-3.5 h-3.5 text-blue-600" />
-                      <span>Open Turn-by-Turn GPS</span>
-                    </a>
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => handleOpenAiGuidance(task.id)}
+                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-gradient-to-r from-brand-50 to-indigo-50 hover:from-brand-100 hover:to-indigo-100 text-brand-700 font-semibold rounded-lg transition border border-brand-200 shadow-xs"
+                        title="View situational safety protocol and gear checklist"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-brand-600" />
+                        <span>AI Protocol & Checklist</span>
+                      </button>
+
+                      {/* Directions External Link */}
+                      <a
+                        href={`https://www.google.com/maps/dir/?api=1&destination=26.8378,87.1592`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center space-x-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg transition"
+                      >
+                        <Navigation className="w-3.5 h-3.5 text-blue-600" />
+                        <span>Open Turn-by-Turn GPS</span>
+                      </a>
+                    </div>
                   </div>
 
                   {/* Interactive Action Controls by Status */}
@@ -729,6 +765,143 @@ export default function VolunteerDashboard() {
                   </button>
                 </div>
               </form>
+            </div>
+          </div>
+        )}
+
+        {/* Modal: AI Field Mission Protocol & Checklist */}
+        {guidanceModalOpen && (
+          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto">
+              <button
+                onClick={() => setGuidanceModalOpen(false)}
+                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="flex items-center space-x-2">
+                    <h3 className="text-lg font-bold text-slate-900">AI Mission Protocol</h3>
+                    {activeGuidance && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-brand-800">
+                        {activeGuidance.crisis_type || "Crisis"}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-500">
+                    {activeGuidance?.task_title || "Field SOP & Safety Guidance"}
+                  </p>
+                </div>
+              </div>
+
+              {guidanceLoading ? (
+                <div className="p-8 text-center text-slate-400">
+                  <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-brand-600" />
+                  <p className="text-xs">Generating crisis-specific field protocols and safety checklist...</p>
+                </div>
+              ) : activeGuidance ? (
+                <div className="space-y-4 text-xs">
+                  {/* Incident Context */}
+                  {activeGuidance.incident_title && (
+                    <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                      <span className="font-bold text-slate-700 block">Incident: {activeGuidance.incident_title}</span>
+                      <p className="text-slate-500 text-[11px] mt-0.5">
+                        Priority Level: <span className="font-semibold text-slate-800 uppercase">{activeGuidance.incident_severity}</span>
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Situational Precautions */}
+                  {activeGuidance.precautions?.length > 0 && (
+                    <div className="p-3.5 bg-amber-50/80 border border-amber-200 rounded-xl space-y-2">
+                      <div className="flex items-center space-x-1.5 text-amber-900 font-bold">
+                        <ShieldAlert className="w-4 h-4 text-amber-600" />
+                        <span>⚠️ Situational Hazards & Precautions</span>
+                      </div>
+                      <ul className="space-y-1.5 pl-5 list-disc text-amber-900">
+                        {activeGuidance.precautions.map((p, idx) => (
+                          <li key={idx} className="leading-relaxed">{p}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Gear Readiness Checklist */}
+                  {activeGuidance.gear_checklist?.length > 0 && (
+                    <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-1.5 text-slate-800 font-bold">
+                          <ListChecks className="w-4 h-4 text-brand-600" />
+                          <span>🦺 Field Readiness & Equipment Checklist</span>
+                        </div>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                          {Object.values(checkedGear).filter(Boolean).length} / {activeGuidance.gear_checklist.length} Ready
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5 pt-1">
+                        {activeGuidance.gear_checklist.map((gear, idx) => {
+                          const isChecked = !!checkedGear[gear];
+                          return (
+                            <label
+                              key={idx}
+                              className={`flex items-center space-x-2.5 p-2 rounded-lg cursor-pointer transition ${
+                                isChecked ? "bg-emerald-50 text-emerald-800 font-medium" : "bg-white hover:bg-slate-100 text-slate-700"
+                              } border border-slate-200`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={(e) =>
+                                  setCheckedGear((prev) => ({
+                                    ...prev,
+                                    [gear]: e.target.checked,
+                                  }))
+                                }
+                                className="w-4 h-4 text-emerald-600 rounded focus:ring-emerald-500"
+                              />
+                              <span className={isChecked ? "line-through opacity-80" : ""}>{gear}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* SOP Steps */}
+                  {activeGuidance.sop_steps?.length > 0 && (
+                    <div className="p-3.5 bg-blue-50/50 border border-blue-200 rounded-xl space-y-2">
+                      <span className="font-bold text-blue-900 block">📋 Standard Operating Procedure (SOP)</span>
+                      <ol className="space-y-2 pl-4 list-decimal text-slate-700">
+                        {activeGuidance.sop_steps.map((step, idx) => (
+                          <li key={idx} className="leading-relaxed">
+                            <span className="font-medium text-slate-800">{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+
+                  {/* Nepal Emergency Hotlines Reminder */}
+                  <div className="pt-2 text-[11px] text-slate-400 text-center">
+                    Emergency: Nepal Police <span className="font-semibold text-slate-600">100</span> | Ambulance <span className="font-semibold text-slate-600">102</span> | Fire <span className="font-semibold text-slate-600">101</span>
+                  </div>
+
+                  <div className="flex justify-end pt-2">
+                    <button
+                      onClick={() => setGuidanceModalOpen(false)}
+                      className="px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm"
+                    >
+                      Understood & Proceed
+                    </button>
+                  </div>
+                </div>
+              ) : null}
             </div>
           </div>
         )}

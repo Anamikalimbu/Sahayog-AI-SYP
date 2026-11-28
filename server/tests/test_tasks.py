@@ -161,3 +161,86 @@ async def test_task_rejection_restores_resource():
         )
         res_after = await coord_client.get(f"/api/v1/resources/{target_res['id']}")
         assert res_after.json()["allocated_quantity"] == initial_allocated
+
+
+async def test_ai_task_prioritization_and_management():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as coord_client:
+        # 1. Login as coordinator
+        login_res = await coord_client.post(
+            "/api/v1/auth/login",
+            json={"email": "coordinator@sahayog.test", "password": "Coordinator123!"}
+        )
+        assert login_res.status_code == 200
+
+        # 2. Test GET /api/v1/tasks/prioritization
+        prio_res = await coord_client.get("/api/v1/tasks/prioritization")
+        assert prio_res.status_code == 200
+        prio_data = prio_res.json()
+        assert "prioritized_tasks" in prio_data
+        assert "stalled_tasks" in prio_data
+        assert "metrics" in prio_data
+        assert "total_active_tasks" in prio_data["metrics"]
+        assert "critical_urgency_count" in prio_data["metrics"]
+
+        # 3. Test GET /api/v1/tasks/ai-suggest for an incident
+        incs_res = await coord_client.get("/api/v1/incidents")
+        assert incs_res.status_code == 200
+        incidents = incs_res.json()["items"]
+        assert len(incidents) >= 1
+        test_incident = incidents[0]
+
+        suggest_res = await coord_client.get(f"/api/v1/tasks/ai-suggest?incident_id={test_incident['id']}")
+        assert suggest_res.status_code == 200
+        suggest_data = suggest_res.json()
+        assert suggest_data["incident_id"] == test_incident["id"]
+        assert "tasks" in suggest_data or "suggested_tasks" in suggest_data
+        suggested_list = suggest_data.get("tasks") or suggest_data.get("suggested_tasks")
+        assert len(suggested_list) >= 1
+        first_suggested = suggested_list[0]
+        assert "title" in first_suggested
+        assert "priority" in first_suggested
+        assert "recommended_volunteer" in first_suggested
+        assert "recommended_resource" in first_suggested
+
+        # 4. Create a task to test guidance and reassignment
+        vols_res = await coord_client.get("/api/v1/volunteers")
+        volunteers = vols_res.json()
+        assert len(volunteers) >= 1
+        target_vol = volunteers[0]
+
+        task_res = await coord_client.post(
+            "/api/v1/tasks",
+            json={
+                "incident_id": test_incident["id"],
+                "assigned_to": target_vol["user_id"],
+                "title": "Flood search and rescue mission",
+                "description": "Evacuate stranded elderly citizens from ward 3 school area.",
+                "priority": "critical",
+            }
+        )
+        assert task_res.status_code == 201
+        new_task = task_res.json()
+        task_id = new_task["id"]
+
+        # 5. Test GET /api/v1/tasks/{id}/ai-guidance
+        guidance_res = await coord_client.get(f"/api/v1/tasks/{task_id}/ai-guidance")
+        assert guidance_res.status_code == 200
+        guidance_data = guidance_res.json()
+        assert guidance_data["task_id"] == task_id
+        assert "precautions" in guidance_data
+        assert len(guidance_data["precautions"]) >= 1
+        assert "gear_checklist" in guidance_data
+        assert len(guidance_data["gear_checklist"]) >= 1
+        assert "sop_steps" in guidance_data
+        assert len(guidance_data["sop_steps"]) >= 1
+
+        # 6. Test POST /api/v1/tasks/{id}/ai-reassign
+        reassign_res = await coord_client.post(f"/api/v1/tasks/{task_id}/ai-reassign")
+        # If there are available standby volunteers, returns 200 with new assigned_to
+        # If no other standby volunteer is available, returns 400 with detail
+        assert reassign_res.status_code in [200, 400]
+        if reassign_res.status_code == 200:
+            reassigned = reassign_res.json()
+            assert reassigned["id"] == task_id
+            assert reassigned["status"] == "assigned"
+
