@@ -91,46 +91,46 @@ class MockLLMClient(BaseLLMClient):
 
         # 1. Crisis Type Detection
         crisis_type = "other"
-        if any(w in lower_text for w in ["बाढी", "डुबान", "जलमग्न", "नदी कटान", "flood", "flooding", "submerged"]):
+        if any(w in lower_text for w in ["बाढी", "डुबान", "जलमग्न", "नदी कटान", "flood", "flooding", "submerged", "baadhi", "badhi", "duban"]):
             crisis_type = "flood"
-        elif any(w in lower_text for w in ["पहिरो", "पहिरोले", "landslide", "mudslide", "rockfall"]):
+        elif any(w in lower_text for w in ["पहिरो", "पहिरोले", "landslide", "mudslide", "rockfall", "pahiro", "pahirole"]):
             crisis_type = "landslide"
-        elif any(w in lower_text for w in ["भूकम्प", "कम्पन", "धक्का", "earthquake", "tremor", "aftershock"]):
+        elif any(w in lower_text for w in ["भूकम्प", "कम्पन", "धक्का", "earthquake", "tremor", "aftershock", "bhukampa", "bhuikampa", "kampan"]):
             crisis_type = "earthquake"
-        elif any(w in lower_text for w in ["आगलागी", "आगो", "डढेलो", "दावानल", "fire", "blaze", "wildfire"]):
+        elif any(w in lower_text for w in ["आगलागी", "आगो", "डढेलो", "दावानल", "fire", "blaze", "wildfire", "aaglagi", "aago", "dadhelo"]):
             crisis_type = "fire"
-        elif any(w in lower_text for w in ["बिरामी", "घाइते", "औषधि", "अस्पताल", "एम्बुलेन्स", "medical", "injury", "injured"]):
+        elif any(w in lower_text for w in ["बिरामी", "घाइते", "औषधि", "अस्पताल", "एम्बुलेन्स", "medical", "injury", "injured", "birami", "ghayite", "aushadhi", "ambulance"]):
             crisis_type = "medical"
 
         # 2. Immediate Needs Extraction
         needs = []
-        if any(w in lower_text for w in ["उद्धार", "फसेका", "फसेको", "डुङ्गा", "हेलिकप्टर", "बचाउ", "rescue", "trapped", "boat", "evacuate"]):
+        if any(w in lower_text for w in ["उद्धार", "फसेका", "फसेको", "डुङ्गा", "हेलिकप्टर", "बचाउ", "rescue", "trapped", "boat", "evacuate", "uddhar", "faseka", "bachau", "dunga"]):
             needs.append("rescue")
-        if any(w in lower_text for w in ["खानेपानी", "पिउने पानी", "पानी", "water", "clean water", "drinking"]):
+        if any(w in lower_text for w in ["खानेपानी", "पिउने पानी", "पानी", "water", "clean water", "drinking", "khanepani", "paani"]):
             needs.append("clean water")
-        if any(w in lower_text for w in ["खाना", "खाद्यान्न", "राहत", "भोका", "food", "ration", "rice", "dal"]):
+        if any(w in lower_text for w in ["खाना", "खाद्यान्न", "राहत", "भोका", "food", "ration", "rice", "dal", "khana", "khadyanna", "rahat"]):
             needs.append("food")
-        if any(w in lower_text for w in ["औषधि", "उपचार", "डक्टर", "पट्टी", "medicine", "first aid", "doctor", "medical"]):
+        if any(w in lower_text for w in ["औषधि", "उपचार", "डक्टर", "पट्टी", "medicine", "first aid", "doctor", "medical", "upachar", "aushadhi", "hospital"]):
             needs.append("medical")
-        if any(w in lower_text for w in ["त्रिपाल", "बास", "ओत", "टेन्ट", "कम्बल", "shelter", "tarpaulin", "tent", "blanket"]):
+        if any(w in lower_text for w in ["त्रिपाल", "बास", "ओत", "टेन्ट", "कम्बल", "shelter", "tarpaulin", "tent", "blanket", "tripal", "baas", "kambal"]):
             needs.append("shelter")
 
         # 3. Vulnerable Groups Extraction
         vulnerable = []
-        if any(w in lower_text for w in ["बालबालिका", "बच्चा", "शिशु", "नानी", "children", "kids", "infant", "child"]):
+        if any(w in lower_text for w in ["बालबालिका", "बच्चा", "शिशु", "नानी", "children", "kids", "infant", "child", "balbalika", "bachha", "shishu", "nani"]):
             vulnerable.append("children")
-        if any(w in lower_text for w in ["वृद्ध", "ज्येष्ठ नागरिक", "बुढाबुढी", "हजुरबुबा", "हजुरआमा", "elderly", "seniors", "old age"]):
+        if any(w in lower_text for w in ["वृद्ध", "ज्येष्ठ नागरिक", "बुढाबुढी", "हजुरबुबा", "हजुरआमा", "elderly", "seniors", "old age", "briddha", "budhabudhi", "hajurbuba", "hajurama"]):
             vulnerable.append("elderly")
-        if any(w in lower_text for w in ["गर्भवती", "सुत्केरी", "गर्भवति", "pregnant", "lactating"]):
+        if any(w in lower_text for w in ["गर्भवती", "सुत्केरी", "गर्भवति", "pregnant", "lactating", "garbhavati", "sutkeri"]):
             vulnerable.append("pregnant")
-        if any(w in lower_text for w in ["अपाङ्गता", "अशक्त", "disabled", "handicapped"]):
+        if any(w in lower_text for w in ["अपाङ्गता", "अशक्त", "disabled", "handicapped", "apangata", "ashakta"]):
             vulnerable.append("disabled")
 
         # 4. People Affected Extraction
         people_affected = None
         # Pattern 1: numbers before people/जना/परिवार
-        m_people = re.search(r'(\d+)\s*(?:जना|people|persons|individuals)', lower_text)
-        m_family = re.search(r'(\d+)\s*(?:परिवार|families|household)', lower_text)
+        m_people = re.search(r'(\d+)\s*(?:जना|people|persons|individuals|jana|manchhe)', lower_text)
+        m_family = re.search(r'(\d+)\s*(?:परिवार|families|household|pariwar)', lower_text)
         if m_people:
             people_affected = int(m_people.group(1))
         elif m_family:
@@ -156,6 +156,20 @@ class MockLLMClient(BaseLLMClient):
                 if dist.lower() in lower_text:
                     detected_district = dist
                     detected_location = dist
+                    break
+        if not detected_location:
+            city_map = {
+                "itahari": ("Sunsari", "Itahari"),
+                "dharan": ("Sunsari", "Dharan"),
+                "biratnagar": ("Morang", "Biratnagar"),
+                "damak": ("Jhapa", "Damak"),
+                "pokhara": ("Kaski", "Pokhara"),
+                "bharatpur": ("Chitwan", "Bharatpur"),
+            }
+            for city_key, (dist_val, city_name) in city_map.items():
+                if city_key in lower_text:
+                    detected_district = dist_val
+                    detected_location = city_name
                     break
 
         # 6. Confidence Scoring

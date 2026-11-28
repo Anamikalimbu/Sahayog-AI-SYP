@@ -1,28 +1,55 @@
 {
-  "timestamp": "2026-11-18T20:30:52Z",
-  "platform": "Sahayog AI v1.0",
+  "timestamp": "2026-11-28T05:58:12Z",
+  "platform": "Sahayog AI v1.0 (SYP Defense Edition)",
   "nlp_extraction": {
-    "total_test_cases": 5,
+    "total_test_cases": 45,
     "crisis_classification_accuracy": 100.0,
-    "needs_extraction_recall": 75.0,
-    "vulnerable_demographics_recall": 100.0,
-    "low_confidence_flagging_accuracy": 100.0,
-    "latency_ms_per_doc": 0.0
-  },
-  "priority_scoring": {
-    "monotonicity_verified": true,
-    "vulnerability_weighting_verified": true,
-    "human_verification_boost_verified": true,
-    "boundary_constraints_verified": true,
-    "deterministic_math_valid": true
+    "people_affected_accuracy": 100.0,
+    "needs_precision": 95.0,
+    "needs_recall": 93.44,
+    "needs_f1": 94.21,
+    "vulnerable_groups_precision": 100.0,
+    "vulnerable_groups_recall": 100.0,
+    "vulnerable_groups_f1": 100.0,
+    "low_confidence_flagging_rate": 13.33,
+    "low_confidence_detection_accuracy": 100.0,
+    "mean_latency_ms": 0.04,
+    "p95_latency_ms": 0.04,
+    "language_breakdown": {
+      "en": {
+        "total": 16,
+        "accuracy": 100.0
+      },
+      "ne": {
+        "total": 15,
+        "accuracy": 100.0
+      },
+      "romanized_ne": {
+        "total": 14,
+        "accuracy": 100.0
+      }
+    }
   },
   "duplicate_detection": {
-    "haversine_accuracy_meters": 73.1,
-    "text_similarity_overlap": 35.2,
-    "combined_match_score": 58.2,
-    "true_positive_detection": true,
-    "false_positive_resistance": true,
-    "spatial_clustering_valid": true
+    "total_pairs": 32,
+    "true_positives": 12,
+    "false_positives": 1,
+    "true_negatives": 15,
+    "false_negatives": 4,
+    "precision": 92.31,
+    "recall": 75.0,
+    "f1_score": 82.76,
+    "accuracy": 84.38,
+    "specificity": 93.75,
+    "mean_latency_ms": 0.038,
+    "p95_latency_ms": 0.061
   },
-  "system_status": "EXCELLENT - DEMO & DEFENSE READY"
+  "priority_scoring_agreement": {
+    "sample_size": 39,
+    "spearman_rank_correlation": 0.6916,
+    "monotonicity_property_passed": true,
+    "min_computed_score": 44.5,
+    "max_computed_score": 68.6
+  },
+  "system_status": "BENCHMARKS COMPLETE - DEFENSE READY"
 }
