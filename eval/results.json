@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28T05:58:12Z",
+  "timestamp": "2026-11-28T06:08:41Z",
   "platform": "Sahayog AI v1.0 (SYP Defense Edition)",
   "nlp_extraction": {
     "total_test_cases": 45,
@@ -14,7 +14,7 @@
     "low_confidence_flagging_rate": 13.33,
     "low_confidence_detection_accuracy": 100.0,
     "mean_latency_ms": 0.04,
-    "p95_latency_ms": 0.04,
+    "p95_latency_ms": 0.06,
     "language_breakdown": {
       "en": {
         "total": 16,
@@ -41,8 +41,8 @@
     "f1_score": 82.76,
     "accuracy": 84.38,
     "specificity": 93.75,
-    "mean_latency_ms": 0.038,
-    "p95_latency_ms": 0.061
+    "mean_latency_ms": 0.05,
+    "p95_latency_ms": 0.094
   },
   "priority_scoring_agreement": {
     "sample_size": 39,

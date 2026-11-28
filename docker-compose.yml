@@ -19,7 +19,7 @@ services:
 
   api:
     build:
-      context: ./backend
+      context: ./server
       dockerfile: Dockerfile
     container_name: sahayog_api
     restart: unless-stopped
@@ -36,9 +36,9 @@ services:
       REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
       AI_MODE: ${AI_MODE:-demo}
-      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       LLM_API_KEY: ${LLM_API_KEY:-}
-      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-1.5-flash}
       AI_CONFIDENCE_THRESHOLD: ${AI_CONFIDENCE_THRESHOLD:-0.60}
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-AVz0F-6t8q-Gf7bZ-x_6U3dJ2uY8z-XyV9u1bC4a_8E}
@@ -46,7 +46,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./backend:/app
+      - ./server:/app
       - upload_data:/app/uploads
     command: >
       sh -c "alembic upgrade head &&
@@ -55,7 +55,7 @@ services:
 
   web:
     build:
-      context: ./frontend
+      context: ./client
       dockerfile: Dockerfile
     container_name: sahayog_web
     restart: unless-stopped
@@ -67,7 +67,7 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./frontend:/app
+      - ./client:/app
       - /app/node_modules
       - /app/.next
 

@@ -14,7 +14,7 @@ Evaluated on **45 synthetic crisis reports** across English, Nepali (Devanagari)
 | **Vulnerable Groups Recall** | **100.0%** | ≥ 80.0% | ✅ Exceeded |
 | **Low-Confidence Ambiguity Detection** | **100.0%** | ≥ 95.0% | ✅ Exceeded |
 | **Mean Inference Latency** | **0.04 ms/doc** | < 100 ms | ✅ Real-time |
-| **p95 Latency** | **0.04 ms/doc** | < 250 ms | ✅ Real-time |
+| **p95 Latency** | **0.06 ms/doc** | < 250 ms | ✅ Real-time |
 
 ### Language-Specific Accuracy Breakdown:
 - **English (EN)**: 100.0% (16 samples)
@@ -33,7 +33,7 @@ Evaluated on **32 labelled pairs** (16 duplicate pairs, 16 distinct non-duplicat
 | **F1 Score** | **82.76%** | Harmonized balance of duplicate precision and recall |
 | **Overall Accuracy** | **84.38%** | (12 TP, 15 TN, 1 FP, 4 FN) |
 | **Specificity** | **93.75%** | Strong resistance to false duplicate merges across adjacent regions |
-| **Pair Matching Latency (p95)** | **0.061 ms** | Negligible overhead during high-velocity crisis intake |
+| **Pair Matching Latency (p95)** | **0.094 ms** | Negligible overhead during high-velocity crisis intake |
 
 ---
 
