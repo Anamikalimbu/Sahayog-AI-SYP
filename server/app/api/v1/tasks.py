@@ -25,6 +25,12 @@ from app.schemas.task import (
 from app.schemas.user import UserOut
 from app.schemas.resource import ResourceOut
 from app.services.notifications.dispatcher import dispatch_notification
+from app.services.task_ai import (
+    compute_task_prioritization,
+    generate_ai_tasks_for_incident,
+    get_task_ai_guidance,
+    reassign_stalled_task,
+)
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
 
@@ -232,6 +238,64 @@ async def list_tasks(
     result = await db.execute(query)
     tasks = result.scalars().all()
     return [_build_task_out(t) for t in tasks]
+
+
+@router.get("/prioritization")
+async def get_task_prioritization(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_coordinator_or_admin),
+):
+    """AI Task Prioritization & Health Advisor: evaluates active tasks, urgency tiers,
+    stalled dispatches, casualty exposures, and provides explainable coordinator recommendations.
+    """
+    return await compute_task_prioritization(db)
+
+
+@router.get("/ai-suggest")
+async def suggest_tasks_for_incident(
+    incident_id: uuid.UUID = Query(..., description="Target incident ID to decompose into tasks"),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_coordinator_or_admin),
+):
+    """AI Task Management: Decomposes a crisis incident into structured, high-priority mission
+    tasks with recommended volunteer matches, required skills, and optimal resources.
+    """
+    try:
+        return await generate_ai_tasks_for_incident(db, incident_id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+
+
+@router.get("/{id}/ai-guidance")
+async def get_task_guidance(
+    id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Situational AI Mission Guidance & Safety Protocols: provides field precautions,
+    required equipment checklists, and step-by-step SOP for assigned field volunteers.
+    """
+    try:
+        return await get_task_ai_guidance(db, id)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+
+
+@router.post("/{id}/ai-reassign", response_model=TaskOut)
+async def auto_reassign_task(
+    id: uuid.UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_coordinator_or_admin),
+):
+    """AI Task Management: Automatically reassigns a stalled or rejected task to the next
+    most optimal standby volunteer based on proximity and skill set matching.
+    """
+    try:
+        updated_task = await reassign_stalled_task(db, id, current_user.id)
+        task_full = await _get_task_with_relations(db, updated_task.id)
+        return _build_task_out(task_full)
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 
 @router.get("/{id}", response_model=TaskOut)

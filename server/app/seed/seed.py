@@ -1528,6 +1528,150 @@ async def seed_database():
         invalidate_fund_summary_cache()
         print("Seeded Relief Fund: 3 campaigns, 30 demo donations, 3 sample disbursements with matching ledger entries.", flush=True)
 
+        # 11. Seed Realistic In-App Notifications for Demo Users
+        vol_u = user_map.get("volunteer@sahayog.test")
+        sample_notifications = [
+            # Citizen
+            {
+                "user": citizen_user,
+                "type": "incident_update",
+                "title": "Report SG-0001 Verified by Command",
+                "body": "Your incident report for Itahari Ward 4 has been verified. Volunteer teams and relief resources are dispatched.",
+                "link": "/citizen/track?id=SG-0001",
+                "is_read": False,
+                "hours_ago": 1,
+            },
+            {
+                "user": citizen_user,
+                "type": "weather_alert",
+                "title": "Monsoon Flash Flood Warning - Koshi Basin",
+                "body": "Department of Hydrology warns of elevated river levels across Sunsari and Morang. Stay on high alert.",
+                "link": "/alerts",
+                "is_read": False,
+                "hours_ago": 4,
+            },
+            {
+                "user": citizen_user,
+                "type": "info",
+                "title": "Clean Water Point Established",
+                "body": "Nepal Red Cross Society has activated a mobile clean water distribution point at Itahari Stadium.",
+                "link": "/citizen/resources",
+                "is_read": True,
+                "hours_ago": 12,
+            },
+            {
+                "user": citizen_user,
+                "type": "info",
+                "title": "Relief Contribution Confirmed",
+                "body": "Thank you for supporting Sahayog AI Relief Fund. Your electronic receipt has been generated.",
+                "link": "/citizen/donations",
+                "is_read": True,
+                "hours_ago": 24,
+            },
+            # Volunteer
+            {
+                "user": vol_u,
+                "type": "task_assigned",
+                "title": "Urgent Mission Assigned: Swiftwater Evacuation",
+                "body": "You have been assigned to task TS-0001 in Itahari Ward 4. 25 people awaiting evacuation.",
+                "link": "/volunteer",
+                "is_read": False,
+                "hours_ago": 2,
+            },
+            {
+                "user": vol_u,
+                "type": "info",
+                "title": "Field Equipment Staged at Depot",
+                "body": "Life vests, rope harnesses, and first aid supplies are ready for pickup at Prakashpur Depot.",
+                "link": "/volunteer",
+                "is_read": False,
+                "hours_ago": 5,
+            },
+            {
+                "user": vol_u,
+                "type": "weather_alert",
+                "title": "Weather Alert: Severe Lightning Forecast",
+                "body": "Maintain safety protocols during water rescue missions. Thunderstorms forecast along Koshi highway corridor.",
+                "link": "/volunteer/map",
+                "is_read": True,
+                "hours_ago": 14,
+            },
+            # Coordinator
+            {
+                "user": coord_u,
+                "type": "incident_alert",
+                "title": "Critical Priority Crisis Reported (SG-0021)",
+                "body": "Flash flood in Dhangadhi Ward 2 affecting 75 residents. Immediate water purification and rescue boats needed.",
+                "link": "/coordinator/incidents",
+                "is_read": False,
+                "hours_ago": 1,
+            },
+            {
+                "user": coord_u,
+                "type": "resource_alert",
+                "title": "Resource Low Stock Warning: Water Kits",
+                "body": "Clean water inventory at Dharan Municipal Depot fell to 18 units (threshold: 20 units).",
+                "link": "/coordinator/resources",
+                "is_read": False,
+                "hours_ago": 3,
+            },
+            {
+                "user": coord_u,
+                "type": "task_update",
+                "title": "Volunteer Ramesh Gurung En Route",
+                "body": "Volunteer accepted dispatch mission TS-0001 and is proceeding to Itahari Ward 4 locus.",
+                "link": "/coordinator/tasks",
+                "is_read": True,
+                "hours_ago": 6,
+            },
+            # Admin
+            {
+                "user": admin_u,
+                "type": "audit_alert",
+                "title": "Audit Ledger Integrity Verified",
+                "body": "Daily cryptographic ledger audit passed: 25 incidents, 30 relief donations, and 3 disbursements verified.",
+                "link": "/admin/audit",
+                "is_read": False,
+                "hours_ago": 2,
+            },
+            {
+                "user": admin_u,
+                "type": "user_alert",
+                "title": "Pending Volunteer Verification",
+                "body": "New field volunteer application submitted with EMT certification. Review credentials in User Management.",
+                "link": "/admin/users",
+                "is_read": False,
+                "hours_ago": 8,
+            },
+        ]
+
+        now_utc = datetime.now(timezone.utc)
+        for notif_data in sample_notifications:
+            target_user = notif_data["user"]
+            if not target_user:
+                continue
+            # Check if exists
+            stmt = select(Notification).where(
+                Notification.user_id == target_user.id,
+                Notification.title == notif_data["title"]
+            )
+            res = await session.execute(stmt)
+            existing_notif = res.scalar_one_or_none()
+            if not existing_notif:
+                n_obj = Notification(
+                    user_id=target_user.id,
+                    type=notif_data["type"],
+                    title=notif_data["title"],
+                    body=notif_data["body"],
+                    link=notif_data.get("link"),
+                    is_read=notif_data["is_read"],
+                    channel_results={"in_app": "delivered"},
+                    created_at=now_utc - timedelta(hours=notif_data.get("hours_ago", 0)),
+                )
+                session.add(n_obj)
+
+        print("Seeded realistic notifications for Demo Citizen, Volunteer, Coordinator, and Admin.", flush=True)
+
         await session.commit()
     print("Database seeding completed successfully.", flush=True)
 

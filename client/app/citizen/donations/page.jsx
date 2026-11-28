@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import AppLayout from "@/components/AppLayout";
 import {
   HeartHandshake,
   Receipt,
@@ -53,15 +54,16 @@ export default function CitizenDonationsPage() {
     .reduce((sum, d) => sum + d.amount_paisa, 0);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
-      <div className="bg-white border-b border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="My Relief Contributions">
+      <div className="space-y-6">
+        {/* Top Header Card */}
+        <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-2">
               <HeartHandshake className="w-3.5 h-3.5" />
               <span>Citizen Relief Impact</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
               My Relief Contributions
             </h1>
             <p className="text-xs text-slate-500 mt-1">
@@ -77,11 +79,9 @@ export default function CitizenDonationsPage() {
             <span>Make a Contribution</span>
           </Link>
         </div>
-      </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         {/* Total Impact Card */}
-        <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-xs text-slate-400 font-medium">Your Total Verified Contributions</div>
             <div className="text-3xl sm:text-4xl font-black text-emerald-400 font-mono mt-1">
@@ -97,7 +97,7 @@ export default function CitizenDonationsPage() {
         </div>
 
         {/* History Table */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-extrabold text-sm text-slate-900">Donation History & Receipts</h3>
             <Link href="/fund" className="text-xs font-bold text-brand-600 hover:underline">
@@ -166,66 +166,66 @@ export default function CitizenDonationsPage() {
             </table>
           </div>
         </div>
-      </div>
 
-      {/* Receipt Modal */}
-      {activeReceipt && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-white rounded-3xl p-6 shadow-2xl border border-slate-200">
-            <div className="flex justify-between items-start border-b border-slate-100 pb-3 mb-3">
-              <div>
-                <h4 className="font-black text-slate-900">Sahayog AI Relief Fund Receipt</h4>
-                <div className="text-[11px] text-brand-700 font-mono font-bold">{activeReceipt.receipt_number}</div>
+        {/* Receipt Modal */}
+        {activeReceipt && (
+          <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="max-w-md w-full bg-white rounded-3xl p-6 shadow-2xl border border-slate-200">
+              <div className="flex justify-between items-start border-b border-slate-100 pb-3 mb-3">
+                <div>
+                  <h4 className="font-black text-slate-900">Sahayog AI Relief Fund Receipt</h4>
+                  <div className="text-[11px] text-brand-700 font-mono font-bold">{activeReceipt.receipt_number}</div>
+                </div>
+                <button
+                  onClick={() => setActiveReceipt(null)}
+                  className="text-slate-400 hover:text-slate-600 font-bold text-lg"
+                >
+                  &times;
+                </button>
               </div>
-              <button
-                onClick={() => setActiveReceipt(null)}
-                className="text-slate-400 hover:text-slate-600 font-bold"
-              >
-                &times;
-              </button>
-            </div>
 
-            <div className="space-y-2 text-xs">
-              <div className="flex justify-between">
-                <span className="text-slate-500">Date:</span>
-                <span>{new Date(activeReceipt.date).toLocaleString()}</span>
+              <div className="space-y-2 text-xs">
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Date:</span>
+                  <span>{new Date(activeReceipt.date).toLocaleString()}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Beneficiary:</span>
+                  <span className="font-semibold">{activeReceipt.campaign}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Amount:</span>
+                  <span className="font-mono font-bold text-emerald-600 text-sm">{formatNPR(activeReceipt.amount_paisa)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-500">Channel:</span>
+                  <span className="uppercase font-bold">{activeReceipt.payment_gateway}</span>
+                </div>
+                <div className="flex justify-between font-mono text-[10px]">
+                  <span className="text-slate-500">Gateway Txn:</span>
+                  <span>{activeReceipt.gateway_transaction_id}</span>
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Beneficiary:</span>
-                <span className="font-semibold">{activeReceipt.campaign}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Amount:</span>
-                <span className="font-mono font-bold text-emerald-600 text-sm">{formatNPR(activeReceipt.amount_paisa)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-500">Channel:</span>
-                <span className="uppercase font-bold">{activeReceipt.payment_gateway}</span>
-              </div>
-              <div className="flex justify-between font-mono text-[10px]">
-                <span className="text-slate-500">Gateway Txn:</span>
-                <span>{activeReceipt.gateway_transaction_id}</span>
-              </div>
-            </div>
 
-            <div className="mt-5 pt-3 border-t border-slate-100 flex justify-end space-x-2">
-              <button
-                onClick={() => window.print()}
-                className="px-3 py-1.5 bg-brand-600 text-white rounded-xl text-xs font-bold flex items-center space-x-1"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span>Print</span>
-              </button>
-              <button
-                onClick={() => setActiveReceipt(null)}
-                className="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold"
-              >
-                Close
-              </button>
+              <div className="mt-5 pt-3 border-t border-slate-100 flex justify-end space-x-2">
+                <button
+                  onClick={() => window.print()}
+                  className="px-3 py-1.5 bg-brand-600 text-white rounded-xl text-xs font-bold flex items-center space-x-1"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  <span>Print</span>
+                </button>
+                <button
+                  onClick={() => setActiveReceipt(null)}
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 rounded-xl text-xs font-bold"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </AppLayout>
   );
 }

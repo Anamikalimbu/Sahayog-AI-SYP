@@ -93,3 +93,34 @@ async def test_login_flow(client: AsyncClient):
         "password": "WrongPassword!"
     })
     assert bad_login.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_google_auth_citizen_flow(client: AsyncClient):
+    # 1. Auto-register new citizen via Google endpoint
+    res1 = await client.post("/api/v1/auth/google", json={
+        "email": "anamika.citizen@gmail.com",
+        "full_name": "Anamika Limbu"
+    })
+    assert res1.status_code == 200
+    data1 = res1.json()
+    assert "access_token" in data1
+    assert data1["user"]["email"] == "anamika.citizen@gmail.com"
+    assert data1["user"]["full_name"] == "Anamika Limbu"
+    assert data1["user"]["role"] == "citizen"
+    assert data1["user"]["approval_status"] == "approved"
+
+    # 2. Subsequent login with same Google account
+    res2 = await client.post("/api/v1/auth/google", json={
+        "email": "anamika.citizen@gmail.com"
+    })
+    assert res2.status_code == 200
+    data2 = res2.json()
+    assert data2["user"]["id"] == data1["user"]["id"]
+    assert "access_token" in data2
+
+    # 3. Can access authenticated citizen endpoints with the token
+    me_res = await client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {data2['access_token']}"})
+    assert me_res.status_code == 200
+    assert me_res.json()["email"] == "anamika.citizen@gmail.com"
+

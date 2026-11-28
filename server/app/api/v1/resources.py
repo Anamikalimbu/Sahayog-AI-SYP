@@ -9,10 +9,23 @@ from app.core.rbac import require_coordinator_or_admin, require_admin
 from app.models.user import User
 from app.models.resource import Resource, ResourceType, ResourceTypeEnum
 from app.services.audit import log_audit_event
-from app.schemas.resource import ResourceCreate, ResourceUpdate, ResourceOut
+from app.services.resource_prioritization import compute_resource_prioritization, allocate_resource_units
+from app.schemas.resource import ResourceCreate, ResourceUpdate, ResourceOut, ResourceAllocationIn
 from app.schemas.common import PaginatedResponse
 
 router = APIRouter(prefix="/resources", tags=["Resources"])
+
+
+@router.get("/prioritization")
+async def get_resource_prioritization(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_coordinator_or_admin),
+):
+    """AI-powered resource prioritization engine: evaluates active incidents, urgent needs,
+    casualty risks, and depot proximity to suggest optimal dispatch priorities and deficit alerts.
+    """
+    return await compute_resource_prioritization(db)
+
 
 
 @router.get("/types", response_model=List[str])
@@ -210,6 +223,50 @@ async def get_resource(
         created_at=resource.created_at,
         updated_at=resource.updated_at,
     )
+
+
+@router.post("/{id}/allocate", response_model=ResourceOut)
+async def allocate_resource(
+    id: uuid.UUID,
+    payload: ResourceAllocationIn,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_coordinator_or_admin),
+):
+    """Allocate units of this resource to a specific incident report based on AI priority triage."""
+    try:
+        updated_resource = await allocate_resource_units(
+            db=db,
+            resource_id=id,
+            incident_id=payload.incident_id,
+            quantity=payload.quantity,
+            actor_id=current_user.id,
+            notes=payload.notes,
+        )
+        return ResourceOut(
+            id=updated_resource.id,
+            name=updated_resource.name,
+            resource_type=updated_resource.resource_type,
+            quantity=updated_resource.quantity,
+            unit=updated_resource.unit,
+            allocated_quantity=updated_resource.allocated_quantity,
+            available_quantity=updated_resource.available_quantity,
+            latitude=updated_resource.latitude,
+            longitude=updated_resource.longitude,
+            location_text=updated_resource.location_text,
+            contact_info=updated_resource.contact_info,
+            availability=updated_resource.availability,
+            low_stock_threshold=updated_resource.low_stock_threshold,
+            provider_org=updated_resource.provider_org,
+            department_id=updated_resource.department_id,
+            image_path=updated_resource.image_path,
+            is_low_stock=updated_resource.is_low_stock,
+            is_active=updated_resource.is_active,
+            created_at=updated_resource.created_at,
+            updated_at=updated_resource.updated_at,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
 
 
 @router.patch("/{id}", response_model=ResourceOut)

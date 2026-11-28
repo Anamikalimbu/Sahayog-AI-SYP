@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import api from "@/lib/api";
 import {
   Menu,
   X,
@@ -248,9 +249,72 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
 
   // Load role notifications
   useEffect(() => {
-    const list = SAMPLE_NOTIFICATIONS[role] || SAMPLE_NOTIFICATIONS.citizen;
-    setNotifications(list);
-  }, [role]);
+    if (!user) {
+      setNotifications([]);
+      return;
+    }
+    let isMounted = true;
+    async function loadNotifications() {
+      try {
+        const res = await api.get("/notifications?limit=10");
+        const items = Array.isArray(res) ? res : res.data || [];
+        if (isMounted) {
+          if (items.length > 0) {
+            const normalized = items.map((n) => ({
+              id: n.id,
+              title: n.title,
+              titleNe: n.title,
+              detail: n.body,
+              time: n.created_at
+                ? new Date(n.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                : "Just now",
+              type: (n.type || "").toLowerCase().includes("weather")
+                ? "warning"
+                : (n.type || "").toLowerCase().includes("task")
+                ? "danger"
+                : "info",
+              unread: !n.is_read,
+              link: n.link,
+            }));
+            setNotifications(normalized);
+          } else {
+            const list = SAMPLE_NOTIFICATIONS[role] || SAMPLE_NOTIFICATIONS.citizen;
+            setNotifications(list);
+          }
+        }
+      } catch (err) {
+        if (isMounted) {
+          const list = SAMPLE_NOTIFICATIONS[role] || SAMPLE_NOTIFICATIONS.citizen;
+          setNotifications(list);
+        }
+      }
+    }
+    loadNotifications();
+    const interval = setInterval(loadNotifications, 25000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, [user, role]);
+
+  const handleNotificationClick = async (item) => {
+    if (item.unread && item.id && !String(item.id).startsWith("cn-") && !String(item.id).startsWith("vn-") && !String(item.id).startsWith("cr-") && !String(item.id).startsWith("ad-")) {
+      try {
+        await api.post(`/notifications/${item.id}/read`);
+      } catch (e) {
+        // ignore
+      }
+    }
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === item.id ? { ...n, unread: false } : n))
+    );
+    setShowNotifications(false);
+    if (item.link) {
+      router.push(item.link);
+    } else {
+      router.push(`/${role}/notifications`);
+    }
+  };
 
   // Toggle volunteer duty
   const toggleDuty = () => {
@@ -333,7 +397,12 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
   };
 
   // Mark all notifications read
-  const markAllRead = () => {
+  const markAllRead = async () => {
+    try {
+      await api.post("/notifications/read-all");
+    } catch (e) {
+      // ignore
+    }
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
   };
 
@@ -577,6 +646,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                     displayedNotifications.map((item) => (
                       <div
                         key={item.id}
+                        onClick={() => handleNotificationClick(item)}
                         className={`px-4 py-3 hover:bg-slate-50 transition cursor-pointer flex items-start space-x-3 ${
                           item.unread ? "bg-brand-50/25" : ""
                         }`}

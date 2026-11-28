@@ -25,6 +25,7 @@ import {
   HeartHandshake,
   Wallet,
   SendHorizonal,
+  Bot,
 } from "lucide-react";
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -41,6 +42,7 @@ export default function Sidebar({ isOpen, onClose }) {
     citizen: [
       { href: "/citizen", label: t("nav.dashboard"), icon: LayoutDashboard },
       { href: "/citizen/report", label: "Report Crisis", icon: AlertTriangle, highlight: true },
+      { href: "/chat", label: "AI Crisis Bot", icon: Bot },
       { href: "/citizen/reports", label: t("nav.my_reports"), icon: FileText },
       { href: "/citizen/track", label: t("nav.track_status"), icon: Search },
       { href: "/citizen/donations", label: "My Donations", icon: HeartHandshake },
@@ -57,6 +59,7 @@ export default function Sidebar({ isOpen, onClose }) {
     ],
     coordinator: [
       { href: "/coordinator", label: t("nav.dashboard"), icon: LayoutDashboard },
+      { href: "/chat", label: "AI Crisis Bot", icon: Bot },
       { href: "/coordinator/incidents", label: t("nav.incidents"), icon: AlertTriangle },
       { href: "/coordinator/tasks", label: t("nav.tasks"), icon: CheckSquare },
       { href: "/coordinator/resources", label: t("nav.resources"), icon: Package },

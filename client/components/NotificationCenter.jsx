@@ -14,6 +14,12 @@ import {
   Send,
   Loader2,
   ExternalLink,
+  ShieldAlert,
+  Flame,
+  CloudRain,
+  CheckCircle2,
+  Radio,
+  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -22,16 +28,18 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
   const { t } = useI18n();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filterUnread, setFilterUnread] = useState(false);
+  const [selectedFilter, setSelectedFilter] = useState("all"); // "all", "unread", "weather", "tasks", "system"
   const [sendingTest, setSendingTest] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
+  const [pushStatus, setPushStatus] = useState("default"); // default, granted, denied, subscribing
 
   const fetchNotifications = async () => {
     try {
       setLoading(true);
-      const url = filterUnread ? "/notifications?unread_only=true" : "/notifications";
+      const url = selectedFilter === "unread" ? "/notifications?unread_only=true" : "/notifications";
       const res = await api.get(url);
-      setNotifications(Array.isArray(res) ? res : res.data || []);
+      const list = Array.isArray(res) ? res : res.data || [];
+      setNotifications(list);
     } catch (err) {
       console.error("Failed to load notifications:", err);
     } finally {
@@ -43,7 +51,10 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
     if (user) {
       fetchNotifications();
     }
-  }, [user, filterUnread]);
+    if (typeof window !== "undefined" && "Notification" in window) {
+      setPushStatus(Notification.permission);
+    }
+  }, [user, selectedFilter]);
 
   const markAsRead = async (id) => {
     try {
@@ -60,67 +71,165 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
     try {
       await api.post("/notifications/read-all");
       setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
-      setStatusMessage("All notifications marked as read");
+      setStatusMessage("All notifications marked as read.");
       setTimeout(() => setStatusMessage(null), 3000);
     } catch (err) {
       console.error("Failed to mark all as read:", err);
     }
   };
 
-  const sendTestAlert = async () => {
+  const sendTestAlert = async (type = "weather_alert") => {
     try {
       setSendingTest(true);
-      const res = await api.post("/notifications/test", {
-        title: "Disaster Preparedness Alert",
-        body: "Monsoon river levels monitoring active for Koshi Basin. Ensure mobile devices are charged.",
-        type: "weather_alert",
-      });
-      setNotifications((prev) => [res.data, ...prev]);
-      setStatusMessage("Simulated test notification delivered across enabled channels!");
-      setTimeout(() => setStatusMessage(null), 3000);
+      const alertPayloads = {
+        weather_alert: {
+          title: "Monsoon Flash Flood Warning - Koshi Basin",
+          body: "Elevated river levels recorded at Chatara gauging station. Residents in low-lying wards are advised to remain vigilant.",
+          type: "weather_alert",
+        },
+        task_assigned: {
+          title: "Emergency Task Directive: Water Distribution",
+          body: "Priority allocation of 40 water purification units approved for immediate staging at Sunsari Relief Hub.",
+          type: "task_assigned",
+        },
+        info: {
+          title: "Community Safety Protocol Active",
+          body: "Emergency hotlines active: Nepal Police 100, Fire Brigade 101, Ambulance 102. Report any rising floodwaters immediately.",
+          type: "info",
+        },
+      };
+
+      const payload = alertPayloads[type] || alertPayloads.weather_alert;
+      const res = await api.post("/notifications/test", payload);
+      const newAlert = res.data || res;
+      if (newAlert && newAlert.id) {
+        setNotifications((prev) => [newAlert, ...prev]);
+        setStatusMessage("Simulated test alert dispatched across local network & in-app feed!");
+        setTimeout(() => setStatusMessage(null), 3500);
+      }
     } catch (err) {
       console.error("Failed to trigger test notification:", err);
+      setStatusMessage("Could not trigger test alert. Backend error.");
+      setTimeout(() => setStatusMessage(null), 3500);
     } finally {
       setSendingTest(false);
     }
   };
 
+  const handleEnablePush = async () => {
+    if (typeof window === "undefined" || !("Notification" in window)) {
+      alert("Browser push notifications are not supported by your current browser.");
+      return;
+    }
+
+    try {
+      setPushStatus("subscribing");
+      const permission = await Notification.requestPermission();
+      setPushStatus(permission);
+
+      if (permission === "granted") {
+        // Register mock/active subscription on backend
+        await api.post("/notifications/subscribe", {
+          endpoint: "https://fcm.googleapis.com/fcm/send/demo-sahayog-webpush-token",
+          keys: {
+            p256dh: "BMw5xT1g_demo_key_sahayog_ai_client_p256dh",
+            auth: "auth_token_secret_demo"
+          }
+        });
+        setStatusMessage("Web Push notifications enabled successfully for this device!");
+        setTimeout(() => setStatusMessage(null), 4000);
+      }
+    } catch (err) {
+      console.error("Push registration error:", err);
+      setPushStatus("default");
+    }
+  };
+
   const unreadCount = notifications.filter((n) => !n.is_read).length;
+
+  // Filter items based on selected category
+  const filteredNotifications = notifications.filter((item) => {
+    if (selectedFilter === "unread") return !item.is_read;
+    const itemType = (item.type || "").toLowerCase();
+    if (selectedFilter === "weather") return itemType.includes("weather") || itemType.includes("alert");
+    if (selectedFilter === "tasks") return itemType.includes("task") || itemType.includes("incident");
+    if (selectedFilter === "system") return itemType.includes("audit") || itemType.includes("user") || itemType.includes("info");
+    return true;
+  });
+
+  const getNotificationIcon = (type) => {
+    const tLower = (type || "").toLowerCase();
+    if (tLower.includes("weather") || tLower.includes("flood")) {
+      return (
+        <div className="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+          <CloudRain className="w-4 h-4" />
+        </div>
+      );
+    }
+    if (tLower.includes("task") || tLower.includes("incident") || tLower.includes("alert")) {
+      return (
+        <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <AlertTriangle className="w-4 h-4" />
+        </div>
+      );
+    }
+    if (tLower.includes("audit") || tLower.includes("security")) {
+      return (
+        <div className="w-9 h-9 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+          <ShieldAlert className="w-4 h-4" />
+        </div>
+      );
+    }
+    return (
+      <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+        <Info className="w-4 h-4" />
+      </div>
+    );
+  };
 
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
-              <Bell className="w-5 h-5" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-600 to-red-600 text-white flex items-center justify-center font-bold shadow-sm">
+              <Bell className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">{roleTitle}</h1>
-              <p className="text-xs text-slate-500">
-                In-app alerts, Web Push dispatches, and emergency broadcast stubs
+              <div className="flex items-center space-x-2">
+                <h1 className="text-xl font-black text-slate-900 tracking-tight">{roleTitle}</h1>
+                {unreadCount > 0 && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700 font-extrabold text-xs">
+                    {unreadCount} unread
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Live disaster warnings, incident triage dispatches, and emergency broadcast alerts
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            onClick={() => setFilterUnread(!filterUnread)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
-              filterUnread
-                ? "bg-brand-600 text-white border-brand-600 shadow-sm"
-                : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
-            }`}
-          >
-            {filterUnread ? "Showing Unread Only" : "Show All"}
-          </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Web push toggle */}
+          {pushStatus !== "granted" && (
+            <button
+              onClick={handleEnablePush}
+              disabled={pushStatus === "subscribing"}
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition"
+              title="Enable desktop/mobile browser notifications"
+            >
+              <Radio className="w-3.5 h-3.5 text-slate-500" />
+              <span>{pushStatus === "subscribing" ? "Enabling..." : "Enable Push Alerts"}</span>
+            </button>
+          )}
 
           {unreadCount > 0 && (
             <button
               onClick={markAllAsRead}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition"
             >
               <CheckCheck className="w-4 h-4 text-slate-500" />
               <span>Mark All Read</span>
@@ -128,9 +237,9 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
           )}
 
           <button
-            onClick={sendTestAlert}
+            onClick={() => sendTestAlert("weather_alert")}
             disabled={sendingTest}
-            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold rounded-lg transition"
+            className="inline-flex items-center space-x-1.5 px-4 py-2 bg-gradient-to-r from-red-600 to-brand-600 hover:from-red-500 hover:to-brand-500 text-white text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
           >
             {sendingTest ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -143,91 +252,122 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
       </div>
 
       {statusMessage && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-medium flex items-center justify-between">
-          <span>{statusMessage}</span>
-          <button onClick={() => setStatusMessage(null)} className="text-emerald-600 font-bold">
-            ×
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 text-xs font-bold flex items-center justify-between shadow-2xs">
+          <div className="flex items-center space-x-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{statusMessage}</span>
+          </div>
+          <button onClick={() => setStatusMessage(null)} className="text-emerald-700 font-bold ml-2">
+            &times;
           </button>
         </div>
       )}
 
+      {/* Filter Tabs */}
+      <div className="flex items-center space-x-2 border-b border-slate-200 pb-3 overflow-x-auto text-xs font-bold">
+        {[
+          { id: "all", label: "All Alerts", count: notifications.length },
+          { id: "unread", label: "Unread", count: unreadCount },
+          { id: "weather", label: "Weather & Hazards" },
+          { id: "tasks", label: "Incidents & Tasks" },
+          { id: "system", label: "System & Safety" },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            onClick={() => setSelectedFilter(tab.id)}
+            className={`px-3.5 py-1.5 rounded-xl whitespace-nowrap transition flex items-center space-x-1.5 ${
+              selectedFilter === tab.id
+                ? "bg-slate-900 text-white shadow-xs"
+                : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+            }`}
+          >
+            <span>{tab.label}</span>
+            {tab.count !== undefined && (
+              <span
+                className={`px-1.5 py-0.2 rounded-full text-[10px] ${
+                  selectedFilter === tab.id ? "bg-slate-800 text-slate-200" : "bg-slate-100 text-slate-600"
+                }`}
+              >
+                {tab.count}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+
       {/* Notifications List */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden divide-y divide-slate-100">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden divide-y divide-slate-100">
         {loading ? (
-          <div className="p-12 text-center text-slate-400">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
-            <p className="text-sm">Loading alerts and notifications...</p>
+          <div className="p-14 text-center text-slate-400">
+            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-600" />
+            <p className="text-sm font-semibold">Loading real-time notifications...</p>
           </div>
-        ) : notifications.length === 0 ? (
-          <div className="p-12 text-center text-slate-400">
-            <Bell className="w-10 h-10 mx-auto mb-2 text-slate-300" />
-            <p className="text-sm font-semibold text-slate-600">No notifications found</p>
-            <p className="text-xs text-slate-400 mt-1">
-              You are all caught up with response dispatches and alerts.
+        ) : filteredNotifications.length === 0 ? (
+          <div className="p-14 text-center text-slate-400">
+            <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto mb-3 text-slate-400">
+              <Bell className="w-7 h-7" />
+            </div>
+            <p className="text-sm font-bold text-slate-800">No notifications found</p>
+            <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+              You are all caught up! Simulated or real alerts for disaster warnings, incident triage, and mission directives will appear here.
             </p>
+            <div className="mt-4">
+              <button
+                onClick={() => sendTestAlert("weather_alert")}
+                disabled={sendingTest}
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center space-x-1.5 transition"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-brand-600" />
+                <span>Generate Test Alert Now</span>
+              </button>
+            </div>
           </div>
         ) : (
-          notifications.map((item) => (
+          filteredNotifications.map((item) => (
             <div
               key={item.id}
               className={`p-4 sm:p-5 flex items-start justify-between gap-4 transition ${
-                item.is_read ? "bg-white hover:bg-slate-50/50" : "bg-brand-50/20 hover:bg-brand-50/40"
+                item.is_read ? "bg-white hover:bg-slate-50/50" : "bg-brand-50/30 hover:bg-brand-50/50"
               }`}
             >
-              <div className="flex items-start space-x-3.5">
-                <div
-                  className={`mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                    item.type.includes("task")
-                      ? "bg-blue-100 text-blue-600"
-                      : item.type.includes("alert")
-                      ? "bg-red-100 text-red-600"
-                      : "bg-slate-100 text-slate-600"
-                  }`}
-                >
-                  {item.type.includes("task") ? (
-                    <AlertTriangle className="w-4 h-4" />
-                  ) : item.type.includes("alert") ? (
-                    <AlertTriangle className="w-4 h-4" />
-                  ) : (
-                    <Info className="w-4 h-4" />
-                  )}
-                </div>
+              <div className="flex items-start space-x-3.5 min-w-0">
+                {getNotificationIcon(item.type)}
 
-                <div className="space-y-1">
+                <div className="space-y-1 min-w-0">
                   <div className="flex items-center space-x-2">
                     <h3
                       className={`text-sm ${
-                        item.is_read ? "font-semibold text-slate-700" : "font-bold text-slate-900"
+                        item.is_read ? "font-semibold text-slate-800" : "font-black text-slate-900"
                       }`}
                     >
                       {item.title}
                     </h3>
                     {!item.is_read && (
-                      <span className="w-2 h-2 rounded-full bg-brand-600 shrink-0"></span>
+                      <span className="w-2 h-2 rounded-full bg-red-600 shrink-0" title="Unread alert"></span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">{item.body}</p>
+                  <p className="text-xs text-slate-600 leading-relaxed max-w-3xl">{item.body}</p>
 
-                  <div className="flex items-center space-x-4 pt-1 text-[11px] text-slate-400">
-                    <span className="flex items-center space-x-1">
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-slate-400">
+                    <span className="flex items-center space-x-1 font-mono">
                       <Calendar className="w-3 h-3" />
                       <span>{new Date(item.created_at).toLocaleString()}</span>
                     </span>
                     {item.channel_results && (
-                      <span className="text-slate-400">
-                        Delivered: {Object.keys(item.channel_results).join(", ")}
+                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 font-mono text-[10px]">
+                        Channels: {Object.keys(item.channel_results).join(", ")}
                       </span>
                     )}
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-2 shrink-0">
+              <div className="flex items-center space-x-1.5 shrink-0">
                 {item.link && (
                   <Link
                     href={item.link}
-                    className="p-1.5 text-slate-400 hover:text-brand-600 rounded-lg hover:bg-slate-100 transition"
-                    title="View related item"
+                    className="p-2 text-slate-400 hover:text-brand-600 rounded-xl hover:bg-slate-100 transition"
+                    title="Open related incident or page"
                   >
                     <ExternalLink className="w-4 h-4" />
                   </Link>
@@ -236,7 +376,7 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
                 {!item.is_read && (
                   <button
                     onClick={() => markAsRead(item.id)}
-                    className="p-1.5 text-slate-400 hover:text-emerald-600 rounded-lg hover:bg-emerald-50 transition"
+                    className="p-2 text-slate-400 hover:text-emerald-600 rounded-xl hover:bg-emerald-50 transition"
                     title="Mark as read"
                   >
                     <Check className="w-4 h-4" />

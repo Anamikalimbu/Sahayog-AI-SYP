@@ -22,10 +22,12 @@ from app.schemas.auth import (
     RefreshRequest,
     ForgotPasswordRequest,
     ResetPasswordRequest,
+    GoogleAuthRequest,
 )
 from app.schemas.user import UserCreate, UserOut
 from app.schemas.common import MessageResponse
 from app.services.audit import log_audit_event
+from app.services.notifications.dispatcher import dispatch_notification
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
@@ -125,6 +127,17 @@ async def register(
         after={"email": new_user.email, "role": new_user.role.value, "approval_status": new_user.approval_status.value},
         ip=client_ip
     )
+
+    # Initial safety & preparedness notification
+    await dispatch_notification(
+        db=db,
+        user_id=new_user.id,
+        type="weather_alert",
+        title="Welcome to Sahayog AI Crisis Network",
+        body="Your account is active. You can report emergencies, monitor community alerts, and request relief aid.",
+        link="/citizen" if new_user.role == RoleEnum.CITIZEN else f"/{new_user.role.value}"
+    )
+
     await db.commit()
     await db.refresh(new_user)
 
@@ -196,6 +209,93 @@ async def login(
     access_token = create_access_token(subject=str(user.id), role=user.role.value)
     refresh_token = create_refresh_token(subject=str(user.id))
     set_auth_cookies(response, access_token, refresh_token, remember_me=credentials.remember_me)
+
+    return TokenResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        token_type="bearer",
+        expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        user=UserOut.model_validate(user)
+    )
+
+
+@router.post("/google", response_model=TokenResponse)
+async def google_auth(
+    payload: GoogleAuthRequest,
+    request: Request,
+    response: Response,
+    db: AsyncSession = Depends(get_db)
+):
+    """Authenticate or auto-register a citizen user with their Google / Gmail account."""
+    client_ip = request.client.host if request.client else None
+    email_clean = payload.email.strip().lower()
+
+    result = await db.execute(select(User).where(User.email == email_clean))
+    user = result.scalar_one_or_none()
+
+    if user:
+        if not user.is_active:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Your account has been deactivated. Please contact support."
+            )
+        user.last_login_at = datetime.now(timezone.utc)
+        await log_audit_event(
+            db=db,
+            action="login_google_success",
+            entity_type="user",
+            entity_id=user.id,
+            actor_id=user.id,
+            ip=client_ip
+        )
+        await db.commit()
+        await db.refresh(user)
+    else:
+        # Auto-provision new Citizen account
+        name_fallback = email_clean.split("@")[0].replace(".", " ").replace("_", " ").title()
+        full_name = (payload.full_name or name_fallback).strip()
+        import secrets
+        random_pwd = secrets.token_urlsafe(24) + "A1!"
+
+        user = User(
+            email=email_clean,
+            full_name=full_name,
+            password_hash=get_password_hash(random_pwd),
+            role=RoleEnum.CITIZEN,
+            preferred_language="en",
+            is_active=True,
+            approval_status=ApprovalStatusEnum.APPROVED,
+            last_login_at=datetime.now(timezone.utc),
+        )
+        db.add(user)
+        await db.flush()
+
+        await log_audit_event(
+            db=db,
+            action="user_registered_google",
+            entity_type="user",
+            entity_id=user.id,
+            actor_id=user.id,
+            after={"email": user.email, "role": user.role.value, "provider": "google"},
+            ip=client_ip
+        )
+
+        # Initial welcome notification for new Google citizen
+        await dispatch_notification(
+            db=db,
+            user_id=user.id,
+            type="weather_alert",
+            title="Welcome to Sahayog AI Crisis Network",
+            body="Your Google account is connected. You can report incidents, monitor alerts, and access community resources anytime.",
+            link="/citizen"
+        )
+
+        await db.commit()
+        await db.refresh(user)
+
+    access_token = create_access_token(subject=str(user.id), role=user.role.value)
+    refresh_token = create_refresh_token(subject=str(user.id))
+    set_auth_cookies(response, access_token, refresh_token, remember_me=True)
 
     return TokenResponse(
         access_token=access_token,
