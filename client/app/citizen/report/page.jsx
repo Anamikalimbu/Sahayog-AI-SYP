@@ -7,6 +7,7 @@ import MapPicker from "@/components/MapPicker";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { api } from "@/lib/api";
+import { queueOfflineReport } from "@/lib/offlineSync";
 import {
   AlertTriangle,
   MapPin,
@@ -20,6 +21,7 @@ import {
   Clock,
   ShieldAlert,
   Info,
+  WifiOff,
 } from "lucide-react";
 
 const DISTRICTS = [
@@ -80,6 +82,7 @@ export default function ReportCrisisPage() {
   const [error, setError] = useState("");
   const [draftSavedMessage, setDraftSavedMessage] = useState("");
   const [uploadProgress, setUploadProgress] = useState("");
+  const [savedOfflineUuid, setSavedOfflineUuid] = useState(null);
 
   // Load draft from localStorage on mount (wizard state survives refresh)
   useEffect(() => {
@@ -258,17 +261,76 @@ export default function ReportCrisisPage() {
       media_urls: uploadedUrls,
     };
 
+    // If device is offline, queue report locally
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      queueOfflineReport(payload);
+      localStorage.removeItem("sahayog_report_draft");
+      setSavedOfflineUuid(clientUuid);
+      setSubmitting(false);
+      setUploadProgress("");
+      return;
+    }
+
     try {
       const res = await api.post("/incidents", payload);
       // Clear draft on successful submission
       localStorage.removeItem("sahayog_report_draft");
       router.push(`/citizen/report/submitted/${res.public_id}`);
     } catch (err) {
-      setError(err.message || "Failed to submit report. Please try again.");
+      // If network error, queue offline and notify user
+      if (err.status === 0 || !navigator.onLine || err.message?.toLowerCase().includes("network")) {
+        queueOfflineReport(payload);
+        localStorage.removeItem("sahayog_report_draft");
+        setSavedOfflineUuid(clientUuid);
+      } else {
+        setError(err.message || "Failed to submit report. Please try again.");
+      }
       setSubmitting(false);
       setUploadProgress("");
     }
   };
+
+  if (savedOfflineUuid) {
+    return (
+      <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report Saved Offline">
+        <div className="max-w-xl mx-auto py-12 px-4 text-center">
+          <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+            <WifiOff className="w-8 h-8" />
+          </div>
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">Saved Offline</h2>
+          <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+            You are currently offline or experiencing network connectivity issues. Your crisis report has been safely saved on your device, and <strong>will send automatically</strong> as soon as your connection is restored.
+          </p>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-left">
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Tracking ID (Offline Reference)</p>
+            <p className="text-xs font-mono text-slate-800 break-all select-all font-medium">{savedOfflineUuid}</p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onClick={() => router.push("/citizen")}
+              className="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm"
+            >
+              Go to Citizen Dashboard
+            </button>
+            <button
+              onClick={() => {
+                setSavedOfflineUuid(null);
+                setStep(1);
+                setDescription("");
+                setTitle("");
+                setImmediateNeeds([]);
+                setVulnerableGroups([]);
+                setMediaFiles([]);
+              }}
+              className="w-full sm:w-auto px-6 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition"
+            >
+              Submit Another Report
+            </button>
+          </div>
+        </div>
+      </AppLayout>
+    );
+  }
 
   return (
     <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report a Crisis">

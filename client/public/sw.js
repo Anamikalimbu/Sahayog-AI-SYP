@@ -118,3 +118,16 @@ self.addEventListener("notificationclick", (event) => {
     })
   );
 });
+
+// Background Sync for offline crisis reports
+self.addEventListener("sync", (event) => {
+  if (event.tag === "sync-crisis-reports") {
+    event.waitUntil(
+      self.clients.matchAll({ type: "window" }).then((windowClients) => {
+        for (const client of windowClients) {
+          client.postMessage({ type: "FLUSH_OFFLINE_QUEUE" });
+        }
+      })
+    );
+  }
+});
