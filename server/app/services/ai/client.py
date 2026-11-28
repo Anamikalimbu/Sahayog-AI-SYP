@@ -218,8 +218,97 @@ class MockLLMClient(BaseLLMClient):
         }
 
 
+ALLOWED_CRISIS_TYPES = {"flood", "landslide", "earthquake", "fire", "medical", "other"}
+ALLOWED_URGENCY_LEVELS = {"critical", "high", "medium", "low"}
+ALLOWED_KEYS = {
+    "crisis_type",
+    "people_affected",
+    "immediate_needs",
+    "vulnerable_groups",
+    "district",
+    "location_text",
+    "confidence_score",
+    "normalized_summary",
+    "urgency_level",
+    "model_used"
+}
+
+
+def validate_and_sanitize_crisis_output(data: Any) -> Dict[str, Any]:
+    """Validate extracted crisis data against the fixed schema.
+
+    Rejects and raises ValueError on invalid schema, bad types, or out-of-range values.
+    Clamps confidence_score to [0.0, 1.0] and drops unknown keys.
+    """
+    if not isinstance(data, dict):
+        raise ValueError(f"LLM output must be a JSON object, got {type(data).__name__}")
+
+    # 1. crisis_type (must be an allowed category)
+    crisis_type = str(data.get("crisis_type", "")).strip().lower()
+    if crisis_type not in ALLOWED_CRISIS_TYPES:
+        raise ValueError(f"Invalid crisis_type: '{crisis_type}'. Allowed: {ALLOWED_CRISIS_TYPES}")
+
+    # 2. people_affected (null or 0 <= integer <= 100000)
+    people_affected = data.get("people_affected")
+    if people_affected is not None:
+        try:
+            val = int(people_affected)
+        except (TypeError, ValueError) as e:
+            raise ValueError(f"Invalid people_affected value: {people_affected}") from e
+        if val < 0 or val > 100000:
+            raise ValueError(f"people_affected out of range: {val}")
+        people_affected = val
+
+    # 3. immediate_needs (list of strings)
+    needs = data.get("immediate_needs", [])
+    if not isinstance(needs, list):
+        raise ValueError(f"immediate_needs must be a list, got {type(needs).__name__}")
+    sanitized_needs = [str(n).strip() for n in needs if str(n).strip()]
+
+    # 4. vulnerable_groups (list of strings)
+    vuln = data.get("vulnerable_groups", [])
+    if not isinstance(vuln, list):
+        raise ValueError(f"vulnerable_groups must be a list, got {type(vuln).__name__}")
+    sanitized_vuln = [str(v).strip() for v in vuln if str(v).strip()]
+
+    # 5. confidence_score (clamped strictly to 0.0 .. 1.0)
+    try:
+        conf_val = float(data.get("confidence_score", 0.75))
+        clamped_conf = round(max(0.0, min(1.0, conf_val)), 2)
+    except (TypeError, ValueError) as e:
+        raise ValueError(f"Invalid confidence_score value: {data.get('confidence_score')}") from e
+
+    # 6. urgency_level
+    urgency = str(data.get("urgency_level", "medium")).strip().lower()
+    if urgency not in ALLOWED_URGENCY_LEVELS:
+        urgency = "medium"
+
+    # 7. district & location_text & normalized_summary
+    district = str(data.get("district", "Sunsari")).strip()
+    location_text = str(data.get("location_text", f"{district}, Nepal")).strip()
+    summary = str(data.get("normalized_summary", f"{crisis_type.capitalize()} reported in {district}.")).strip()
+
+    result = {
+        "crisis_type": crisis_type,
+        "people_affected": people_affected,
+        "immediate_needs": sanitized_needs,
+        "vulnerable_groups": sanitized_vuln,
+        "district": district,
+        "location_text": location_text,
+        "confidence_score": clamped_conf,
+        "normalized_summary": summary,
+        "urgency_level": urgency
+    }
+
+    if "model_used" in data:
+        result["model_used"] = str(data["model_used"])
+
+    # Strict key filter: drop any unexpected or hallucinated keys
+    return {k: v for k, v in result.items() if k in ALLOWED_KEYS}
+
+
 class GeminiLLMClient(BaseLLMClient):
-    """Google Gemini API client with automatic fallback to MockLLMClient."""
+    """Google Gemini API client with schema validation and automatic fallback to MockLLMClient."""
 
     def __init__(self, api_key: str, model_name: str = "gemini-1.5-flash"):
         self.api_key = api_key
@@ -267,14 +356,18 @@ class GeminiLLMClient(BaseLLMClient):
                 res_body = response.read().decode("utf-8")
                 data = json.loads(res_body)
                 raw_json = data["candidates"][0]["content"]["parts"][0]["text"]
+                if "```json" in raw_json:
+                    raw_json = raw_json.split("```json")[1].split("```")[0].strip()
+                elif "```" in raw_json:
+                    raw_json = raw_json.split("```")[1].split("```")[0].strip()
                 parsed = json.loads(raw_json)
                 parsed["model_used"] = f"GoogleGemini-{self.model_name}"
-                return parsed
+                return validate_and_sanitize_crisis_output(parsed)
         except Exception as exc:
             logger.warning(f"Gemini API extraction failed ({exc}), falling back to deterministic extractor.")
             fallback_res = self.fallback_client.extract_crisis_data(text)
             fallback_res["model_used"] = "MockRuleBasedExtractor (Gemini-Fallback)"
-            return fallback_res
+            return validate_and_sanitize_crisis_output(fallback_res)
 
 
 def get_llm_client() -> BaseLLMClient:

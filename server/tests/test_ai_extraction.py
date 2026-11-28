@@ -59,3 +59,44 @@ def test_get_llm_client_default():
     client = get_llm_client()
     assert client is not None
     assert isinstance(client, MockLLMClient)
+
+
+def test_schema_validation_and_clamping():
+    from app.services.ai.client import validate_and_sanitize_crisis_output, ALLOWED_KEYS
+
+    # Clamping test
+    raw = {
+        "crisis_type": "flood",
+        "people_affected": 20,
+        "immediate_needs": ["rescue"],
+        "vulnerable_groups": [],
+        "confidence_score": 1.75,
+        "unexpected_key": "hallucinated_data"
+    }
+    sanitized = validate_and_sanitize_crisis_output(raw)
+    assert sanitized["confidence_score"] == 1.0
+    assert "unexpected_key" not in sanitized
+    assert set(sanitized.keys()).issubset(ALLOWED_KEYS)
+
+    # Negative confidence clamping
+    sanitized_neg = validate_and_sanitize_crisis_output(dict(raw, confidence_score=-0.25))
+    assert sanitized_neg["confidence_score"] == 0.0
+
+    # Invalid crisis type rejection
+    with pytest.raises(ValueError, match="Invalid crisis_type"):
+        validate_and_sanitize_crisis_output(dict(raw, crisis_type="cyber_attack"))
+
+    # Invalid people affected rejection
+    with pytest.raises(ValueError, match="out of range"):
+        validate_and_sanitize_crisis_output(dict(raw, people_affected=-5))
+
+
+def test_gemini_client_fallback_and_schema():
+    from app.services.ai.client import GeminiLLMClient
+
+    client = GeminiLLMClient(api_key="invalid_test_key")
+    res = client.extract_crisis_data("Heavy landslide blocking highway in Sindhupalchok, 10 travelers trapped.")
+    assert res["crisis_type"] == "landslide"
+    assert res["people_affected"] == 10
+    assert 0.0 <= res["confidence_score"] <= 1.0
+    assert "Gemini-Fallback" in res["model_used"]
