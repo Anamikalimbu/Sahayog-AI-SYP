@@ -56,3 +56,11 @@ class Resource(TimeStampedUUIDModel):
     @property
     def is_low_stock(self) -> bool:
         return self.available_quantity <= self.low_stock_threshold
+
+
+class ResourceType(TimeStampedUUIDModel):
+    __tablename__ = "resource_types"
+
+    name: Mapped[str] = mapped_column(String(100), unique=True, nullable=False, index=True)
+    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False, index=True)

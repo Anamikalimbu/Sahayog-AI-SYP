@@ -7,12 +7,25 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.deps import get_db, get_current_user
 from app.core.rbac import require_coordinator_or_admin, require_admin
 from app.models.user import User
-from app.models.resource import Resource
+from app.models.resource import Resource, ResourceType, ResourceTypeEnum
 from app.services.audit import log_audit_event
 from app.schemas.resource import ResourceCreate, ResourceUpdate, ResourceOut
 from app.schemas.common import PaginatedResponse
 
 router = APIRouter(prefix="/resources", tags=["Resources"])
+
+
+@router.get("/types", response_model=List[str])
+async def list_available_resource_types(
+    db: AsyncSession = Depends(get_db),
+):
+    """Retrieve allowed active resource types for resource forms and filters."""
+    stmt = select(ResourceType.name).where(ResourceType.is_active == True).order_by(ResourceType.name.asc())
+    res = await db.execute(stmt)
+    names = res.scalars().all()
+    if not names:
+        return [t.value for t in ResourceTypeEnum]
+    return list(names)
 
 
 @router.get("", response_model=PaginatedResponse[ResourceOut])
@@ -98,6 +111,16 @@ async def create_resource(
     db: AsyncSession = Depends(get_db),
     current_user: User = Depends(require_coordinator_or_admin),
 ):
+    # Validate resource type against active types
+    stmt = select(ResourceType.name).where(ResourceType.is_active == True)
+    res = await db.execute(stmt)
+    allowed = set(res.scalars().all()) or {t.value for t in ResourceTypeEnum}
+    if resource_in.resource_type.lower() not in allowed:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Resource type '{resource_in.resource_type}' is not recognized or deactivated. Allowed types: {sorted(list(allowed))}"
+        )
+
     resource = Resource(
         name=resource_in.name,
         resource_type=resource_in.resource_type,

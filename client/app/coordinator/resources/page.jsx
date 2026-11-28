@@ -67,6 +67,23 @@ export default function CoordinatorResourcesPage() {
 
   const [editQuantity, setEditQuantity] = useState(0);
   const [editAvailability, setEditAvailability] = useState("available");
+  const [availableTypes, setAvailableTypes] = useState([
+    "water", "food", "medicine", "shelter", "vehicle", "equipment", "personnel"
+  ]);
+
+  useEffect(() => {
+    async function loadResourceTypes() {
+      try {
+        const types = await api.get("/resources/types");
+        if (Array.isArray(types) && types.length > 0) {
+          setAvailableTypes(types);
+        }
+      } catch (err) {
+        // keep defaults
+      }
+    }
+    loadResourceTypes();
+  }, []);
 
   const fetchResources = async () => {
     try {
@@ -481,15 +498,13 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, resource_type: e.target.value })
                       }
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 capitalize"
                     >
-                      <option value="water">Water & Sanitation</option>
-                      <option value="food">Food & Rations</option>
-                      <option value="medicine">Medical & First Aid</option>
-                      <option value="shelter">Shelter & Tents</option>
-                      <option value="vehicle">Vehicles & Boats</option>
-                      <option value="equipment">Equipment & Tools</option>
-                      <option value="personnel">Rescue Personnel</option>
+                      {availableTypes.map((typeKey) => (
+                        <option key={typeKey} value={typeKey}>
+                          {typeKey.charAt(0).toUpperCase() + typeKey.slice(1)}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

@@ -61,7 +61,9 @@ async def process_incident_ai(incident_id: uuid.UUID) -> Optional[Incident]:
                 incident.vulnerable_groups = combined_vuln
 
             # Low confidence triggers human-in-the-loop review state
-            if incident.ai_confidence < settings.AI_CONFIDENCE_THRESHOLD:
+            from app.models.settings import get_system_setting
+            conf_threshold = await get_system_setting(db, "ai_confidence_threshold", default=settings.AI_CONFIDENCE_THRESHOLD)
+            if incident.ai_confidence < conf_threshold:
                 incident.verification_state = VerificationStateEnum.NEEDS_REVIEW.value
 
             # Recalculate priority score & explainable factors

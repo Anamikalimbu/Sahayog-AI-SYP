@@ -1094,6 +1094,40 @@ async def seed_database():
         await setup_fund_ledger_triggers(conn)
 
     async with AsyncSessionLocal() as session:
+        # 0. Seed System Settings & Resource Types
+        from app.models.settings import SystemSetting
+        from app.models.resource import ResourceType
+
+        st_stmt = select(SystemSetting).limit(1)
+        st_res = await session.execute(st_stmt)
+        if not st_res.scalar_one_or_none():
+            session.add(SystemSetting(
+                ai_confidence_threshold=0.70,
+                duplicate_radius_meters=1000.0,
+                duplicate_window_hours=24,
+                auto_approve_volunteers=False,
+                rate_limit_max_per_min=60,
+                audit_log_retention_days=365,
+                demo_mode=True,
+            ))
+            await session.flush()
+
+        default_types = [
+            ("water", "Clean drinking water, purification tablets, and water tankers"),
+            ("food", "Emergency food rations, dry foods, and community kitchen supplies"),
+            ("medicine", "Medical kits, trauma bandages, prescription medicines, and first aid"),
+            ("shelter", "Emergency tarpaulins, family tents, and temporary shelter kits"),
+            ("vehicle", "Rescue boats, 4x4 transport vehicles, motorcycles, and ambulances"),
+            ("equipment", "Ropes, generators, dewatering pumps, chainsaws, and searchlights"),
+            ("personnel", "Swiftwater rescue teams, emergency doctors, and technical climbers"),
+        ]
+        for rt_name, rt_desc in default_types:
+            rt_stmt = select(ResourceType).where(ResourceType.name == rt_name)
+            rt_res = await session.execute(rt_stmt)
+            if not rt_res.scalar_one_or_none():
+                session.add(ResourceType(name=rt_name, description=rt_desc, is_active=True))
+        await session.flush()
+
         # 1. Seed Departments
         dept_map = {}
         for dept_data in DEMO_DEPARTMENTS:

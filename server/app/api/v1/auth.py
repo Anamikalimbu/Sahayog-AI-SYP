@@ -91,10 +91,13 @@ async def register(
             detail="An account with this email address already exists."
         )
 
-    # Volunteers require approval; citizens are approved immediately
-    approval_status = (
-        ApprovalStatusEnum.PENDING if user_in.role == RoleEnum.VOLUNTEER else ApprovalStatusEnum.APPROVED
-    )
+    # Volunteers require approval unless auto_approve_volunteers is enabled; citizens are approved immediately
+    from app.models.settings import get_system_setting
+    auto_approve = await get_system_setting(db, "auto_approve_volunteers", default=False)
+    if user_in.role == RoleEnum.VOLUNTEER:
+        approval_status = ApprovalStatusEnum.APPROVED if auto_approve else ApprovalStatusEnum.PENDING
+    else:
+        approval_status = ApprovalStatusEnum.APPROVED
 
     new_user = User(
         email=user_in.email.lower(),

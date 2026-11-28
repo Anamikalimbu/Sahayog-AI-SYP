@@ -2,7 +2,8 @@ from app.models.base import Base
 from app.models.user import User, RoleEnum, ApprovalStatusEnum
 from app.models.department import Department
 from app.models.incident import Incident, IncidentMedia
-from app.models.resource import Resource
+from app.models.resource import Resource, ResourceType
+from app.models.settings import SystemSetting
 from app.models.volunteer import VolunteerProfile
 from app.models.task import Task, TaskEvidence
 from app.models.notification import Notification
@@ -19,6 +20,8 @@ __all__ = [
     "Incident",
     "IncidentMedia",
     "Resource",
+    "ResourceType",
+    "SystemSetting",
     "VolunteerProfile",
     "Task",
     "TaskEvidence",

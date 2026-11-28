@@ -51,14 +51,20 @@ def compute_text_similarity(text1: str, text2: str) -> float:
 async def find_duplicate_candidates(
     db: AsyncSession,
     target_incident_id: Optional[uuid.UUID] = None,
-    distance_threshold_m: float = 1000.0,
-    similarity_threshold: float = 0.45
+    distance_threshold_m: Optional[float] = None,
+    similarity_threshold: float = 0.45,
+    window_hours: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     """Scan active incidents to detect potential duplicate candidate pairs.
     
-    Pairs are flagged when spatial proximity (<1km) and text/crisis overlap indicate
+    Pairs are flagged when spatial proximity and text/crisis overlap indicate
     multiple citizens reporting the same localized crisis event.
     """
+    from app.models.settings import get_system_setting
+    if distance_threshold_m is None:
+        distance_threshold_m = await get_system_setting(db, "duplicate_radius_meters", default=1000.0)
+    if window_hours is None:
+        window_hours = await get_system_setting(db, "duplicate_window_hours", default=24)
     stmt = (
         select(Incident)
         .options(selectinload(Incident.media))
@@ -104,6 +110,12 @@ async def find_duplicate_candidates(
             )
             if dist_m > distance_threshold_m:
                 continue
+
+            # Check temporal sliding window (hours)
+            if inc_a.created_at and inc_b.created_at and window_hours:
+                time_diff_hours = abs((inc_a.created_at - inc_b.created_at).total_seconds()) / 3600.0
+                if time_diff_hours > window_hours:
+                    continue
 
             # Check crisis type match
             type_match = (
