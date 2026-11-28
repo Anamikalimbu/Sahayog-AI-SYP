@@ -20,6 +20,7 @@ from app.api.v1 import (
     fund,
     uploads,
     admin,
+    chat,
 )
 from app.db.base import Base
 from app.db.session import engine
@@ -106,6 +107,7 @@ app.include_router(public.router, prefix=settings.API_V1_PREFIX)
 app.include_router(fund.router, prefix=settings.API_V1_PREFIX)
 app.include_router(uploads.router, prefix=settings.API_V1_PREFIX)
 app.include_router(admin.router, prefix=settings.API_V1_PREFIX)
+app.include_router(chat.router, prefix=settings.API_V1_PREFIX)
 
 # Serve uploaded static media
 from fastapi.staticfiles import StaticFiles
