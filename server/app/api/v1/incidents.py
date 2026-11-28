@@ -1,3 +1,4 @@
+import os
 import uuid
 from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, Query, BackgroundTasks, status
@@ -100,13 +101,33 @@ async def create_incident(
     db.add(new_incident)
     await db.flush()
 
+    for media_url in (data.media_urls or []):
+        if not media_url:
+            continue
+        ext = os.path.splitext(media_url)[1].lower()
+        mime_map = {
+            ".png": "image/png",
+            ".webp": "image/webp",
+            ".jpg": "image/jpeg",
+            ".jpeg": "image/jpeg",
+        }
+        mime = mime_map.get(ext, "image/jpeg")
+        media_row = IncidentMedia(
+            incident_id=new_incident.id,
+            file_path=media_url,
+            mime_type=mime,
+            kind="image",
+            uploaded_by=current_user.id
+        )
+        db.add(media_row)
+
     await log_audit_event(
         db=db,
         action="incident_reported",
         entity_type="incident",
         entity_id=new_incident.id,
         actor_id=current_user.id,
-        after={"public_id": new_incident.public_id, "priority_score": score}
+        after={"public_id": new_incident.public_id, "priority_score": score, "media_count": len(data.media_urls or [])}
     )
     await db.commit()
 

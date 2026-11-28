@@ -79,6 +79,7 @@ export default function ReportCrisisPage() {
   const [savingDraft, setSavingDraft] = useState(false);
   const [error, setError] = useState("");
   const [draftSavedMessage, setDraftSavedMessage] = useState("");
+  const [uploadProgress, setUploadProgress] = useState("");
 
   // Load draft from localStorage on mount (wizard state survives refresh)
   useEffect(() => {
@@ -211,6 +212,30 @@ export default function ReportCrisisPage() {
   const handleSubmit = async () => {
     setError("");
     setSubmitting(true);
+    setUploadProgress("");
+
+    let uploadedUrls = [];
+    if (mediaFiles.length > 0) {
+      setUploadProgress(`Uploading 0 of ${mediaFiles.length} photos...`);
+      for (let i = 0; i < mediaFiles.length; i++) {
+        const item = mediaFiles[i];
+        if (item.file) {
+          setUploadProgress(`Uploading photo ${i + 1} of ${mediaFiles.length}...`);
+          const formData = new FormData();
+          formData.append("file", item.file);
+          try {
+            const uploadRes = await api.post("/uploads", formData);
+            uploadedUrls.push(uploadRes.url || uploadRes.file_path);
+          } catch (uploadErr) {
+            setError(`Failed to upload photo "${item.name}": ${uploadErr.message || "Upload failed"}`);
+            setSubmitting(false);
+            setUploadProgress("");
+            return;
+          }
+        }
+      }
+      setUploadProgress("Submitting report...");
+    }
 
     const clientUuid =
       typeof crypto !== "undefined" && crypto.randomUUID
@@ -230,6 +255,7 @@ export default function ReportCrisisPage() {
       district,
       contact_phone: contactPhone || undefined,
       client_uuid: clientUuid,
+      media_urls: uploadedUrls,
     };
 
     try {
@@ -240,6 +266,7 @@ export default function ReportCrisisPage() {
     } catch (err) {
       setError(err.message || "Failed to submit report. Please try again.");
       setSubmitting(false);
+      setUploadProgress("");
     }
   };
 
@@ -679,6 +706,14 @@ export default function ReportCrisisPage() {
                 </div>
               )}
             </div>
+
+            {/* Upload progress message */}
+            {uploadProgress && (
+              <div className="p-3 bg-brand-50 border border-brand-200 rounded-xl text-xs text-brand-800 flex items-center space-x-2">
+                <div className="w-3.5 h-3.5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin flex-shrink-0" />
+                <span>{uploadProgress}</span>
+              </div>
+            )}
 
             {/* Offline note */}
             <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-start space-x-3 text-xs text-slate-600">

@@ -8,6 +8,8 @@ env/
 .venv*/
 server/test_sahayog.db
 test_sahayog.db
+server/uploads/*
+!server/uploads/.gitkeep
 build/
 develop-eggs/
 dist/

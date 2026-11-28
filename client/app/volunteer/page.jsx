@@ -42,6 +42,8 @@ export default function VolunteerDashboard() {
   const [completionNotes, setCompletionNotes] = useState("");
   const [evidenceNote, setEvidenceNote] = useState("");
   const [evidenceFilePath, setEvidenceFilePath] = useState("");
+  const [evidenceFile, setEvidenceFile] = useState(null);
+  const [evidenceUploading, setEvidenceUploading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
 
@@ -150,11 +152,24 @@ export default function VolunteerDashboard() {
     if (!selectedTask) return;
     try {
       setActionLoading(true);
+
+      let finalFilePath = evidenceFilePath.trim();
+      let mimeType = "image/jpeg";
+
+      if (evidenceFile) {
+        setEvidenceUploading(true);
+        const formData = new FormData();
+        formData.append("file", evidenceFile);
+        const uploadRes = await api.post("/uploads", formData);
+        finalFilePath = uploadRes.url || uploadRes.file_path;
+        mimeType = uploadRes.mime_type || evidenceFile.type || "image/jpeg";
+      }
+
       // If evidence note/photo is provided, upload evidence first
-      if (evidenceNote.trim() || evidenceFilePath.trim()) {
+      if (finalFilePath || evidenceNote.trim()) {
         await api.post(`/tasks/${selectedTask.id}/evidence`, {
-          file_path: evidenceFilePath.trim() || "/uploads/field_evidence_stub.jpg",
-          mime_type: "image/jpeg",
+          file_path: finalFilePath,
+          mime_type: mimeType,
           note: evidenceNote.trim() || "Field task completed",
         });
       }
@@ -170,12 +185,14 @@ export default function VolunteerDashboard() {
       setCompletionNotes("");
       setEvidenceNote("");
       setEvidenceFilePath("");
+      setEvidenceFile(null);
       showToast("Mission marked completed! Awaiting coordinator confirmation.");
       setActiveTab("completed");
     } catch (err) {
-      alert(err.response?.data?.detail || "Failed to complete task");
+      alert(err.response?.data?.detail || err.message || "Failed to complete task");
     } finally {
       setActionLoading(false);
+      setEvidenceUploading(false);
     }
   };
 
@@ -669,15 +686,29 @@ export default function VolunteerDashboard() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Evidence Image Attachment Link (Optional)
+                    Upload Field Evidence Photo (JPG, PNG, WebP)
                   </label>
                   <input
-                    type="text"
-                    placeholder="e.g., /uploads/flood_relief_proof.jpg"
-                    value={evidenceFilePath}
-                    onChange={(e) => setEvidenceFilePath(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        if (file.size > 5 * 1024 * 1024) {
+                          alert("Evidence photo must be less than 5 MB");
+                          e.target.value = "";
+                          return;
+                        }
+                        setEvidenceFile(file);
+                      }
+                    }}
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
                   />
+                  {evidenceFile && (
+                    <p className="text-[11px] text-emerald-600 mt-1 font-medium">
+                      Selected: {evidenceFile.name} ({(evidenceFile.size / 1024 / 1024).toFixed(2)} MB)
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex items-center justify-end space-x-2 pt-2">

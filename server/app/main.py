@@ -18,6 +18,7 @@ from app.api.v1 import (
     analytics,
     public,
     fund,
+    uploads,
 )
 from app.db.base import Base
 from app.db.session import engine
@@ -102,6 +103,14 @@ app.include_router(audit.router, prefix=settings.API_V1_PREFIX)
 app.include_router(analytics.router, prefix=settings.API_V1_PREFIX)
 app.include_router(public.router, prefix=settings.API_V1_PREFIX)
 app.include_router(fund.router, prefix=settings.API_V1_PREFIX)
+app.include_router(uploads.router, prefix=settings.API_V1_PREFIX)
+
+# Serve uploaded static media
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
 
 
 # Global Exception Handler for uniform JSON error responses

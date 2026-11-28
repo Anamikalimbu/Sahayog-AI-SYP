@@ -154,6 +154,37 @@ function TrackStatusContent() {
               </p>
             </div>
 
+            {/* Attached Photos */}
+            {incident.media && incident.media.length > 0 && (
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+                <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block mb-2">
+                  Attached Photos ({incident.media.length})
+                </span>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {incident.media.map((m) => {
+                    const fileSrc = m.file_path.startsWith("http")
+                      ? m.file_path
+                      : `${process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace("/api/v1", "") : "http://localhost:8000"}${m.file_path.startsWith("/") ? "" : "/"}${m.file_path}`;
+                    return (
+                      <a
+                        key={m.id}
+                        href={fileSrc}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block group rounded-xl overflow-hidden border border-slate-200 bg-white hover:opacity-90 transition"
+                      >
+                        <img
+                          src={fileSrc}
+                          alt="Report photo"
+                          className="w-full h-28 object-cover group-hover:scale-105 transition duration-200"
+                        />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* 5-Step Timeline */}
             <div className="pt-2">
               <h4 className="font-bold text-sm text-slate-900 mb-6">

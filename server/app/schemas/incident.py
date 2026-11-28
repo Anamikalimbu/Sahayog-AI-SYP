@@ -28,6 +28,7 @@ class IncidentCreate(BaseModel):
     contact_phone: Optional[str] = None
     client_uuid: Optional[str] = None
     is_draft: bool = False
+    media_urls: List[str] = Field(default_factory=list)
 
 
 class IncidentUpdate(BaseModel):

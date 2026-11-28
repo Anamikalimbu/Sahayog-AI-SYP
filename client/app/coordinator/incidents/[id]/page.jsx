@@ -323,6 +323,37 @@ export default function IncidentDetailTriagePage() {
                     </div>
                   </div>
                 )}
+
+                {/* Attached Evidence Photos */}
+                {incident.media && incident.media.length > 0 && (
+                  <div>
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">
+                      Attached Photos & Evidence ({incident.media.length})
+                    </span>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {incident.media.map((m) => {
+                        const fileSrc = m.file_path.startsWith("http")
+                          ? m.file_path
+                          : `${process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace("/api/v1", "") : "http://localhost:8000"}${m.file_path.startsWith("/") ? "" : "/"}${m.file_path}`;
+                        return (
+                          <a
+                            key={m.id}
+                            href={fileSrc}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block group rounded-xl overflow-hidden border border-slate-200 bg-slate-100 hover:opacity-90 transition"
+                          >
+                            <img
+                              src={fileSrc}
+                              alt="Incident evidence"
+                              className="w-full h-32 object-cover group-hover:scale-105 transition duration-200"
+                            />
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
