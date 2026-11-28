@@ -25,15 +25,15 @@ Sahayog AI exposes a structured RESTful API developed with FastAPI, Pydantic v2 
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| `POST` | `/incidents` | Authenticated | Submits report with client UUID idempotency & background AI |
+| `POST` | `/incidents` | Authenticated | Submits report with client UUID idempotency, optional `media_urls`, & background AI |
 | `GET` | `/incidents` | Authenticated | Paginated incident list (Role-filtered: Citizen vs Coordinator) |
 | `GET` | `/incidents/map` | Public | Lightweight map pins (`id`, `lat`, `lon`, `priority_label`, `score`) |
-| `GET` | `/incidents/track/{public_id}` | Public | Citizen lookup by human-readable `SG-xxxx` code |
-| `GET` | `/incidents/duplicates/candidates` | Coordinator | Spatial radius (<1km) & trigram text similarity candidate pairs |
+| `GET` | `/incidents/track/{public_id}` | Public | Citizen lookup by human-readable `SG-xxxx` code (includes media photos) |
+| `GET` | `/incidents/duplicates/candidates` | Coordinator | Spatial radius & trigram text similarity candidate pairs using system settings |
 | `POST` | `/incidents/{primary_id}/merge/{dup_id}` | Coordinator | Executes coordinator-verified merge with audit trail |
 | `POST` | `/incidents/{id}/reprocess-ai` | Coordinator | Re-triggers bilingual NLP extraction & scoring pipeline |
 | `GET` | `/incidents/{id}/recommendations` | Coordinator | Rule-based ranked volunteer & staging resource recommendations |
-| `GET` | `/incidents/{id}` | Authenticated | Full incident inspection & explainable factor breakdown |
+| `GET` | `/incidents/{id}` | Authenticated | Full incident inspection, photos, & explainable factor breakdown |
 | `PATCH` | `/incidents/{id}` | Coordinator | Edits incident fields, notes, and priority override |
 | `POST` | `/incidents/{id}/verify` | Coordinator | Confirms verification (+10 verification factor boost) |
 | `POST` | `/incidents/{id}/reject` | Coordinator | Marks incident rejected/invalid (0 score boost) |
@@ -65,6 +65,7 @@ Governed by a strict finite state machine (`VALID_TASK_TRANSITIONS`):
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | `GET` | `/resources` | Authenticated | Filter by category, location, and low stock status |
+| `GET` | `/resources/types` | Authenticated | Lists active resource categories/types for forms |
 | `POST` | `/resources` | Coordinator | Registers new resource pool or supply stockpile |
 | `GET` | `/resources/{id}` | Authenticated | Specific resource pool inspection |
 | `PATCH` | `/resources/{id}` | Coordinator | Updates stock levels, allocation thresholds, or coordinates |
@@ -110,3 +111,29 @@ Governed by a strict finite state machine (`VALID_TASK_TRANSITIONS`):
 |---|---|---|---|
 | `GET` | `/analytics/overview` | Coordinator | Aggregated KPIs, crisis type, district, and velocity metrics |
 | `GET` | `/analytics/export/csv` | Coordinator | Streams official CSV crisis situation report download |
+
+---
+
+## 9. Real Media Uploads & Evidence Vault (`/uploads`)
+
+Static files served securely at `GET /uploads/{filename}`.
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/uploads` | Authenticated | Multipart file upload (JPEG, PNG, WebP; max 5MB). Sanitizes filenames, strips EXIF GPS metadata for privacy, stores under `/server/uploads/`, and returns `{ url, file_path, filename }` |
+
+---
+
+## 10. Persistent System Settings & Admin Operations (`/admin`)
+
+Full audit-trailed system configuration managed by administrators.
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/admin/settings` | Admin Only | Retrieves current persistent system settings (`ai_confidence_threshold`, `duplicate_radius_meters`, `duplicate_window_hours`, `auto_approve_volunteers`, `rate_limit_max_per_min`, `audit_log_retention_days`, `demo_mode`) |
+| `PUT` | `/admin/settings` | Admin Only | Updates persistent system settings with before/after audit logging |
+| `GET` | `/admin/resource-types` | Admin Only | Lists all active and inactive resource types |
+| `POST` | `/admin/resource-types` | Admin Only | Creates a new configurable resource type (`code`, `name`, `unit`) |
+| `PUT` | `/admin/resource-types/{id}` | Admin Only | Updates or renames an existing resource type |
+| `DELETE` | `/admin/resource-types/{id}` | Admin Only | Deactivates a resource type |
+

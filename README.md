@@ -61,11 +61,13 @@ cd server
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+# Includes: greenlet, aiosqlite, email-validator, fastapi, sqlalchemy, pydantic
 
-# Run migrations and seed data
+# Run database migrations and seed baseline accounts & settings
+python -m alembic upgrade head
 python -m app.seed.seed
 
-# Run tests
+# Run test suite
 pytest -v
 
 # Start FastAPI server
@@ -76,5 +78,51 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```bash
 cd client
 npm install
-npm run dev
+npm run build   # Production build verification
+npm run dev     # Starts Next.js development server at http://localhost:3000
 ```
+
+---
+
+## 6. Key Environment Variables
+
+Configured in `.env` (copy from `.env.example`):
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | `postgresql+asyncpg://sahayog:sahayog_secret@localhost:5432/sahayog_db` | Async SQLAlchemy PostgreSQL connection string |
+| `AI_MODE` | `demo` | `demo` (uses deterministic bilingual heuristic extractor) or `production` |
+| `LLM_API_KEY` / `GEMINI_API_KEY` | *(empty)* | Optional Google Gemini API key for live LLM extraction |
+| `LLM_MODEL` | `gemini-1.5-flash` | Gemini model variant |
+| `UPLOAD_DIR` | `server/uploads` | Directory where uploaded incident and evidence media are stored |
+| `MAX_UPLOAD_SIZE_MB` | `5` | Maximum upload file size in megabytes |
+| `CORS_ORIGINS` | `http://localhost:3000` | Allowed frontend origins |
+
+---
+
+## 7. System Evaluation & LLM Verification
+
+### Run Comprehensive Benchmark Evaluation:
+Evaluates multilingual extraction across 45 synthetic crisis reports (English, Nepali Devanagari, Romanized Nepali), 32 duplicate detection pairs, and Spearman rank urgency agreement.
+
+```bash
+python eval/evaluate.py
+```
+- Outputs machine-readable metrics: `eval/results.json`
+- Generates defense-ready Markdown tables: `eval/RESULTS.md`
+
+### Run Live LLM Verification & Schema Validation:
+Runs 5 crisis reports through `GeminiLLMClient`, tests output clamping (0.0..1.0), drops unknown keys, validates against fixed schemas, and verifies resilient fallback.
+
+```bash
+python server/scripts/check_llm.py
+```
+
+---
+
+## 8. Offline First & Progressive Web App (PWA)
+
+- **Offline Outbox Queue:** Citizen reports submitted with no internet connectivity are safely stored in device `localStorage` with a unique `client_uuid` for idempotency.
+- **Auto-Sync:** Triggers on browser `"online"` events and on app startup, automatically flushing queued distress calls.
+- **Service Worker Background Sync:** Registers `sync-crisis-reports` via `public/sw.js` on supported browsers.
+- **Queued Badge:** A persistent banner in the citizen interface alerts users of pending reports with an option for manual sync.
