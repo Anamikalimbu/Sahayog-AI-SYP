@@ -4,6 +4,7 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import AppLayout from "@/components/AppLayout";
 import { api } from "@/lib/api";
+import IncidentTimeline from "@/components/IncidentTimeline";
 import {
   Search,
   CheckCircle,
@@ -23,6 +24,7 @@ function TrackStatusContent() {
 
   const [searchId, setSearchId] = useState(queryId);
   const [incident, setIncident] = useState(null);
+  const [timelineEvents, setTimelineEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -33,10 +35,24 @@ function TrackStatusContent() {
     setLoading(true);
     setError("");
     setIncident(null);
+    setTimelineEvents([]);
 
     try {
       const data = await api.get(`/incidents/track/${encodeURIComponent(target.trim())}`);
       setIncident(data);
+      try {
+        const timelineRes = await api.get(
+          `/incidents/${encodeURIComponent(data.public_id)}/timeline?tracking_code=${encodeURIComponent(data.public_id)}`
+        );
+        const events = Array.isArray(timelineRes?.data)
+          ? timelineRes.data
+          : Array.isArray(timelineRes)
+          ? timelineRes
+          : [];
+        setTimelineEvents(events);
+      } catch (tErr) {
+        console.warn("Failed to fetch incident timeline:", tErr);
+      }
     } catch (err) {
       setError(err.message || `No incident found matching tracking ID '${target}'.`);
     } finally {
@@ -185,124 +201,9 @@ function TrackStatusContent() {
               </div>
             )}
 
-            {/* 5-Step Timeline */}
+            {/* Dynamic Incident Timeline (Simplified for Citizen Public View) */}
             <div className="pt-2">
-              <h4 className="font-bold text-sm text-slate-900 mb-6">
-                Verification & Response Timeline
-              </h4>
-
-              <div className="relative pl-6 space-y-8 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
-                {/* Stage 1: Submitted */}
-                <div className="relative">
-                  <span className="absolute -left-6 top-0 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold ring-4 ring-white">
-                    ✓
-                  </span>
-                  <div>
-                    <h5 className="font-bold text-xs text-slate-900">Incident Reported & Queued</h5>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Logged via {incident.source.toUpperCase()} with client tracking UUID.
-                    </p>
-                    <span className="text-[10px] text-slate-400 block mt-1">
-                      {new Date(incident.created_at).toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Stage 2: AI Structuring */}
-                <div className="relative">
-                  <span className="absolute -left-6 top-0 w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center text-[10px] font-bold ring-4 ring-white">
-                    ✓
-                  </span>
-                  <div>
-                    <div className="flex items-center space-x-2">
-                      <h5 className="font-bold text-xs text-slate-900">AI Extraction & Urgency Scoring</h5>
-                      <span className="px-1.5 py-0.2 bg-brand-50 text-brand-700 text-[10px] font-semibold rounded">
-                        Confidence: {(incident.ai_confidence * 100).toFixed(0)}%
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Multilingual NLP classified as <span className="font-semibold text-slate-700">{incident.crisis_type}</span>. Priority calculated as <span className="font-semibold text-slate-700">{incident.priority_score}/100</span>.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Stage 3: Verification */}
-                <div className="relative">
-                  <span
-                    className={`absolute -left-6 top-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ring-4 ring-white ${
-                      incident.verification_state === "verified"
-                        ? "bg-emerald-500 text-white"
-                        : "bg-amber-400 text-white animate-pulse"
-                    }`}
-                  >
-                    {incident.verification_state === "verified" ? "✓" : "3"}
-                  </span>
-                  <div>
-                    <div className="flex items-center space-x-2">
-                      <h5 className="font-bold text-xs text-slate-900">Coordinator Verification</h5>
-                      <span
-                        className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded ${
-                          incident.verification_state === "verified"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-amber-100 text-amber-800"
-                        }`}
-                      >
-                        {incident.verification_state}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      {incident.verification_state === "verified"
-                        ? "Verified by Koshi Disaster Response HQ. Coordinates and casualty metrics confirmed."
-                        : "Under review by regional emergency coordinator."}
-                    </p>
-                    {incident.coordinator_notes && (
-                      <p className="text-[11px] text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-200 mt-2 font-mono">
-                        Note: {incident.coordinator_notes}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* Stage 4: Assignment */}
-                <div className="relative">
-                  <span
-                    className={`absolute -left-6 top-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ring-4 ring-white ${
-                      incident.status === "assigned" || incident.status === "in_progress" || incident.status === "resolved"
-                        ? "bg-emerald-500 text-white"
-                        : "bg-slate-200 text-slate-500"
-                    }`}
-                  >
-                    {incident.status === "assigned" || incident.status === "in_progress" || incident.status === "resolved" ? "✓" : "4"}
-                  </span>
-                  <div>
-                    <h5 className="font-bold text-xs text-slate-900">Field Responder Task Assignment</h5>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      Matching nearest approved volunteers and staging relief supplies.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Stage 5: Resolution */}
-                <div className="relative">
-                  <span
-                    className={`absolute -left-6 top-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ring-4 ring-white ${
-                      incident.status === "resolved"
-                        ? "bg-emerald-500 text-white"
-                        : "bg-slate-200 text-slate-500"
-                    }`}
-                  >
-                    {incident.status === "resolved" ? "✓" : "5"}
-                  </span>
-                  <div>
-                    <h5 className="font-bold text-xs text-slate-900">Completion & Relief Confirmation</h5>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
-                      {incident.status === "resolved"
-                        ? "Task completed with field photo evidence and confirmed by response coordinator."
-                        : "Field actions in progress."}
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <IncidentTimeline events={timelineEvents} simplified={true} />
             </div>
           </div>
         )}

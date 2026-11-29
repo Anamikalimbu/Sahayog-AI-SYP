@@ -79,6 +79,20 @@ async def process_incident_ai(incident_id: uuid.UUID) -> Optional[Incident]:
             incident.priority_label = new_label
             incident.priority_factors = new_factors
 
+            from app.services.audit import log_audit_event
+            await log_audit_event(
+                db=db,
+                action="ai_structured",
+                entity_type="incident",
+                entity_id=incident.id,
+                actor_id=None,
+                after={
+                    "ai_confidence": incident.ai_confidence,
+                    "crisis_type": incident.crisis_type,
+                    "priority_score": new_score
+                }
+            )
+
             await db.commit()
             await db.refresh(incident)
             logger.info(f"AI Pipeline completed for incident {incident.public_id} (Score: {new_score}, Conf: {incident.ai_confidence})")

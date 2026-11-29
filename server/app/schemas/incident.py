@@ -120,3 +120,14 @@ class DuplicateCandidateOut(BaseModel):
     match_score: float
     merge_preview: DuplicateMergePreview
 
+
+class TimelineEventOut(BaseModel):
+    id: str
+    event_type: str
+    label: str
+    timestamp: datetime
+    actor_role: Optional[str] = None
+    details: Optional[Dict[str, Any]] = None
+
+    model_config = ConfigDict(from_attributes=True)
+

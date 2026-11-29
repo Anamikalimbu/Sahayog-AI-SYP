@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
+import IncidentTimeline from "@/components/IncidentTimeline";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -53,6 +54,7 @@ export default function IncidentDetailTriagePage() {
 
   const [incident, setIncident] = useState(null);
   const [recommendations, setRecommendations] = useState(null);
+  const [timelineEvents, setTimelineEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [savingNotes, setSavingNotes] = useState(false);
   const [reprocessing, setReprocessing] = useState(false);
@@ -66,16 +68,33 @@ export default function IncidentDetailTriagePage() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
+  const fetchTimeline = async () => {
+    try {
+      const res = await api.get(`/incidents/${id}/timeline`);
+      const events = Array.isArray(res?.data) ? res.data : Array.isArray(res) ? res : [];
+      setTimelineEvents(events);
+    } catch (err) {
+      console.error("Failed to load timeline:", err);
+    }
+  };
+
   const fetchIncident = async () => {
     try {
       setLoading(true);
-      const [res, recRes] = await Promise.all([
+      const [res, recRes, timelineRes] = await Promise.all([
         api.get(`/incidents/${id}`),
         api.get(`/incidents/${id}/recommendations`).catch(() => null),
+        api.get(`/incidents/${id}/timeline`).catch(() => []),
       ]);
       const data = res.data || res;
       setIncident(data);
       setRecommendations(recRes?.data || recRes || null);
+      const timelineData = Array.isArray(timelineRes?.data)
+        ? timelineRes.data
+        : Array.isArray(timelineRes)
+        ? timelineRes
+        : [];
+      setTimelineEvents(timelineData);
       setCoordinatorNotes(data.coordinator_notes || "");
       setOverridePriority(data.priority_label || "high");
       setOverrideCrisisType(data.crisis_type || "flood");
@@ -92,6 +111,7 @@ export default function IncidentDetailTriagePage() {
       const res = await api.post(`/incidents/${id}/reprocess-ai`);
       const updated = res.data || res;
       setIncident(updated);
+      await fetchTimeline();
       showToast("AI extraction & scoring re-processed successfully!");
     } catch (err) {
       alert("Failed to re-process AI: " + (err.response?.data?.detail || err.message));
@@ -111,6 +131,7 @@ export default function IncidentDetailTriagePage() {
       const res = await api.post(`/incidents/${id}/verify`);
       const updated = res.data || res;
       setIncident(updated);
+      await fetchTimeline();
       showToast("Incident officially verified!");
     } catch (err) {
       alert("Failed to verify: " + (err.response?.data?.detail || err.message));
@@ -124,6 +145,7 @@ export default function IncidentDetailTriagePage() {
       const res = await api.post(`/incidents/${id}/reject`);
       const updated = res.data || res;
       setIncident(updated);
+      await fetchTimeline();
       showToast("Incident marked as rejected.");
     } catch (err) {
       alert("Failed to reject: " + (err.response?.data?.detail || err.message));
@@ -141,6 +163,7 @@ export default function IncidentDetailTriagePage() {
       });
       const updated = res.data || res;
       setIncident(updated);
+      await fetchTimeline();
       showToast("Coordinator triage notes & overrides saved.");
     } catch (err) {
       alert("Failed to save: " + (err.response?.data?.detail || err.message));
@@ -722,6 +745,9 @@ export default function IncidentDetailTriagePage() {
                 </button>
               </form>
             </div>
+
+            {/* Incident Chronological Timeline */}
+            <IncidentTimeline events={timelineEvents} simplified={false} />
           </div>
         </div>
       </div>

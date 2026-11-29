@@ -166,5 +166,26 @@
     "footer_desc": "AI Assisted Community Crisis Intelligence Platform for Nepal. Built as a Second Year Project (SYP) at Itahari International College / London Metropolitan University.",
     "footer_prototype": "Prototype: simulated data for demonstration purposes.",
     "footer_privacy": "Privacy Policy"
+  },
+  "timeline": {
+    "title": "Incident Timeline",
+    "simplified_title": "Response Timeline",
+    "empty": "No timeline events recorded yet.",
+    "role_citizen": "Citizen",
+    "role_coordinator": "Coordinator",
+    "role_volunteer": "Volunteer",
+    "role_admin": "Admin",
+    "role_system": "System / AI",
+    "reported": "Incident reported",
+    "ai_structured": "AI structured crisis details",
+    "edited": "Incident details updated",
+    "verified": "Incident verified",
+    "rejected": "Incident rejected",
+    "duplicate_merged": "Duplicate report merged",
+    "task_assigned": "Task assigned",
+    "task_accepted": "Task accepted",
+    "task_in_progress": "Task in progress",
+    "task_completed": "Task completed",
+    "task_confirmed": "Task confirmed"
   }
 }

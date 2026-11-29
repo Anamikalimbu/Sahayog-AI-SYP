@@ -1,12 +1,13 @@
 import os
 import uuid
+from datetime import datetime, timedelta
 from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, Query, BackgroundTasks, status
 from sqlalchemy import select, func, or_, desc, asc
 from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.deps import get_current_user
+from app.core.deps import get_current_user, get_optional_current_user
 from app.core.rbac import require_coordinator, require_any_authenticated
 from app.db.session import get_db
 from app.models.incident import (
@@ -18,12 +19,15 @@ from app.models.incident import (
     AIStatusEnum,
 )
 from app.models.user import User, RoleEnum
+from app.models.audit import AuditLog
+from app.models.task import Task
 from app.schemas.incident import (
     IncidentCreate,
     IncidentUpdate,
     IncidentOut,
     IncidentMapItem,
     DuplicateCandidateOut,
+    TimelineEventOut,
 )
 from app.schemas.common import PaginatedResponse, MessageResponse
 from app.services.incidents import generate_public_id, compute_preliminary_score
@@ -320,6 +324,342 @@ async def get_incident_detail(
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
 
     return IncidentOut.model_validate(incident)
+
+
+@router.get("/{incident_id}/timeline", response_model=List[TimelineEventOut])
+async def get_incident_timeline(
+    incident_id: str,
+    tracking_code: Optional[str] = None,
+    current_user: Optional[User] = Depends(get_optional_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """Retrieve ordered timeline of events for an incident built from audit logs and task history."""
+    query = select(Incident)
+    is_public_code_lookup = False
+    try:
+        uuid_val = uuid.UUID(incident_id)
+        query = query.where(Incident.id == uuid_val)
+    except ValueError:
+        is_public_code_lookup = True
+        query = query.where(func.upper(Incident.public_id) == incident_id.strip().upper())
+
+    result = await db.execute(query)
+    incident = result.scalar_one_or_none()
+    if not incident:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Incident not found.")
+
+    # Access control:
+    # Coordinators and Admins have full access.
+    # Citizens can access their own incident, or a tracked incident (by SG-xxxx code lookup or matching tracking_code).
+    is_tracked = is_public_code_lookup or (
+        tracking_code is not None and tracking_code.strip().upper() == incident.public_id.upper()
+    )
+
+    if current_user:
+        if current_user.role in [RoleEnum.COORDINATOR, RoleEnum.ADMIN]:
+            pass  # Full access
+        elif current_user.role == RoleEnum.CITIZEN:
+            if incident.reporter_id != current_user.id and not is_tracked:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Access denied. Citizens can only view timeline for their own incidents or tracked public reports."
+                )
+        else:  # Volunteer
+            if not is_tracked:
+                t_check = await db.execute(
+                    select(Task.id).where(Task.incident_id == incident.id, Task.assigned_to == current_user.id)
+                )
+                if not t_check.scalar_one_or_none():
+                    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+    else:
+        # Public / unauthenticated tracking
+        if not is_tracked:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required.")
+
+    # 1. Fetch all audit logs for this incident
+    incident_id_str = str(incident.id)
+    audit_res = await db.execute(
+        select(AuditLog)
+        .where(
+            AuditLog.entity_type == "incident",
+            AuditLog.entity_id == incident_id_str
+        )
+        .order_by(AuditLog.created_at.asc())
+    )
+    incident_audits = audit_res.scalars().all()
+
+    # 2. Fetch all tasks for this incident
+    tasks_res = await db.execute(
+        select(Task).where(Task.incident_id == incident.id).order_by(Task.created_at.asc())
+    )
+    tasks = tasks_res.scalars().all()
+    tasks_by_id = {str(t.id): t for t in tasks}
+
+    task_audits = []
+    if tasks_by_id:
+        task_audits_res = await db.execute(
+            select(AuditLog)
+            .where(
+                AuditLog.entity_type == "task",
+                AuditLog.entity_id.in_(list(tasks_by_id.keys()))
+            )
+            .order_by(AuditLog.created_at.asc())
+        )
+        task_audits = task_audits_res.scalars().all()
+
+    # 3. Resolve actor roles
+    actor_ids = set()
+    for a in incident_audits + task_audits:
+        if a.actor_id:
+            actor_ids.add(a.actor_id)
+    if incident.reporter_id:
+        actor_ids.add(incident.reporter_id)
+
+    users_role_map = {}
+    if actor_ids:
+        u_res = await db.execute(select(User.id, User.role).where(User.id.in_(list(actor_ids))))
+        for u_id, role in u_res.all():
+            users_role_map[u_id] = role.value if hasattr(role, "value") else str(role)
+
+    events: List[TimelineEventOut] = []
+    seen_event_types = set()
+
+    # Process incident audit logs
+    for a in incident_audits:
+        actor_role = users_role_map.get(a.actor_id, "coordinator" if a.actor_id else "system")
+        if a.action == "incident_reported":
+            seen_event_types.add("reported")
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="reported",
+                label="Incident reported",
+                timestamp=a.created_at,
+                actor_role=actor_role or "citizen",
+                details=a.after
+            ))
+        elif a.action == "ai_structured":
+            seen_event_types.add("ai_structured")
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="ai_structured",
+                label="AI structured crisis details",
+                timestamp=a.created_at,
+                actor_role="system",
+                details=a.after
+            ))
+        elif a.action in ["incident_updated_by_coordinator", "incident_updated"]:
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="edited",
+                label="Incident details updated",
+                timestamp=a.created_at,
+                actor_role=actor_role,
+                details=a.after
+            ))
+        elif a.action == "incident_verified":
+            seen_event_types.add("verified")
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="verified",
+                label="Incident verified by coordinator",
+                timestamp=a.created_at,
+                actor_role=actor_role,
+                details=a.after
+            ))
+        elif a.action == "incident_rejected":
+            seen_event_types.add("rejected")
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="rejected",
+                label="Incident rejected by coordinator",
+                timestamp=a.created_at,
+                actor_role=actor_role,
+                details=a.after
+            ))
+        elif a.action == "incident_merged":
+            seen_event_types.add("duplicate_merged")
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="duplicate_merged",
+                label="Duplicate report merged",
+                timestamp=a.created_at,
+                actor_role=actor_role,
+                details=a.after
+            ))
+
+    # Process task audit logs
+    processed_task_actions = set()
+    for a in task_audits:
+        t = tasks_by_id.get(a.entity_id)
+        task_title = t.title if t else "Response Task"
+        actor_role = users_role_map.get(a.actor_id, "coordinator" if a.actor_id else "system")
+
+        if a.action == "create_task":
+            processed_task_actions.add((a.entity_id, "task_assigned"))
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_assigned",
+                label=f"Task assigned: {task_title}",
+                timestamp=a.created_at,
+                actor_role="coordinator",
+                details=a.after
+            ))
+        elif a.action == "accept_task":
+            processed_task_actions.add((a.entity_id, "task_accepted"))
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_accepted",
+                label=f"Task accepted: {task_title}",
+                timestamp=a.created_at,
+                actor_role="volunteer",
+                details=a.after
+            ))
+        elif a.action == "task_progress":
+            processed_task_actions.add((a.entity_id, "task_in_progress"))
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_in_progress",
+                label=f"Task in progress: {task_title}",
+                timestamp=a.created_at,
+                actor_role="volunteer",
+                details=a.after
+            ))
+        elif a.action == "complete_task":
+            processed_task_actions.add((a.entity_id, "task_completed"))
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_completed",
+                label=f"Task completed: {task_title}",
+                timestamp=a.created_at,
+                actor_role="volunteer",
+                details=a.after
+            ))
+        elif a.action == "confirm_task":
+            processed_task_actions.add((a.entity_id, "task_confirmed"))
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_confirmed",
+                label=f"Task confirmed: {task_title}",
+                timestamp=a.created_at,
+                actor_role="coordinator",
+                details=a.after
+            ))
+        elif a.action == "cancel_task":
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_cancelled",
+                label=f"Task cancelled: {task_title}",
+                timestamp=a.created_at,
+                actor_role="coordinator",
+                details=a.after
+            ))
+        elif a.action == "reject_task":
+            events.append(TimelineEventOut(
+                id=str(a.id),
+                event_type="task_rejected",
+                label=f"Task declined: {task_title}",
+                timestamp=a.created_at,
+                actor_role="volunteer",
+                details=a.after
+            ))
+
+    # Fallbacks from Incident
+    if "reported" not in seen_event_types:
+        events.append(TimelineEventOut(
+            id=f"rep-{incident.id}",
+            event_type="reported",
+            label="Incident reported",
+            timestamp=incident.created_at,
+            actor_role="citizen",
+            details={"public_id": incident.public_id}
+        ))
+
+    if "ai_structured" not in seen_event_types and incident.ai_status == "done":
+        events.append(TimelineEventOut(
+            id=f"ai-{incident.id}",
+            event_type="ai_structured",
+            label="AI structured crisis details",
+            timestamp=incident.created_at + timedelta(seconds=1),
+            actor_role="system",
+            details={"confidence": incident.ai_confidence, "crisis_type": incident.crisis_type}
+        ))
+
+    if "verified" not in seen_event_types and incident.verification_state == "verified":
+        events.append(TimelineEventOut(
+            id=f"ver-{incident.id}",
+            event_type="verified",
+            label="Incident verified by coordinator",
+            timestamp=incident.updated_at,
+            actor_role="coordinator"
+        ))
+
+    if "rejected" not in seen_event_types and incident.verification_state == "rejected":
+        events.append(TimelineEventOut(
+            id=f"rej-{incident.id}",
+            event_type="rejected",
+            label="Incident rejected by coordinator",
+            timestamp=incident.updated_at,
+            actor_role="coordinator"
+        ))
+
+    if "duplicate_merged" not in seen_event_types and incident.duplicate_of_id:
+        events.append(TimelineEventOut(
+            id=f"dup-{incident.id}",
+            event_type="duplicate_merged",
+            label="Duplicate report merged",
+            timestamp=incident.updated_at,
+            actor_role="coordinator"
+        ))
+
+    # Task fallback events
+    for t in tasks:
+        t_id = str(t.id)
+        if (t_id, "task_assigned") not in processed_task_actions:
+            events.append(TimelineEventOut(
+                id=f"t-asg-{t.id}",
+                event_type="task_assigned",
+                label=f"Task assigned: {t.title}",
+                timestamp=t.created_at,
+                actor_role="coordinator"
+            ))
+        if t.status in ["accepted", "on_the_way", "in_progress", "completed", "confirmed"]:
+            if (t_id, "task_accepted") not in processed_task_actions:
+                events.append(TimelineEventOut(
+                    id=f"t-acc-{t.id}",
+                    event_type="task_accepted",
+                    label=f"Task accepted: {t.title}",
+                    timestamp=t.created_at + timedelta(seconds=2),
+                    actor_role="volunteer"
+                ))
+        if t.status in ["in_progress", "completed", "confirmed"]:
+            if (t_id, "task_in_progress") not in processed_task_actions:
+                events.append(TimelineEventOut(
+                    id=f"t-inp-{t.id}",
+                    event_type="task_in_progress",
+                    label=f"Task in progress: {t.title}",
+                    timestamp=t.created_at + timedelta(seconds=5),
+                    actor_role="volunteer"
+                ))
+        if t.completed_at and (t_id, "task_completed") not in processed_task_actions:
+            events.append(TimelineEventOut(
+                id=f"t-cmp-{t.id}",
+                event_type="task_completed",
+                label=f"Task completed: {t.title}",
+                timestamp=t.completed_at,
+                actor_role="volunteer"
+            ))
+        if t.confirmed_at and (t_id, "task_confirmed") not in processed_task_actions:
+            events.append(TimelineEventOut(
+                id=f"t-cnf-{t.id}",
+                event_type="task_confirmed",
+                label=f"Task confirmed: {t.title}",
+                timestamp=t.confirmed_at,
+                actor_role="coordinator"
+            ))
+
+    # Sort ordered chronologically
+    events.sort(key=lambda x: x.timestamp)
+    return events
 
 
 @router.get("/{incident_id}/recommendations")
