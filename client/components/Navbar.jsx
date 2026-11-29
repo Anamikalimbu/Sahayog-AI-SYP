@@ -243,7 +243,6 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
 
   const role = user?.role || "citizen";
   const config = ROLE_CONFIG[role] || ROLE_CONFIG.citizen;
-  const RoleIcon = config.icon;
 
   // Load volunteer duty state
   useEffect(() => {
@@ -437,24 +436,10 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
             <Menu className="w-5 h-5" />
           </button>
 
-          {/* Clean Unified Brand / Role / Title Baseline */}
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
-            {/* Role Capsule Badge */}
-            <span
-              className={`hidden sm:inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-xs font-bold border shadow-2xs shrink-0 ${config.badgeClass}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${config.dotClass} animate-pulse`} />
-              <RoleIcon className="w-3.5 h-3.5" />
-              <span>{locale === "ne" ? config.labelNe : config.label}</span>
-            </span>
-
-            <span className="hidden sm:inline text-slate-300 dark:text-slate-700 font-light shrink-0">|</span>
-
-            {/* Page Title */}
-            <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-              {title}
-            </h1>
-          </div>
+          {/* Page Title */}
+          <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+            {title}
+          </h1>
         </div>
 
         {/* ================= CENTER SECTION: Spotlight Search Pill ================= */}
