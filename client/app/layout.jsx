@@ -1,6 +1,8 @@
 import "./globals.css";
 import { AuthProvider } from "@/lib/auth";
 import { I18nProvider } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
+import { ToastProvider } from "@/lib/toast";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import ChatbotWidget from "@/components/ChatbotWidget";
 
@@ -15,15 +17,19 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="antialiased">
-        <I18nProvider>
-          <AuthProvider>
-            <ServiceWorkerRegister />
-            {children}
-            <ChatbotWidget />
-          </AuthProvider>
-        </I18nProvider>
+    <html lang="en" suppressHydrationWarning>
+      <body className="antialiased bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen">
+        <ThemeProvider>
+          <ToastProvider>
+            <I18nProvider>
+              <AuthProvider>
+                <ServiceWorkerRegister />
+                {children}
+                <ChatbotWidget />
+              </AuthProvider>
+            </I18nProvider>
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

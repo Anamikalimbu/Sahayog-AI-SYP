@@ -257,5 +257,18 @@
     "resetting_demo": "Re-seeding database...",
     "reset_success": "Demo data successfully re-seeded and restored to default baseline.",
     "reset_error": "Failed to reset demo data: "
+  },
+  "ui": {
+    "dark_mode": "Dark Mode",
+    "light_mode": "Light Mode",
+    "toggle_theme": "Toggle color theme",
+    "empty_default_title": "No items found",
+    "empty_default_desc": "There are no records matching your criteria at this moment.",
+    "priority_critical": "Critical Priority",
+    "priority_high": "High Priority",
+    "priority_medium": "Medium Priority",
+    "priority_low": "Low Priority",
+    "toast_saved": "Changes saved successfully.",
+    "toast_error": "An error occurred. Please try again."
   }
 }

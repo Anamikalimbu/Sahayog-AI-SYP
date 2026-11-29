@@ -37,7 +37,10 @@ import {
   ChevronRight,
   ShieldAlert,
   ArrowRight,
+  Sun,
+  Moon,
 } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 
 // Role-specific aesthetic and functional presets
 const ROLE_CONFIG = {
@@ -214,6 +217,7 @@ const SAMPLE_NOTIFICATIONS = {
 export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
   const { user, logout } = useAuth();
   const { locale, setLocale, t } = useI18n();
+  const { isDark, toggleTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -561,13 +565,13 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           </button>
 
           {/* 3. LANGUAGE TOGGLE */}
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold shadow-2xs">
+          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-bold shadow-2xs">
             <button
               onClick={() => setLocale("en")}
               className={`px-2 py-1 rounded-lg transition-all ${
                 locale === "en"
-                  ? "bg-white text-brand-700 shadow-xs font-extrabold"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-extrabold"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               EN
@@ -576,13 +580,27 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
               onClick={() => setLocale("ne")}
               className={`px-2 py-1 rounded-lg transition-all ${
                 locale === "ne"
-                  ? "bg-white text-brand-700 shadow-xs font-extrabold"
-                  : "text-slate-500 hover:text-slate-900"
+                  ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-extrabold"
+                  : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               नेपा
             </button>
           </div>
+
+          {/* 3b. DARK MODE TOGGLE */}
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none"
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label="Toggle dark mode"
+          >
+            {isDark ? (
+              <Sun className="w-4 h-4 text-amber-400" />
+            ) : (
+              <Moon className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+            )}
+          </button>
 
           {/* 4. NOTIFICATION BELL */}
           <div className="relative" ref={notifRef}>

@@ -16,6 +16,7 @@ import {
   Info,
 } from "lucide-react";
 import { FALLBACK_STATS, FALLBACK_MAP_FEATURES } from "@/lib/fallbackData";
+import { PriorityBadge } from "@/components/ui/Badge";
 
 // Dynamically import Leaflet with ssr: false
 const PublicLeafletMap = dynamic(() => import("./PublicLeafletMap"), {
@@ -156,7 +157,7 @@ export default function LiveMapSection() {
                 type="button"
                 onClick={() => setViewMode("map")}
                 aria-pressed={viewMode === "map"}
-                className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg transition ${
+                className={`inline-flex items-center space-x-1.5 px-3 py-1.5 min-h-[44px] rounded-lg transition ${
                   viewMode === "map"
                     ? "bg-slate-900 text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -169,7 +170,7 @@ export default function LiveMapSection() {
                 type="button"
                 onClick={() => setViewMode("list")}
                 aria-pressed={viewMode === "list"}
-                className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg transition ${
+                className={`inline-flex items-center space-x-1.5 px-3 py-1.5 min-h-[44px] rounded-lg transition ${
                   viewMode === "list"
                     ? "bg-slate-900 text-white shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -186,7 +187,7 @@ export default function LiveMapSection() {
               onClick={fetchData}
               disabled={loading}
               title="Refresh crisis telemetry"
-              className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 shadow-xs hover:bg-slate-50 transition focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 shadow-xs hover:bg-slate-50 transition focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-brand-600" : ""}`} />
             </button>
@@ -241,17 +242,7 @@ export default function LiveMapSection() {
                           {f.properties.id} • Coords: ~{f.geometry.coordinates[1].toFixed(2)}°N, ~{f.geometry.coordinates[0].toFixed(2)}°E
                         </span>
                       </div>
-                      <span
-                        className={`px-2.5 py-1 rounded-full font-bold uppercase text-[10px] ${
-                          f.properties.severity_label === "critical"
-                            ? "bg-red-100 text-red-800"
-                            : f.properties.severity_label === "high"
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-blue-100 text-blue-800"
-                        }`}
-                      >
-                        {f.properties.severity_label}
-                      </span>
+                      <PriorityBadge priority={f.properties.severity_label} size="sm" />
                     </div>
                   ))
                 )}

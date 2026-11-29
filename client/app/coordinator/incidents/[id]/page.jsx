@@ -8,6 +8,7 @@ import { useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import IncidentTimeline from "@/components/IncidentTimeline";
 import AIEvaluationPanel from "@/components/AIEvaluationPanel";
+import { PriorityBadge } from "@/components/ui/Badge";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -241,17 +242,12 @@ export default function IncidentDetailTriagePage() {
               {incident.verification_state}
             </span>
 
-            <span
-              className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                isCritical
-                  ? "bg-red-600 text-white"
-                  : isHigh
-                  ? "bg-amber-600 text-white"
-                  : "bg-blue-600 text-white"
-              }`}
-            >
-              Priority: {incident.priority_label} ({Math.round(incident.priority_score)})
-            </span>
+            <PriorityBadge
+              priority={incident.priority_label}
+              score={incident.priority_score}
+              showScore={true}
+              size="md"
+            />
           </div>
         </div>
 

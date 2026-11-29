@@ -477,7 +477,7 @@ export default function ReportCrisisPage() {
                     type="button"
                     key={need.id}
                     onClick={() => toggleNeed(need.id)}
-                    className={`p-3 rounded-xl border text-left text-xs font-semibold transition ${
+                    className={`p-3 min-h-[44px] rounded-xl border text-left text-xs font-semibold transition ${
                       immediateNeeds.includes(need.id)
                         ? "border-brand-500 bg-brand-50 text-brand-700 ring-1 ring-brand-500"
                         : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -500,7 +500,7 @@ export default function ReportCrisisPage() {
                     type="button"
                     key={vuln.id}
                     onClick={() => toggleVulnerable(vuln.id)}
-                    className={`p-3 rounded-xl border text-left text-xs font-semibold transition ${
+                    className={`p-3 min-h-[44px] rounded-xl border text-left text-xs font-semibold transition ${
                       vulnerableGroups.includes(vuln.id)
                         ? "border-amber-500 bg-amber-50 text-amber-800 ring-1 ring-amber-500"
                         : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
@@ -665,11 +665,11 @@ export default function ReportCrisisPage() {
             </div>
 
             {/* Step 2 Actions */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={handleBack}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Details</span>
@@ -678,7 +678,7 @@ export default function ReportCrisisPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 min-h-[44px] bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-sm transition"
               >
                 <span>Review & Submit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -789,12 +789,12 @@ export default function ReportCrisisPage() {
             </div>
 
             {/* Step 3 Actions */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={handleBack}
                 disabled={submitting}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Location</span>
@@ -804,7 +804,7 @@ export default function ReportCrisisPage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="inline-flex items-center space-x-2 px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl shadow-md transition disabled:opacity-70"
+                className="inline-flex items-center space-x-2 px-6 sm:px-8 py-3 min-h-[44px] bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl shadow-md transition disabled:opacity-70"
               >
                 {submitting ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

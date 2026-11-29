@@ -28,6 +28,9 @@ import {
   ShieldAlert,
   ListChecks,
 } from "lucide-react";
+import { PriorityBadge } from "@/components/ui/Badge";
+import { SkeletonList } from "@/components/ui/Skeleton";
+import { EmptyState } from "@/components/ui/EmptyState";
 
 export default function VolunteerDashboard() {
   const { user } = useAuth();
@@ -327,13 +330,13 @@ export default function VolunteerDashboard() {
         )}
 
         {/* Task Tabs */}
-        <div className="flex items-center space-x-2 border-b border-slate-200 pb-2">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
           <button
             onClick={() => setActiveTab("assigned")}
-            className={`inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            className={`inline-flex items-center space-x-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold transition ${
               activeTab === "assigned"
                 ? "bg-brand-600 text-white shadow-sm"
-                : "text-slate-600 hover:bg-slate-100"
+                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
             <span>New Missions</span>
@@ -352,10 +355,10 @@ export default function VolunteerDashboard() {
 
           <button
             onClick={() => setActiveTab("active")}
-            className={`inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            className={`inline-flex items-center space-x-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold transition ${
               activeTab === "active"
                 ? "bg-brand-600 text-white shadow-sm"
-                : "text-slate-600 hover:bg-slate-100"
+                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
             <span>Active Duties</span>
@@ -372,10 +375,10 @@ export default function VolunteerDashboard() {
 
           <button
             onClick={() => setActiveTab("completed")}
-            className={`inline-flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-semibold transition ${
+            className={`inline-flex items-center space-x-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold transition ${
               activeTab === "completed"
                 ? "bg-brand-600 text-white shadow-sm"
-                : "text-slate-600 hover:bg-slate-100"
+                : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
             <span>Completed History</span>
@@ -394,22 +397,19 @@ export default function VolunteerDashboard() {
         {/* Task Cards Grid */}
         <div className="space-y-4">
           {loading ? (
-            <div className="p-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
-              <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
-              <p className="text-sm">Fetching assigned tasks and status...</p>
-            </div>
+            <SkeletonList count={3} />
           ) : displayedTasks.length === 0 ? (
-            <div className="p-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
-              <CheckSquare className="w-12 h-12 mx-auto mb-2 text-slate-300" />
-              <p className="text-base font-semibold text-slate-700">No tasks in this category</p>
-              <p className="text-xs text-slate-400 mt-1">
-                {activeTab === "assigned"
+            <EmptyState
+              icon={CheckSquare}
+              title="No tasks in this category"
+              description={
+                activeTab === "assigned"
                   ? "No pending assignments. You are ready for dispatch when a crisis occurs."
                   : activeTab === "active"
                   ? "You have no missions currently in progress."
-                  : "Completed missions will appear here."}
-              </p>
-            </div>
+                  : "Completed missions will appear here."
+              }
+            />
           ) : (
             displayedTasks.map((task) => {
               const priorityColor =
@@ -430,11 +430,7 @@ export default function VolunteerDashboard() {
                       <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 font-mono text-xs font-bold rounded-lg">
                         Task #{task.id.slice(0, 8)}
                       </span>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-lg text-xs font-bold uppercase tracking-wider border ${priorityColor}`}
-                      >
-                        {task.priority}
-                      </span>
+                      <PriorityBadge priority={task.priority} size="sm" />
                     </div>
 
                     <div className="flex items-center space-x-2">

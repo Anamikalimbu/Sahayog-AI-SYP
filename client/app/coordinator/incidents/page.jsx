@@ -4,6 +4,9 @@ import React, { useState, useEffect } from "react";
 import AppLayout from "@/components/AppLayout";
 import api from "@/lib/api";
 import Link from "next/link";
+import { PriorityBadge } from "@/components/ui/Badge";
+import { SkeletonTable } from "@/components/ui/Skeleton";
+import { EmptyState } from "@/components/ui/EmptyState";
 import {
   AlertTriangle,
   Search,
@@ -198,22 +201,19 @@ export default function CoordinatorIncidentsPage() {
         </div>
 
         {/* Incident Table */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          {loading ? (
-            <div className="p-12 text-center text-slate-400">
-              <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
-              <p className="text-sm">Fetching incident database...</p>
-            </div>
-          ) : incidents.length === 0 ? (
-            <div className="p-12 text-center text-slate-400">
-              <AlertTriangle className="w-12 h-12 mx-auto mb-2 text-slate-300" />
-              <p className="text-base font-semibold text-slate-700">No matching incidents found</p>
-              <p className="text-xs text-slate-400 mt-1">Adjust search terms or reset filters.</p>
-            </div>
-          ) : (
+        {loading ? (
+          <SkeletonTable rows={5} cols={6} />
+        ) : incidents.length === 0 ? (
+          <EmptyState
+            icon={AlertTriangle}
+            title="No matching incidents found"
+            description="Adjust search terms or reset filters to see crisis reports."
+          />
+        ) : (
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm text-slate-600">
-                <thead className="bg-slate-50 text-xs font-bold text-slate-500 uppercase border-b border-slate-200">
+              <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="px-6 py-3.5">Tracking ID & Priority</th>
                     <th className="px-6 py-3.5">Crisis Incident</th>
@@ -223,30 +223,22 @@ export default function CoordinatorIncidentsPage() {
                     <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {incidents.map((item) => {
-                    const isCritical = item.priority_label === "critical";
-                    const isHigh = item.priority_label === "high";
-
                     return (
-                      <tr key={item.id} className="hover:bg-slate-50/70 transition">
+                      <tr key={item.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
                         {/* Tracking ID & Priority */}
                         <td className="px-6 py-4">
-                          <div className="space-y-1">
-                            <span className="font-mono font-bold text-sm text-slate-900 block">
+                          <div className="space-y-1.5">
+                            <span className="font-mono font-bold text-sm text-slate-900 dark:text-white block">
                               {item.public_id}
                             </span>
-                            <span
-                              className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                                isCritical
-                                  ? "bg-red-100 text-red-700 border border-red-200"
-                                  : isHigh
-                                  ? "bg-amber-100 text-amber-700 border border-amber-200"
-                                  : "bg-blue-100 text-blue-700 border border-blue-200"
-                              }`}
-                            >
-                              Score: {Math.round(item.priority_score)} • {item.priority_label}
-                            </span>
+                            <PriorityBadge
+                              priority={item.priority_label}
+                              score={item.priority_score}
+                              showScore={true}
+                              size="sm"
+                            />
                           </div>
                         </td>
 
@@ -355,8 +347,8 @@ export default function CoordinatorIncidentsPage() {
                 </tbody>
               </table>
             </div>
+          </div>
           )}
-        </div>
       </div>
     </AppLayout>
   );

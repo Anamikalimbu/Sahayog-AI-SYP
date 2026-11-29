@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import AppLayout from "@/components/AppLayout";
 import { api } from "@/lib/api";
 import IncidentTimeline from "@/components/IncidentTimeline";
+import { PriorityBadge } from "@/components/ui/Badge";
 import {
   Search,
   CheckCircle,
@@ -128,17 +129,7 @@ function TrackStatusContent() {
                   <span className="font-mono text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-0.5 rounded-lg">
                     {incident.public_id}
                   </span>
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                      incident.priority_label === "critical"
-                        ? "bg-red-100 text-red-700"
-                        : incident.priority_label === "high"
-                        ? "bg-amber-100 text-amber-700"
-                        : "bg-slate-100 text-slate-700"
-                    }`}
-                  >
-                    {incident.priority_label} Priority
-                  </span>
+                  <PriorityBadge priority={incident.priority_label} size="sm" />
                   <span className="text-xs text-slate-400">
                     Score: {incident.priority_score.toFixed(0)}/100
                   </span>
