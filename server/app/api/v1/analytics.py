@@ -13,6 +13,8 @@ from app.models.task import Task, TaskStatusEnum
 from app.models.resource import Resource
 from app.models.volunteer import VolunteerProfile
 from app.models.user import User
+from app.models.ai_feedback import AIFeedback
+from app.schemas.ai_feedback import AIAccuracyOut, FieldAccuracyStat
 
 router = APIRouter(prefix="/analytics", tags=["Analytics & Situation Reports"])
 
@@ -211,3 +213,51 @@ async def export_sitrep_csv(
             "Content-Disposition": "attachment; filename=sahayog_ai_crisis_sitrep.csv"
         }
     )
+
+
+@router.get("/ai-accuracy", response_model=AIAccuracyOut)
+async def get_ai_accuracy(
+    current_user: User = Depends(require_coordinator),
+    db: AsyncSession = Depends(get_db)
+):
+    """Calculate per-field accuracy statistics computed from human coordinator feedback."""
+    stmt = select(AIFeedback)
+    res = await db.execute(stmt)
+    feedbacks = res.scalars().all()
+
+    total_count = len(feedbacks)
+
+    def calc_field(verdicts):
+        total = len(verdicts)
+        if total == 0:
+            return FieldAccuracyStat(total=0, correct=0, wrong=0, accuracy_percent=100.0)
+        correct = sum(1 for v in verdicts if v == "correct")
+        wrong = total - correct
+        acc = round((correct / total) * 100.0, 1)
+        return FieldAccuracyStat(total=total, correct=correct, wrong=wrong, accuracy_percent=acc)
+
+    crisis_type_stat = calc_field([f.crisis_type_verdict for f in feedbacks])
+    people_affected_stat = calc_field([f.people_affected_verdict for f in feedbacks])
+    needs_stat = calc_field([f.needs_verdict for f in feedbacks])
+    vulnerable_groups_stat = calc_field([f.vulnerable_groups_verdict for f in feedbacks])
+
+    field_stats = {
+        "crisis_type": crisis_type_stat,
+        "people_affected": people_affected_stat,
+        "needs": needs_stat,
+        "vulnerable_groups": vulnerable_groups_stat,
+    }
+
+    if total_count > 0:
+        total_evaluations = sum(s.total for s in field_stats.values())
+        total_correct = sum(s.correct for s in field_stats.values())
+        overall_accuracy = round((total_correct / max(1, total_evaluations)) * 100.0, 1)
+    else:
+        overall_accuracy = 100.0
+
+    return AIAccuracyOut(
+        total_feedback_count=total_count,
+        overall_accuracy_percent=overall_accuracy,
+        fields=field_stats
+    )
+

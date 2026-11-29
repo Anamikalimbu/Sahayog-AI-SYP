@@ -18,10 +18,14 @@ import {
   Loader2,
   RefreshCw,
   TrendingUp,
+  Brain,
 } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
 export default function CoordinatorAnalyticsPage() {
+  const { t } = useI18n();
   const [data, setData] = useState(null);
+  const [aiAccuracy, setAiAccuracy] = useState(null);
   const [loading, setLoading] = useState(true);
   const [downloading, setDownloading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -29,8 +33,12 @@ export default function CoordinatorAnalyticsPage() {
   const fetchAnalytics = async () => {
     try {
       setRefreshing(true);
-      const res = await api.get("/analytics/overview");
+      const [res, accRes] = await Promise.all([
+        api.get("/analytics/overview"),
+        api.get("/analytics/ai-accuracy").catch(() => null),
+      ]);
       setData(res.data || res);
+      setAiAccuracy(accRes?.data || accRes || null);
     } catch (err) {
       console.error("Failed to load analytics overview:", err);
     } finally {
@@ -207,6 +215,69 @@ export default function CoordinatorAnalyticsPage() {
             </span>
           </div>
         </div>
+
+        {/* AI Extraction Accuracy Intelligence Card */}
+        {aiAccuracy && (
+          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div className="flex items-center space-x-2">
+                <Brain className="w-4 h-4 text-brand-600" />
+                <h3 className="font-bold text-xs text-slate-900">
+                  {t("ai_explain.accuracy_title") || "AI Extraction Accuracy"}
+                </h3>
+                <span className="text-[10px] text-slate-400">
+                  ({aiAccuracy.total_feedback_count} {t("ai_explain.accuracy_feedbacks") || "Coordinator Audits"})
+                </span>
+              </div>
+
+              <div className="flex items-center space-x-1.5">
+                <span className="text-xs text-slate-500 font-medium">
+                  {t("ai_explain.accuracy_overall") || "Overall Accuracy"}:
+                </span>
+                <span className="text-sm font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+                  {aiAccuracy.overall_accuracy_percent}%
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {aiAccuracy.fields &&
+                Object.entries(aiAccuracy.fields).map(([fieldName, stat]) => {
+                  const labelMap = {
+                    crisis_type: t("ai_explain.field_crisis_type") || "Crisis Category",
+                    people_affected: t("ai_explain.field_people_affected") || "People Affected",
+                    needs: t("ai_explain.field_needs") || "Immediate Needs",
+                    vulnerable_groups: t("ai_explain.field_vulnerable_groups") || "Vulnerable Demographics",
+                  };
+                  return (
+                    <div
+                      key={fieldName}
+                      className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1"
+                    >
+                      <div className="flex justify-between items-center">
+                        <span className="text-[11px] font-semibold text-slate-700 truncate">
+                          {labelMap[fieldName] || fieldName}
+                        </span>
+                        <span className="font-mono font-bold text-slate-900 text-xs">
+                          {stat.accuracy_percent}%
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                        <div
+                          className="bg-emerald-500 h-full rounded-full"
+                          style={{ width: `${stat.accuracy_percent}%` }}
+                        />
+                      </div>
+                      <div className="flex justify-between text-[10px] text-slate-400 pt-0.5">
+                        <span>{stat.correct} correct</span>
+                        {stat.wrong > 0 && <span className="text-red-500 font-medium">{stat.wrong} wrong</span>}
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+          </div>
+        )}
 
         {/* 2-Column Main Intelligence Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

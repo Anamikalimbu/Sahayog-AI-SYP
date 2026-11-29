@@ -21,6 +21,7 @@ from app.models.incident import (
 from app.models.user import User, RoleEnum
 from app.models.audit import AuditLog
 from app.models.task import Task
+from app.models.ai_feedback import AIFeedback
 from app.schemas.incident import (
     IncidentCreate,
     IncidentUpdate,
@@ -29,6 +30,7 @@ from app.schemas.incident import (
     DuplicateCandidateOut,
     TimelineEventOut,
 )
+from app.schemas.ai_feedback import AIFeedbackCreate, AIFeedbackOut
 from app.schemas.common import PaginatedResponse, MessageResponse
 from app.services.incidents import generate_public_id, compute_preliminary_score
 from app.services.audit import log_audit_event
@@ -798,4 +800,61 @@ async def reject_incident(
     await db.refresh(incident)
 
     return IncidentOut.model_validate(incident)
+
+
+@router.post("/{incident_id}/ai-feedback", response_model=AIFeedbackOut, status_code=status.HTTP_201_CREATED)
+async def submit_incident_ai_feedback(
+    incident_id: str,
+    feedback_in: AIFeedbackCreate,
+    current_user: User = Depends(require_coordinator),
+    db: AsyncSession = Depends(get_db)
+):
+    """Coordinator submits audited per-field feedback on AI extraction."""
+    query = select(Incident)
+    try:
+        uuid_val = uuid.UUID(incident_id)
+        query = query.where(Incident.id == uuid_val)
+    except ValueError:
+        query = query.where(func.upper(Incident.public_id) == incident_id.strip().upper())
+
+    result = await db.execute(query)
+    incident = result.scalar_one_or_none()
+    if not incident:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Incident not found.")
+
+    feedback = AIFeedback(
+        incident_id=incident.id,
+        coordinator_id=current_user.id,
+        crisis_type_verdict=feedback_in.crisis_type_verdict,
+        crisis_type_corrected=feedback_in.crisis_type_corrected,
+        people_affected_verdict=feedback_in.people_affected_verdict,
+        people_affected_corrected=feedback_in.people_affected_corrected,
+        needs_verdict=feedback_in.needs_verdict,
+        needs_corrected=feedback_in.needs_corrected,
+        vulnerable_groups_verdict=feedback_in.vulnerable_groups_verdict,
+        vulnerable_groups_corrected=feedback_in.vulnerable_groups_corrected,
+        notes=feedback_in.notes,
+    )
+    db.add(feedback)
+    await db.flush()
+
+    await log_audit_event(
+        db=db,
+        action="ai_feedback_submitted",
+        entity_type="ai_feedback",
+        entity_id=feedback.id,
+        actor_id=current_user.id,
+        after={
+            "incident_id": str(incident.id),
+            "crisis_type_verdict": feedback.crisis_type_verdict,
+            "people_affected_verdict": feedback.people_affected_verdict,
+            "needs_verdict": feedback.needs_verdict,
+            "vulnerable_groups_verdict": feedback.vulnerable_groups_verdict,
+        }
+    )
+    await db.commit()
+    await db.refresh(feedback)
+
+    return AIFeedbackOut.model_validate(feedback)
+
 

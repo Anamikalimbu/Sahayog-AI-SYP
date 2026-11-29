@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import IncidentTimeline from "@/components/IncidentTimeline";
+import AIEvaluationPanel from "@/components/AIEvaluationPanel";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -54,6 +55,7 @@ export default function IncidentDetailTriagePage() {
 
   const [incident, setIncident] = useState(null);
   const [recommendations, setRecommendations] = useState(null);
+  const [duplicateCandidate, setDuplicateCandidate] = useState(null);
   const [timelineEvents, setTimelineEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [savingNotes, setSavingNotes] = useState(false);
@@ -81,10 +83,11 @@ export default function IncidentDetailTriagePage() {
   const fetchIncident = async () => {
     try {
       setLoading(true);
-      const [res, recRes, timelineRes] = await Promise.all([
+      const [res, recRes, timelineRes, dupRes] = await Promise.all([
         api.get(`/incidents/${id}`),
         api.get(`/incidents/${id}/recommendations`).catch(() => null),
         api.get(`/incidents/${id}/timeline`).catch(() => []),
+        api.get(`/incidents/duplicates/candidates`).catch(() => []),
       ]);
       const data = res.data || res;
       setIncident(data);
@@ -95,6 +98,13 @@ export default function IncidentDetailTriagePage() {
         ? timelineRes
         : [];
       setTimelineEvents(timelineData);
+
+      const dupCandidates = Array.isArray(dupRes?.data) ? dupRes.data : Array.isArray(dupRes) ? dupRes : [];
+      const matchCandidate = dupCandidates.find(
+        (c) => c.primary_incident?.id === data.id || c.duplicate_incident?.id === data.id
+      );
+      setDuplicateCandidate(matchCandidate || null);
+
       setCoordinatorNotes(data.coordinator_notes || "");
       setOverridePriority(data.priority_label || "high");
       setOverrideCrisisType(data.crisis_type || "flood");
@@ -380,112 +390,13 @@ export default function IncidentDetailTriagePage() {
               </div>
             </div>
 
-            {/* Explainable AI Scoring Breakdown */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <div className="flex items-center space-x-2">
-                  <Brain className="w-4 h-4 text-amber-500" />
-                  <h3 className="font-bold text-sm text-slate-900">
-                    Explainable AI Priority Factors
-                  </h3>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <button
-                    type="button"
-                    disabled={reprocessing}
-                    onClick={handleReprocessAI}
-                    className="px-2.5 py-1 bg-amber-50 text-amber-800 border border-amber-200 rounded-lg text-xs font-semibold hover:bg-amber-100 transition flex items-center space-x-1 disabled:opacity-50"
-                  >
-                    {reprocessing ? (
-                      <Loader2 className="w-3 h-3 animate-spin text-amber-600" />
-                    ) : (
-                      <Brain className="w-3 h-3 text-amber-600" />
-                    )}
-                    <span>{reprocessing ? "Reprocessing..." : "Re-run AI Analysis"}</span>
-                  </button>
-                  <span className="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                    Confidence: {incident.ai_confidence ? Math.round(incident.ai_confidence * 100) : 88}%
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">
-                    People Affected
-                  </span>
-                  <span className="text-xl font-black text-slate-800 mt-0.5 block">
-                    {incident.people_affected || 0}
-                  </span>
-                </div>
-
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">
-                    Immediate Needs
-                  </span>
-                  <span className="text-xl font-black text-brand-600 mt-0.5 block">
-                    {(incident.immediate_needs || []).length}
-                  </span>
-                </div>
-
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">
-                    Vulnerable Groups
-                  </span>
-                  <span className="text-xl font-black text-purple-600 mt-0.5 block">
-                    {(incident.vulnerable_groups || []).length}
-                  </span>
-                </div>
-
-                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase block">
-                    Calculated Score
-                  </span>
-                  <span className="text-xl font-black text-red-600 mt-0.5 block">
-                    {Math.round(incident.priority_score)}
-                  </span>
-                </div>
-              </div>
-
-              {incident.priority_factors && (
-                <div className="space-y-2.5 pt-2">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
-                    Factor Contribution Breakdown:
-                  </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {Object.entries(incident.priority_factors).map(([k, v]) => {
-                      const isObj = typeof v === "object" && v !== null;
-                      const contrib = isObj ? v.contribution : v;
-                      const weight = isObj ? v.weight : 20;
-                      const explanation = isObj ? v.explanation : "";
-                      const percent = Math.min(100, Math.round((contrib / weight) * 100));
-
-                      return (
-                        <div key={k} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
-                          <div className="flex justify-between items-center font-semibold">
-                            <span className="capitalize text-slate-800">{k.replace(/_/g, " ")}</span>
-                            <span className="font-mono text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200 text-[11px]">
-                              +{contrib} / {weight} pts
-                            </span>
-                          </div>
-                          <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                            <div
-                              className="bg-brand-500 h-full rounded-full transition-all"
-                              style={{ width: `${percent}%` }}
-                            />
-                          </div>
-                          {explanation && (
-                            <p className="text-[11px] text-slate-500 leading-tight">
-                              {explanation}
-                            </p>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Explainable AI Decision Engine & Coordinator Feedback Panel */}
+            <AIEvaluationPanel
+              incident={incident}
+              duplicateCandidate={duplicateCandidate}
+              showToast={showToast}
+              onFeedbackSubmitted={fetchIncident}
+            />
 
             {/* Interactive Location Map */}
             <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">

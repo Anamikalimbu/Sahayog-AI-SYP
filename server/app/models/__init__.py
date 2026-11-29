@@ -15,6 +15,7 @@ from app.models.resource import Resource, ResourceTypeEnum, ResourceAvailability
 from app.models.volunteer import VolunteerProfile
 from app.models.task import Task, TaskEvidence, TaskStatusEnum, VALID_TASK_TRANSITIONS
 from app.models.notification import Notification
+from app.models.ai_feedback import AIFeedback
 from app.models.public import Alert, SafetyTip, EmergencyContact, ContactMessage
 from app.models.fund import (
     ReliefCampaign,
@@ -54,6 +55,7 @@ __all__ = [
     "TaskStatusEnum",
     "VALID_TASK_TRANSITIONS",
     "Notification",
+    "AIFeedback",
     "Alert",
     "SafetyTip",
     "EmergencyContact",
