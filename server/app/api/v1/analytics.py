@@ -1,7 +1,8 @@
 import io
 import csv
-from typing import Dict, Any, List
-from fastapi import APIRouter, Depends, Response, status
+from datetime import datetime, timezone
+from typing import Dict, Any, List, Optional
+from fastapi import APIRouter, Depends, Response, Query, status
 from sqlalchemy import select, func, distinct
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -15,6 +16,7 @@ from app.models.volunteer import VolunteerProfile
 from app.models.user import User
 from app.models.ai_feedback import AIFeedback
 from app.schemas.ai_feedback import AIAccuracyOut, FieldAccuracyStat
+from app.services.reports.sitrep_pdf import generate_sitrep_pdf
 
 router = APIRouter(prefix="/analytics", tags=["Analytics & Situation Reports"])
 
@@ -211,6 +213,132 @@ async def export_sitrep_csv(
         media_type="text/csv",
         headers={
             "Content-Disposition": "attachment; filename=sahayog_ai_crisis_sitrep.csv"
+        }
+    )
+
+
+@router.get("/sitrep.pdf")
+async def export_sitrep_pdf(
+    district: Optional[str] = Query(None, description="Optional district filter"),
+    from_date: Optional[str] = Query(None, alias="from", description="Optional start datetime or date (ISO/YYYY-MM-DD)"),
+    to_date: Optional[str] = Query(None, alias="to", description="Optional end datetime or date (ISO/YYYY-MM-DD)"),
+    current_user: User = Depends(require_coordinator),
+    db: AsyncSession = Depends(get_db)
+):
+    """Generate and stream down an official single-page A4 PDF situation report for emergency coordinators and authorities."""
+    base_filters = [Incident.is_draft == False]
+
+    if district and district.strip() and district.strip().lower() != "all":
+        base_filters.append(Incident.district.ilike(f"%{district.strip()}%"))
+
+    if from_date and from_date.strip():
+        try:
+            val = from_date.strip().replace("Z", "+00:00")
+            if len(val) == 10:  # YYYY-MM-DD
+                parsed_from = datetime.strptime(val, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            else:
+                parsed_from = datetime.fromisoformat(val)
+                if parsed_from.tzinfo is None:
+                    parsed_from = parsed_from.replace(tzinfo=timezone.utc)
+            base_filters.append(Incident.created_at >= parsed_from)
+        except Exception:
+            pass
+
+    if to_date and to_date.strip():
+        try:
+            val = to_date.strip().replace("Z", "+00:00")
+            if len(val) == 10:  # YYYY-MM-DD
+                # End of that day
+                parsed_to = datetime.strptime(val, "%Y-%m-%d").replace(hour=23, minute=59, second=59, tzinfo=timezone.utc)
+            else:
+                parsed_to = datetime.fromisoformat(val)
+                if parsed_to.tzinfo is None:
+                    parsed_to = parsed_to.replace(tzinfo=timezone.utc)
+            base_filters.append(Incident.created_at <= parsed_to)
+        except Exception:
+            pass
+
+    # 1. Totals by Crisis Type
+    crisis_stmt = (
+        select(Incident.crisis_type, func.count(Incident.id))
+        .where(*base_filters)
+        .group_by(Incident.crisis_type)
+    )
+    crisis_res = await db.execute(crisis_stmt)
+    incidents_by_crisis = {row[0]: row[1] for row in crisis_res.all()}
+
+    # 2. Totals by Operational Status
+    status_stmt = (
+        select(Incident.status, func.count(Incident.id))
+        .where(*base_filters)
+        .group_by(Incident.status)
+    )
+    status_res = await db.execute(status_stmt)
+    incidents_by_status = {row[0]: row[1] for row in status_res.all()}
+
+    # 3. Top 5 Priority Incidents with Multi-Factor Scores
+    top_stmt = (
+        select(Incident)
+        .where(*base_filters)
+        .order_by(Incident.priority_score.desc(), Incident.created_at.desc())
+        .limit(5)
+    )
+    top_res = await db.execute(top_stmt)
+    top_incidents_orm = top_res.scalars().all()
+    top_incidents = [
+        {
+            "public_id": inc.public_id,
+            "title": inc.title,
+            "location_text": inc.location_text or "",
+            "crisis_type": inc.crisis_type,
+            "district": inc.district,
+            "priority_score": float(inc.priority_score or 0.0),
+            "priority_label": inc.priority_label or "medium",
+            "status": inc.status,
+        }
+        for inc in top_incidents_orm
+    ]
+
+    # 4. Resource Staging & Deployment Status
+    res_stmt = (
+        select(
+            Resource.resource_type,
+            func.sum(Resource.allocated_quantity).label("allocated"),
+            func.sum(Resource.quantity).label("total")
+        )
+        .group_by(Resource.resource_type)
+    )
+    res_res = await db.execute(res_stmt)
+    resource_stocks = []
+    for row in res_res.all():
+        cat = row[0] or "Supplies"
+        alloc = int(row[1] or 0)
+        total = int(row[2] or 0)
+        avail = max(0, total - alloc)
+        util = round((alloc / max(1, total)) * 100.0, 1)
+        resource_stocks.append({
+            "name": cat.replace("_", " ").title(),
+            "allocated": alloc,
+            "available": avail,
+            "total_stock": total,
+            "utilization_percent": util,
+        })
+
+    pdf_bytes = generate_sitrep_pdf(
+        district=district,
+        from_date_str=from_date,
+        to_date_str=to_date,
+        incidents_by_crisis=incidents_by_crisis,
+        incidents_by_status=incidents_by_status,
+        top_incidents=top_incidents,
+        resource_stocks=resource_stocks,
+    )
+
+    return Response(
+        content=pdf_bytes,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": "attachment; filename=sahayog_crisis_sitrep.pdf"
         }
     )
 

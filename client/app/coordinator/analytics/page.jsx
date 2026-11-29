@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import {
   BarChart3,
   Download,
+  FileText,
   AlertTriangle,
   Users,
   CheckCircle2,
@@ -19,6 +20,7 @@ import {
   RefreshCw,
   TrendingUp,
   Brain,
+  Filter,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
@@ -27,8 +29,13 @@ export default function CoordinatorAnalyticsPage() {
   const [data, setData] = useState(null);
   const [aiAccuracy, setAiAccuracy] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [downloading, setDownloading] = useState(false);
+  const [downloadingCsv, setDownloadingCsv] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+
+  const [selectedDistrict, setSelectedDistrict] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
 
   const fetchAnalytics = async () => {
     try {
@@ -55,8 +62,7 @@ export default function CoordinatorAnalyticsPage() {
 
   const handleExportCSV = async () => {
     try {
-      setDownloading(true);
-      // Fetch CSV using fetch with auth header
+      setDownloadingCsv(true);
       const token = localStorage.getItem("sahayog_token");
       const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
       const resp = await fetch(`${baseURL}/analytics/export/csv`, {
@@ -79,7 +85,47 @@ export default function CoordinatorAnalyticsPage() {
     } catch (err) {
       alert("Failed to export CSV: " + err.message);
     } finally {
-      setDownloading(false);
+      setDownloadingCsv(false);
+    }
+  };
+
+  const handleExportPDF = async () => {
+    try {
+      setDownloadingPdf(true);
+      const token = localStorage.getItem("sahayog_token");
+      const baseURL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+      const params = new URLSearchParams();
+      if (selectedDistrict && selectedDistrict !== "all") {
+        params.append("district", selectedDistrict);
+      }
+      if (fromDate) {
+        params.append("from", fromDate);
+      }
+      if (toDate) {
+        params.append("to", toDate);
+      }
+      const qs = params.toString() ? `?${params.toString()}` : "";
+      const resp = await fetch(`${baseURL}/analytics/sitrep.pdf${qs}`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      if (!resp.ok) {
+        throw new Error("PDF SitRep generation failed");
+      }
+      const blob = await resp.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sahayog_crisis_sitrep_${new Date().toISOString().split("T")[0]}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      alert("Failed to export PDF: " + err.message);
+    } finally {
+      setDownloadingPdf(false);
     }
   };
 
@@ -110,39 +156,101 @@ export default function CoordinatorAnalyticsPage() {
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Crisis Intelligence & Situation Room">
       <div className="space-y-6">
         {/* Header & Export Action */}
-        <div className="flex flex-wrap items-center justify-between gap-4 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-              <BarChart3 className="w-5 h-5 text-brand-600" />
-              <span>Provincial Crisis Intelligence Overview</span>
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Real-time situation report across Koshi Province & national disaster coordination zones.
-            </p>
+        <div className="flex flex-col gap-4 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <BarChart3 className="w-5 h-5 text-brand-600" />
+                <span>Provincial Crisis Intelligence Overview</span>
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Real-time situation report across Koshi Province & national disaster coordination zones.
+              </p>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={fetchAnalytics}
+                disabled={refreshing}
+                className="p-2 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl transition"
+                title="Refresh Analytics"
+              >
+                <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-brand-600" : ""}`} />
+              </button>
+            </div>
           </div>
 
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={fetchAnalytics}
-              disabled={refreshing}
-              className="p-2 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl transition"
-              title="Refresh Analytics"
-            >
-              <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-brand-600" : ""}`} />
-            </button>
+          {/* SitRep Filters & Export Controls */}
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs">
+              <div className="flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                <Filter className="w-3.5 h-3.5 text-slate-400" />
+                <span className="font-semibold text-slate-600">{t("sitrep.filter_district")}:</span>
+                <select
+                  value={selectedDistrict}
+                  onChange={(e) => setSelectedDistrict(e.target.value)}
+                  className="bg-transparent border-none text-slate-800 text-xs font-medium focus:ring-0 focus:outline-none cursor-pointer"
+                >
+                  <option value="">{t("sitrep.all_districts")}</option>
+                  <option value="Sunsari">Sunsari</option>
+                  <option value="Morang">Morang</option>
+                  <option value="Jhapa">Jhapa</option>
+                  <option value="Kathmandu">Kathmandu</option>
+                  <option value="Lalitpur">Lalitpur</option>
+                  <option value="Bhaktapur">Bhaktapur</option>
+                  <option value="Kaski">Kaski</option>
+                  <option value="Dhankuta">Dhankuta</option>
+                </select>
+              </div>
 
-            <button
-              onClick={handleExportCSV}
-              disabled={downloading}
-              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-2 disabled:opacity-50"
-            >
-              {downloading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <Download className="w-4 h-4" />
-              )}
-              <span>{downloading ? "Exporting..." : "Export Official SitRep (CSV)"}</span>
-            </button>
+              <div className="flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                <span className="font-semibold text-slate-600">{t("sitrep.from_date")}:</span>
+                <input
+                  type="date"
+                  value={fromDate}
+                  onChange={(e) => setFromDate(e.target.value)}
+                  className="bg-transparent border-none text-slate-800 text-xs font-medium focus:ring-0 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                <span className="font-semibold text-slate-600">{t("sitrep.to_date")}:</span>
+                <input
+                  type="date"
+                  value={toDate}
+                  onChange={(e) => setToDate(e.target.value)}
+                  className="bg-transparent border-none text-slate-800 text-xs font-medium focus:ring-0 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <button
+                onClick={handleExportPDF}
+                disabled={downloadingPdf}
+                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-2 disabled:opacity-50"
+              >
+                {downloadingPdf ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <FileText className="w-4 h-4" />
+                )}
+                <span>{downloadingPdf ? t("sitrep.downloading_pdf") : t("sitrep.download_pdf")}</span>
+              </button>
+
+              <button
+                onClick={handleExportCSV}
+                disabled={downloadingCsv}
+                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-2 disabled:opacity-50"
+              >
+                {downloadingCsv ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Download className="w-4 h-4" />
+                )}
+                <span>{downloadingCsv ? t("sitrep.exporting_csv") : t("sitrep.export_csv")}</span>
+              </button>
+            </div>
           </div>
         </div>
 

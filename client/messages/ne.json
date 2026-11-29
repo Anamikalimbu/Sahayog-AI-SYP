@@ -217,5 +217,16 @@
     "accuracy_title": "एआई निष्कर्षण सटीकता",
     "accuracy_overall": "समग्र शुद्धता",
     "accuracy_feedbacks": "संयोजक परीक्षणहरू"
+  },
+  "sitrep": {
+    "download_pdf": "PDF प्रतिवेदन डाउनलोड",
+    "downloading_pdf": "PDF तयार हुँदै...",
+    "export_csv": "SitRep निर्यात (CSV)",
+    "exporting_csv": "CSV निर्यात हुँदै...",
+    "filter_district": "जिल्ला",
+    "all_districts": "सबै जिल्लाहरू",
+    "from_date": "सुरु मिति",
+    "to_date": "अन्तिम मिति",
+    "filters_title": "SitRep फिल्टर तथा आधिकारिक निर्यात"
   }
 }

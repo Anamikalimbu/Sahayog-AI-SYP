@@ -217,5 +217,16 @@
     "accuracy_title": "AI Extraction Accuracy",
     "accuracy_overall": "Overall Accuracy",
     "accuracy_feedbacks": "Coordinator Audits"
+  },
+  "sitrep": {
+    "download_pdf": "Download PDF Report",
+    "downloading_pdf": "Generating PDF...",
+    "export_csv": "Export SitRep (CSV)",
+    "exporting_csv": "Exporting CSV...",
+    "filter_district": "District",
+    "all_districts": "All Districts",
+    "from_date": "From Date",
+    "to_date": "To Date",
+    "filters_title": "SitRep Filters & Official Export"
   }
 }
