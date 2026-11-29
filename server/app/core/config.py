@@ -42,6 +42,9 @@ class Settings(BaseSettings):
     LLM_MODEL: str = "gemini-1.5-flash"
     AI_CONFIDENCE_THRESHOLD: float = 0.60
 
+    # Demo Mode & Guided Sandbox
+    DEMO_MODE: bool = False
+
     # Web Push (VAPID)
     VAPID_PUBLIC_KEY: str = "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U"
     VAPID_PRIVATE_KEY: str = "AVz0F-6t8q-Gf7bZ-x_6U3dJ2uY8z-XyV9u1bC4a_8E"

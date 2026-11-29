@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
 import RouteGuard from "@/components/RouteGuard";
+import DemoTourBanner from "@/components/DemoTourBanner";
 
 export default function AppLayout({ children, allowedRoles = [], title }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -21,6 +22,7 @@ export default function AppLayout({ children, allowedRoles = [], title }) {
             onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
           />
           <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+            <DemoTourBanner />
             {children}
           </main>
         </div>

@@ -8,6 +8,7 @@ import { FALLBACK_EMERGENCY_CONTACTS } from "@/lib/fallbackData";
 import Header from "@/components/landing/Header";
 import EmergencyBanner from "@/components/landing/EmergencyBanner";
 import Hero from "@/components/landing/Hero";
+import TryTheDemo from "@/components/landing/TryTheDemo";
 import FeatureChips from "@/components/landing/FeatureChips";
 import HowItWorks from "@/components/landing/HowItWorks";
 import AboutSection from "@/components/landing/AboutSection";
@@ -57,6 +58,9 @@ export default function LandingPage() {
       <main id="main-content" className="flex-grow">
         {/* 2.3 Hero */}
         <Hero />
+
+        {/* 2.3b Try the Demo (Guided Role Walkthrough) */}
+        <TryTheDemo />
 
         {/* 2.4 Feature Chips Strip */}
         <FeatureChips />

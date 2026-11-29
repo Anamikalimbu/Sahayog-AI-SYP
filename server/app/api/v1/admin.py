@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import get_db
 from app.core.rbac import require_admin
+from app.core.config import settings
 from app.models.user import User
 from app.models.settings import SystemSetting, get_or_create_system_settings
 from app.models.resource import ResourceType
@@ -210,3 +211,32 @@ async def deactivate_resource_type(
     await db.commit()
     await db.refresh(rt)
     return rt
+
+
+@router.post("/reset-demo-data")
+async def reset_demo_data(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_admin),
+):
+    """Safely re-run seed data in development or demo mode (Admin only, audited)."""
+    if not (settings.ENVIRONMENT in ["development", "testing"] or settings.DEMO_MODE):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Resetting demo data is disabled in production unless DEMO_MODE=true."
+        )
+
+    from app.seed.seed import seed_database
+    await seed_database()
+
+    await log_audit_event(
+        db=db,
+        action="reset_demo_data",
+        entity_type="system",
+        entity_id="demo_seed",
+        actor_id=current_user.id,
+        before=None,
+        after={"status": "reseeded"}
+    )
+    await db.commit()
+
+    return {"message": "Demo data successfully re-seeded and restored."}

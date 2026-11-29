@@ -64,3 +64,14 @@ class GoogleAuthRequest(BaseModel):
             raise ValueError("Invalid email format")
         return v
 
+
+class DemoLoginRequest(BaseModel):
+    role: str = Field(..., description="Role to authenticate as: citizen, volunteer, coordinator, admin")
+
+    @field_validator("role")
+    @classmethod
+    def validate_role(cls, v: str) -> str:
+        v = v.strip().lower()
+        if v not in ["citizen", "volunteer", "coordinator", "admin"]:
+            raise ValueError("Role must be one of: citizen, volunteer, coordinator, admin")
+        return v

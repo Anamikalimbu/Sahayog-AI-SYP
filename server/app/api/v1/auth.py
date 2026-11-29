@@ -1,4 +1,6 @@
 import uuid
+import time
+from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
@@ -18,6 +20,7 @@ from app.db.session import get_db
 from app.models.user import User, RoleEnum, ApprovalStatusEnum
 from app.schemas.auth import (
     LoginRequest,
+    DemoLoginRequest,
     TokenResponse,
     RefreshRequest,
     ForgotPasswordRequest,
@@ -433,3 +436,98 @@ async def reset_password(
     await db.commit()
 
     return MessageResponse(message="Password has been successfully reset. Please log in.")
+
+
+# Guided Demo Mode Seed Accounts & Rate Limiting
+DEMO_SEEDED_ACCOUNTS = {
+    "citizen": "citizen@sahayog.test",
+    "volunteer": "volunteer@sahayog.test",
+    "coordinator": "coordinator@sahayog.test",
+    "admin": "admin@sahayog.test",
+}
+
+_DEMO_LOGIN_ATTEMPTS = defaultdict(list)
+DEMO_RATE_LIMIT_WINDOW = 60
+DEMO_MAX_REQUESTS_PER_MIN = 30
+
+
+def check_demo_rate_limit(request: Request):
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    now = time.time()
+    timestamps = [ts for ts in _DEMO_LOGIN_ATTEMPTS[client_ip] if now - ts < DEMO_RATE_LIMIT_WINDOW]
+    if len(timestamps) >= DEMO_MAX_REQUESTS_PER_MIN:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many demo login requests from this device. Please wait a moment."
+        )
+    timestamps.append(now)
+    _DEMO_LOGIN_ATTEMPTS[client_ip] = timestamps
+    return client_ip
+
+
+@router.post("/demo-login", response_model=TokenResponse)
+async def demo_login(
+    payload: DemoLoginRequest,
+    request: Request,
+    response: Response,
+    db: AsyncSession = Depends(get_db)
+):
+    """One-click authentication as a seeded demo account for guided walkthrough mode.
+    Only permitted when ENVIRONMENT=development or DEMO_MODE=true.
+    """
+    client_ip = check_demo_rate_limit(request)
+
+    if not (settings.ENVIRONMENT in ["development", "testing"] or settings.DEMO_MODE):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Guided demo login is disabled in production unless DEMO_MODE=true."
+        )
+
+    role_key = payload.role.lower().strip()
+    if role_key not in DEMO_SEEDED_ACCOUNTS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid demo role '{payload.role}'. Must be one of: {list(DEMO_SEEDED_ACCOUNTS.keys())}"
+        )
+
+    target_email = DEMO_SEEDED_ACCOUNTS[role_key]
+    stmt = select(User).where(User.email == target_email)
+    res = await db.execute(stmt)
+    user = res.scalar_one_or_none()
+
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Seeded demo account for '{role_key}' ({target_email}) not found. Please run database seed."
+        )
+
+    if not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Demo account is currently deactivated."
+        )
+
+    user.last_login_at = datetime.now(timezone.utc)
+    await log_audit_event(
+        db=db,
+        action="demo_login",
+        entity_type="user",
+        entity_id=user.id,
+        actor_id=user.id,
+        after={"demo_role": role_key, "email": target_email},
+        ip=client_ip
+    )
+    await db.commit()
+    await db.refresh(user)
+
+    access_token = create_access_token(subject=str(user.id), role=user.role.value)
+    refresh_token = create_refresh_token(subject=str(user.id))
+    set_auth_cookies(response, access_token, refresh_token, remember_me=True)
+
+    return TokenResponse(
+        access_token=access_token,
+        refresh_token=refresh_token,
+        token_type="bearer",
+        expires_in=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        user=UserOut.model_validate(user)
+    )
