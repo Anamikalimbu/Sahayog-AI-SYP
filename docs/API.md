@@ -15,6 +15,7 @@ Sahayog AI exposes a structured RESTful API developed with FastAPI, Pydantic v2 
 |---|---|---|---|
 | `POST` | `/auth/register` | Public | Citizen and volunteer registration (Argon2id hashed) |
 | `POST` | `/auth/login` | Public | Issues access token + sets `httpOnly` refresh cookie |
+| `POST` | `/auth/demo-login` | Public (Dev / `DEMO_MODE`) | One-click rate-limited login for seeded demo accounts (`citizen`, `volunteer`, `coordinator`, `admin`) |
 | `POST` | `/auth/refresh` | Cookie / Bearer | Sliding session refresh |
 | `POST` | `/auth/logout` | Authenticated | Clears cookies and revokes active token |
 | `GET` | `/auth/me` | Authenticated | Current user profile, role, and department metadata |
@@ -34,6 +35,8 @@ Sahayog AI exposes a structured RESTful API developed with FastAPI, Pydantic v2 
 | `POST` | `/incidents/{id}/reprocess-ai` | Coordinator | Re-triggers bilingual NLP extraction & scoring pipeline |
 | `GET` | `/incidents/{id}/recommendations` | Coordinator | Rule-based ranked volunteer & staging resource recommendations |
 | `GET` | `/incidents/{id}` | Authenticated | Full incident inspection, photos, & explainable factor breakdown |
+| `GET` | `/incidents/{id}/timeline` | Authenticated | Chronological incident & task lifecycle timeline (actor roles anonymized for citizens) |
+| `POST` | `/incidents/{id}/ai-feedback` | Coordinator | Submits per-field AI extraction accuracy feedback (audited) |
 | `PATCH` | `/incidents/{id}` | Coordinator | Edits incident fields, notes, and priority override |
 | `POST` | `/incidents/{id}/verify` | Coordinator | Confirms verification (+10 verification factor boost) |
 | `POST` | `/incidents/{id}/reject` | Coordinator | Marks incident rejected/invalid (0 score boost) |
@@ -110,7 +113,9 @@ Governed by a strict finite state machine (`VALID_TASK_TRANSITIONS`):
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | `GET` | `/analytics/overview` | Coordinator | Aggregated KPIs, crisis type, district, and velocity metrics |
+| `GET` | `/analytics/ai-accuracy` | Coordinator | Per-field AI extraction accuracy computed from coordinator feedback |
 | `GET` | `/analytics/export/csv` | Coordinator | Streams official CSV crisis situation report download |
+| `GET` | `/analytics/sitrep.pdf` | Coordinator | Generates single-page A4 PDF situation report (`?district=&from=&to=`) |
 
 ---
 
@@ -136,4 +141,5 @@ Full audit-trailed system configuration managed by administrators.
 | `POST` | `/admin/resource-types` | Admin Only | Creates a new configurable resource type (`code`, `name`, `unit`) |
 | `PUT` | `/admin/resource-types/{id}` | Admin Only | Updates or renames an existing resource type |
 | `DELETE` | `/admin/resource-types/{id}` | Admin Only | Deactivates a resource type |
+| `POST` | `/admin/reset-demo-data` | Admin Only (Dev / `DEMO_MODE`) | Safely re-runs database seeding for demo sandbox reset (audited) |
 

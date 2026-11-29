@@ -7,14 +7,16 @@ The project contains a Next.js frontend and a FastAPI backend with a PostgreSQL/
 ## Features
 
 - Citizen incident reporting with crisis type, location, people affected, needs, media, and offline draft support
-- AI-assisted extraction and explainable incident priority scoring
+- AI-assisted extraction, explainable incident priority scoring, duplicate rationale, and coordinator AI feedback analytics
+- Chronological incident timeline for coordinators (full actor roles) and citizen tracking (`SG-xxxx`, anonymized)
 - Public coordinate-snapped crisis map and public safety alerts
-- Coordinator dashboards for verification, duplicate detection, department assignment, and task dispatch
+- Coordinator dashboards for verification, duplicate detection, department assignment, task dispatch, and single-page A4 Situation Report PDF/CSV export
 - Volunteer dashboards for assigned missions, status updates, and evidence uploads
+- Guided Demo Mode with one-click role logins, a dismissible 4-step tour banner, and admin demo data reset
 - Role-based authentication for citizens, volunteers, coordinators, and administrators
 - Resource, department, notification, audit, and analytics management
 - Relief fund campaigns, donation tracking, and mock/sandbox eSewa and Khalti checkouts
-- Web push notification support
+- Web push notification support and accessible UI design system with dark mode
 
 ## Technology Stack
 
@@ -134,6 +136,7 @@ Copy `.env.example` to `.env` and update values for your environment. Important 
 - `JWT_SECRET` and token expiration settings - authentication security
 - `CORS_ORIGINS` - comma-separated frontend origins
 - `AI_MODE` - `demo`, `gemini`, `openai`, or `anthropic`
+- `DEMO_MODE` - `true` or `false` (disabled by default in production; allows `/auth/demo-login` when `true` or `ENVIRONMENT=development`)
 - `LLM_API_KEY` / `GEMINI_API_KEY` - external LLM credentials
 - `PAYMENT_MODE` - `mock`, `sandbox`, or `live`
 - `NEXT_PUBLIC_API_URL` - frontend API base URL
@@ -174,18 +177,18 @@ The test runner uses an isolated SQLite database and removes it after completion
 
 The API is available under `/api/v1`. Main route groups include:
 
-- `/auth` - registration, login, refresh, and current user
+- `/auth` - registration, login, demo-login, refresh, and current user
 - `/users` - user management
 - `/departments` - departments and district assignments
-- `/incidents` - incident creation, verification, triage, and updates
+- `/incidents` - incident creation, verification, triage, timeline, AI feedback, and updates
 - `/resources` - emergency resource inventory
 - `/volunteers` - volunteer profiles and matching
 - `/tasks` - response task lifecycle
 - `/notifications` - notification and push subscription management
-- `/analytics` - operational statistics and exports
+- `/analytics` - operational statistics, AI accuracy, CSV and PDF SitRep exports
 - `/public` - public incidents, alerts, safety tips, and map data
 - `/fund` - campaigns, donations, checkouts, and relief fund ledger
-- `/admin` - system settings and administration
+- `/admin` - system settings, demo data reset, and administration
 
 Interactive API documentation is available at http://localhost:8000/docs.
 
