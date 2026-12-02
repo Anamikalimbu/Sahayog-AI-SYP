@@ -16,7 +16,7 @@ import { processPaymentCallback, formatNPR } from "@/lib/fund";
 
 export default function MockCheckoutPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-900 flex items-center justify-center text-white">Loading checkout...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center text-white">Loading checkout...</div>}>
       <MockCheckoutInner />
     </Suspense>
   );
@@ -56,10 +56,10 @@ function MockCheckoutInner() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-slate-800 rounded-3xl border border-slate-700 shadow-2xl p-6 sm:p-8">
+    <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
+      <div className="max-w-md w-full bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl p-6 sm:p-8">
         {/* Simulator Badge */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-700/80 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-black">
               S
@@ -123,7 +123,7 @@ function MockCheckoutInner() {
           <button
             onClick={() => handleAction("failed")}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-rose-900/30 hover:bg-rose-900/50 border border-rose-700/50 text-rose-300 font-bold text-xs flex items-center justify-center space-x-2 transition active:scale-95 disabled:opacity-50"
+            className="w-full py-2.5 px-4 rounded-xl bg-red-900/30 hover:bg-red-900/50 border border-red-700/50 text-red-300 font-bold text-xs flex items-center justify-center space-x-2 transition active:scale-95 disabled:opacity-50"
           >
             <XCircle className="w-4 h-4" />
             <span>Simulate Gateway Payment Failure</span>
