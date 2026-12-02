@@ -23,6 +23,7 @@ import {
   Filter,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { getChartCategoryColor } from "@/lib/theme";
 
 export default function CoordinatorAnalyticsPage() {
   const { t } = useI18n();
@@ -156,14 +157,14 @@ export default function CoordinatorAnalyticsPage() {
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Crisis Intelligence & Situation Room">
       <div className="space-y-6">
         {/* Header & Export Action */}
-        <div className="flex flex-col gap-4 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <div className="flex flex-col gap-4 p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                <BarChart3 className="w-5 h-5 text-brand-600" />
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center space-x-2">
+                <BarChart3 className="w-5 h-5 text-brand-600 dark:text-brand-400" />
                 <span>Provincial Crisis Intelligence Overview</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Real-time situation report across Koshi Province & national disaster coordination zones.
               </p>
             </div>
@@ -172,24 +173,24 @@ export default function CoordinatorAnalyticsPage() {
               <button
                 onClick={fetchAnalytics}
                 disabled={refreshing}
-                className="p-2 border border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl transition"
+                className="p-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition"
                 title="Refresh Analytics"
               >
-                <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-brand-600" : ""}`} />
+                <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin text-brand-600 dark:text-brand-400" : ""}`} />
               </button>
             </div>
           </div>
 
           {/* SitRep Filters & Export Controls */}
-          <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <div className="flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                <Filter className="w-3.5 h-3.5 text-slate-400" />
-                <span className="font-semibold text-slate-600">{t("sitrep.filter_district")}:</span>
+              <div className="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <Filter className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+                <span className="font-semibold text-slate-600 dark:text-slate-300">{t("sitrep.filter_district")}:</span>
                 <select
                   value={selectedDistrict}
                   onChange={(e) => setSelectedDistrict(e.target.value)}
-                  className="bg-transparent border-none text-slate-800 text-xs font-medium focus:ring-0 focus:outline-none cursor-pointer"
+                  className="bg-transparent border-none text-slate-800 dark:text-slate-100 text-xs font-medium focus:ring-0 focus:outline-none cursor-pointer"
                 >
                   <option value="">{t("sitrep.all_districts")}</option>
                   <option value="Sunsari">Sunsari</option>
@@ -203,23 +204,23 @@ export default function CoordinatorAnalyticsPage() {
                 </select>
               </div>
 
-              <div className="flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                <span className="font-semibold text-slate-600">{t("sitrep.from_date")}:</span>
+              <div className="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span className="font-semibold text-slate-600 dark:text-slate-300">{t("sitrep.from_date")}:</span>
                 <input
                   type="date"
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
-                  className="bg-transparent border-none text-slate-800 text-xs font-medium focus:ring-0 focus:outline-none"
+                  className="bg-transparent border-none text-slate-800 dark:text-slate-100 text-xs font-medium focus:ring-0 focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center space-x-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
-                <span className="font-semibold text-slate-600">{t("sitrep.to_date")}:</span>
+              <div className="flex items-center space-x-1.5 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                <span className="font-semibold text-slate-600 dark:text-slate-300">{t("sitrep.to_date")}:</span>
                 <input
                   type="date"
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
-                  className="bg-transparent border-none text-slate-800 text-xs font-medium focus:ring-0 focus:outline-none"
+                  className="bg-transparent border-none text-slate-800 dark:text-slate-100 text-xs font-medium focus:ring-0 focus:outline-none"
                 />
               </div>
             </div>
@@ -241,7 +242,7 @@ export default function CoordinatorAnalyticsPage() {
               <button
                 onClick={handleExportCSV}
                 disabled={downloadingCsv}
-                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-2 disabled:opacity-50"
+                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-2 disabled:opacity-50"
               >
                 {downloadingCsv ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -256,69 +257,69 @@ export default function CoordinatorAnalyticsPage() {
 
         {/* 5 KPI Metric Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
               Total Reports
             </span>
             <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl font-black text-slate-900">{inc.total || 0}</span>
-              <span className="text-xs text-slate-400 font-medium">events</span>
+              <span className="text-2xl font-black text-slate-900 dark:text-slate-100">{inc.total || 0}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">events</span>
             </div>
-            <span className="text-[11px] text-brand-600 font-semibold block pt-0.5">
+            <span className="text-[11px] text-brand-600 dark:text-brand-400 font-semibold block pt-0.5">
               {inc.needs_review || 0} in review
             </span>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
               Verified Incidents
             </span>
             <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl font-black text-emerald-600">{inc.verified || 0}</span>
-              <span className="text-xs text-slate-400 font-medium">
+              <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{inc.verified || 0}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">
                 ({Math.round(((inc.verified || 0) / Math.max(1, inc.total || 1)) * 100)}%)
               </span>
             </div>
-            <span className="text-[11px] text-emerald-700 font-semibold block pt-0.5">
+            <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold block pt-0.5">
               Official triage confirmed
             </span>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
               Active Missions
             </span>
             <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl font-black text-amber-600">{tasks.active_missions || 0}</span>
-              <span className="text-xs text-slate-400 font-medium">deployed</span>
+              <span className="text-2xl font-black text-amber-600 dark:text-amber-400">{tasks.active_missions || 0}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">deployed</span>
             </div>
-            <span className="text-[11px] text-amber-700 font-semibold block pt-0.5">
+            <span className="text-[11px] text-amber-700 dark:text-amber-300 font-semibold block pt-0.5">
               {tasks.completed_missions || 0} completed
             </span>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
               People Affected
             </span>
             <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl font-black text-purple-600">{inc.estimated_people_affected || 0}</span>
-              <span className="text-xs text-slate-400 font-medium">citizens</span>
+              <span className="text-2xl font-black text-brand-600 dark:text-brand-400">{inc.estimated_people_affected || 0}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">citizens</span>
             </div>
-            <span className="text-[11px] text-purple-700 font-semibold block pt-0.5">
+            <span className="text-[11px] text-brand-700 dark:text-brand-300 font-semibold block pt-0.5">
               Aggregated headcount
             </span>
           </div>
 
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1">
+            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block">
               Volunteer Force
             </span>
             <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl font-black text-blue-600">{volunteers.total_registered || 0}</span>
-              <span className="text-xs text-slate-400 font-medium">registered</span>
+              <span className="text-2xl font-black text-sky-600 dark:text-sky-400">{volunteers.total_registered || 0}</span>
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">registered</span>
             </div>
-            <span className="text-[11px] text-blue-700 font-semibold block pt-0.5">
+            <span className="text-[11px] text-sky-700 dark:text-sky-300 font-semibold block pt-0.5">
               {volunteers.deployment_rate_percent || 0}% active deployment
             </span>
           </div>
@@ -326,23 +327,23 @@ export default function CoordinatorAnalyticsPage() {
 
         {/* AI Extraction Accuracy Intelligence Card */}
         {aiAccuracy && (
-          <div className="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div className="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
               <div className="flex items-center space-x-2">
-                <Brain className="w-4 h-4 text-brand-600" />
-                <h3 className="font-bold text-xs text-slate-900">
+                <Brain className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                <h3 className="font-bold text-xs text-slate-900 dark:text-slate-100">
                   {t("ai_explain.accuracy_title") || "AI Extraction Accuracy"}
                 </h3>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10px] text-slate-400 dark:text-slate-500">
                   ({aiAccuracy.total_feedback_count} {t("ai_explain.accuracy_feedbacks") || "Coordinator Audits"})
                 </span>
               </div>
 
               <div className="flex items-center space-x-1.5">
-                <span className="text-xs text-slate-500 font-medium">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                   {t("ai_explain.accuracy_overall") || "Overall Accuracy"}:
                 </span>
-                <span className="text-sm font-black text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200">
+                <span className="text-sm font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-2 py-0.5 rounded-lg border border-emerald-200 dark:border-emerald-800">
                   {aiAccuracy.overall_accuracy_percent}%
                 </span>
               </div>
@@ -360,25 +361,25 @@ export default function CoordinatorAnalyticsPage() {
                   return (
                     <div
                       key={fieldName}
-                      className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1"
+                      className="p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-1"
                     >
                       <div className="flex justify-between items-center">
-                        <span className="text-[11px] font-semibold text-slate-700 truncate">
+                        <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 truncate">
                           {labelMap[fieldName] || fieldName}
                         </span>
-                        <span className="font-mono font-bold text-slate-900 text-xs">
+                        <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
                           {stat.accuracy_percent}%
                         </span>
                       </div>
-                      <div className="w-full bg-slate-200 h-1 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden">
                         <div
                           className="bg-emerald-500 h-full rounded-full"
                           style={{ width: `${stat.accuracy_percent}%` }}
                         />
                       </div>
-                      <div className="flex justify-between text-[10px] text-slate-400 pt-0.5">
+                      <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 pt-0.5">
                         <span>{stat.correct} correct</span>
-                        {stat.wrong > 0 && <span className="text-red-500 font-medium">{stat.wrong} wrong</span>}
+                        {stat.wrong > 0 && <span className="text-red-500 dark:text-red-400 font-medium">{stat.wrong} wrong</span>}
                       </div>
                     </div>
                   );
@@ -392,41 +393,33 @@ export default function CoordinatorAnalyticsPage() {
           {/* Left Column: Crisis Distribution & Urgency Spread */}
           <div className="space-y-6">
             {/* Crisis Type Breakdown */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
-                  <Activity className="w-4 h-4 text-red-500" />
-                  <h3 className="font-bold text-sm text-slate-900">
+                  <Activity className="w-4 h-4 text-red-500 dark:text-red-400" />
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                     Crisis Breakdown by Disaster Type
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
                   {totalCrisisCount} events
                 </span>
               </div>
 
               <div className="space-y-3">
-                {Object.entries(crisisDist).map(([type, count]) => {
+                {Object.entries(crisisDist).map(([type, count], idx) => {
                   const pct = Math.round((count / totalCrisisCount) * 100);
-                  const colors = {
-                    flood: "bg-blue-500",
-                    landslide: "bg-amber-600",
-                    earthquake: "bg-red-600",
-                    fire: "bg-orange-500",
-                    medical: "bg-emerald-500",
-                    other: "bg-slate-400",
-                  };
-                  const barColor = colors[type.toLowerCase()] || "bg-brand-500";
+                  const barColor = getChartCategoryColor(idx).bgClass;
 
                   return (
                     <div key={type} className="space-y-1">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="capitalize text-slate-800">{type}</span>
-                        <span className="text-slate-500 font-mono">
+                        <span className="capitalize text-slate-800 dark:text-slate-200">{type}</span>
+                        <span className="text-slate-500 dark:text-slate-400 font-mono">
                           {count} ({pct}%)
                         </span>
                       </div>
-                      <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${barColor}`}
                           style={{ width: `${pct}%` }}
@@ -439,25 +432,25 @@ export default function CoordinatorAnalyticsPage() {
             </div>
 
             {/* Urgency & Priority Tiers */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
-                  <AlertTriangle className="w-4 h-4 text-amber-500" />
-                  <h3 className="font-bold text-sm text-slate-900">
+                  <AlertTriangle className="w-4 h-4 text-amber-500 dark:text-amber-400" />
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                     Incident Priority Distribution
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
                   AI + Coordinator Weighted
                 </span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { label: "critical", bg: "bg-red-50", border: "border-red-200", text: "text-red-700" },
-                  { label: "high", bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-700" },
-                  { label: "medium", bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-700" },
-                  { label: "low", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700" },
+                  { label: "critical", bg: "bg-red-50 dark:bg-red-950/60", border: "border-red-200 dark:border-red-800", text: "text-red-700 dark:text-red-300" },
+                  { label: "high", bg: "bg-crisis-high/10 dark:bg-crisis-high/20", border: "border-crisis-high/30", text: "text-crisis-high" },
+                  { label: "medium", bg: "bg-amber-50 dark:bg-amber-950/60", border: "border-amber-200 dark:border-amber-800", text: "text-amber-800 dark:text-amber-300" },
+                  { label: "low", bg: "bg-emerald-50 dark:bg-emerald-950/60", border: "border-emerald-200 dark:border-emerald-800", text: "text-emerald-700 dark:text-emerald-300" },
                 ].map((tier) => {
                   const count = priorityDist[tier.label] || 0;
                   const pct = Math.round((count / totalPriorityCount) * 100);
@@ -467,13 +460,13 @@ export default function CoordinatorAnalyticsPage() {
                       key={tier.label}
                       className={`p-3 rounded-xl border ${tier.bg} ${tier.border} text-center space-y-0.5`}
                     >
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                         {tier.label}
                       </span>
                       <span className={`text-xl font-black ${tier.text} block`}>
                         {count}
                       </span>
-                      <span className="text-[10px] text-slate-400 font-mono block">
+                      <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono block">
                         {pct}% of queue
                       </span>
                     </div>
@@ -483,7 +476,7 @@ export default function CoordinatorAnalyticsPage() {
             </div>
 
             {/* Operational Velocity & Latency */}
-            <div className="bg-slate-900 text-white p-5 rounded-2xl shadow-sm space-y-3">
+            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white p-5 rounded-2xl shadow-sm space-y-3 border border-slate-800">
               <div className="flex items-center space-x-2 border-b border-slate-800 pb-3">
                 <Clock className="w-4 h-4 text-brand-400" />
                 <h3 className="font-bold text-sm text-white">
@@ -514,15 +507,15 @@ export default function CoordinatorAnalyticsPage() {
           {/* Right Column: Districts & Resource Stock Burnout */}
           <div className="space-y-6">
             {/* Top Districts */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
-                  <MapPin className="w-4 h-4 text-brand-600" />
-                  <h3 className="font-bold text-sm text-slate-900">
+                  <MapPin className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                     Geographic Epicenter Distribution
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">Top Districts</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">Top Districts</span>
               </div>
 
               <div className="space-y-2.5">
@@ -531,17 +524,17 @@ export default function CoordinatorAnalyticsPage() {
                   return (
                     <div key={dist} className="space-y-1">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-slate-800 flex items-center space-x-1">
-                          <MapPin className="w-3 h-3 text-red-500" />
+                        <span className="text-slate-800 dark:text-slate-200 flex items-center space-x-1">
+                          <MapPin className="w-3 h-3 text-red-500 dark:text-red-400" />
                           <span>{dist}</span>
                         </span>
-                        <span className="text-slate-500 font-mono">
+                        <span className="text-slate-500 dark:text-slate-400 font-mono">
                           {count} incidents ({pct}%)
                         </span>
                       </div>
-                      <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className="bg-brand-600 h-full rounded-full"
+                          className="bg-brand-600 dark:bg-brand-500 h-full rounded-full"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -552,15 +545,15 @@ export default function CoordinatorAnalyticsPage() {
             </div>
 
             {/* Resource Stockpile Capacity & Burnout */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
-                  <Package className="w-4 h-4 text-purple-600" />
-                  <h3 className="font-bold text-sm text-slate-900">
+                  <Package className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                     Emergency Stockpile Capacity & Burnout
                   </h3>
                 </div>
-                <span className="text-xs text-slate-400 font-mono">Provincial Pools</span>
+                <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">Provincial Pools</span>
               </div>
 
               <div className="space-y-3">
@@ -569,14 +562,14 @@ export default function CoordinatorAnalyticsPage() {
                   const isHighBurnout = util > 65;
 
                   return (
-                    <div key={cat} className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1.5">
+                    <div key={cat} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-1.5">
                       <div className="flex justify-between font-semibold">
-                        <span className="capitalize text-slate-800">{cat}</span>
-                        <span className={`font-mono ${isHighBurnout ? "text-red-600 font-bold" : "text-slate-600"}`}>
+                        <span className="capitalize text-slate-800 dark:text-slate-200">{cat}</span>
+                        <span className={`font-mono ${isHighBurnout ? "text-red-600 dark:text-red-400 font-bold" : "text-slate-600 dark:text-slate-300"}`}>
                           {stock.allocated} / {stock.total_stock} allocated ({util}%)
                         </span>
                       </div>
-                      <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
                             isHighBurnout ? "bg-red-500" : "bg-brand-500"
@@ -584,10 +577,10 @@ export default function CoordinatorAnalyticsPage() {
                           style={{ width: `${util}%` }}
                         />
                       </div>
-                      <div className="flex justify-between text-[11px] text-slate-500">
+                      <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400">
                         <span>Remaining buffer: {stock.available}</span>
                         {isHighBurnout && (
-                          <span className="text-red-600 font-semibold">Replenishment Alert</span>
+                          <span className="text-red-600 dark:text-red-400 font-semibold">Replenishment Alert</span>
                         )}
                       </div>
                     </div>
