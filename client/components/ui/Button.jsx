@@ -25,8 +25,6 @@ export const Button = forwardRef(function Button(
       "bg-brand-600 hover:bg-brand-700 text-white shadow-sm active:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500",
     secondary:
       "bg-slate-100 hover:bg-slate-200 text-slate-800 active:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100",
-    destructive:
-      "bg-red-600 hover:bg-red-700 text-white shadow-sm active:bg-red-800 dark:bg-red-600 dark:hover:bg-red-500",
     danger:
       "bg-red-600 hover:bg-red-700 text-white shadow-sm active:bg-red-800 dark:bg-red-600 dark:hover:bg-red-500",
     outline:
