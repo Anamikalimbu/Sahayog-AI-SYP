@@ -186,9 +186,9 @@ export default function IncidentDetailTriagePage() {
   if (loading) {
     return (
       <AppLayout allowedRoles={["coordinator", "admin"]} title="Incident Triage Inspector">
-        <div className="p-16 text-center text-slate-400">
+        <div className="p-16 text-center text-slate-400 dark:text-slate-500">
           <Loader2 className="w-10 h-10 animate-spin mx-auto mb-3 text-brand-500" />
-          <p className="text-base font-semibold text-slate-700">Loading incident data & AI extraction...</p>
+          <p className="text-base font-semibold text-slate-700 dark:text-slate-200">Loading incident data & AI extraction...</p>
         </div>
       </AppLayout>
     );
@@ -197,12 +197,12 @@ export default function IncidentDetailTriagePage() {
   if (!incident) {
     return (
       <AppLayout allowedRoles={["coordinator", "admin"]} title="Incident Not Found">
-        <div className="p-12 text-center text-slate-500 bg-white rounded-2xl border border-slate-200">
-          <AlertTriangle className="w-12 h-12 mx-auto mb-2 text-red-500" />
-          <p className="text-lg font-bold text-slate-800">Incident Not Found</p>
+        <div className="p-12 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <AlertTriangle className="w-12 h-12 mx-auto mb-2 text-red-500 dark:text-red-400" />
+          <p className="text-lg font-bold text-slate-800 dark:text-slate-100">Incident Not Found</p>
           <Link
             href="/coordinator/incidents"
-            className="inline-block mt-4 px-4 py-2 bg-brand-600 text-white rounded-xl text-xs font-semibold"
+            className="inline-block mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-semibold transition"
           >
             Return to Incidents Registry
           </Link>
@@ -221,7 +221,7 @@ export default function IncidentDetailTriagePage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <Link
             href="/coordinator"
-            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 transition"
+            className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Command Dashboard</span>
@@ -231,12 +231,12 @@ export default function IncidentDetailTriagePage() {
             <span
               className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                 incident.verification_state === "verified"
-                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                  ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
                   : incident.verification_state === "needs_review"
-                  ? "bg-amber-100 text-amber-800 border border-amber-300 animate-pulse"
+                  ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 animate-pulse"
                   : incident.verification_state === "rejected"
-                  ? "bg-red-100 text-red-800 border border-red-300"
-                  : "bg-slate-100 text-slate-700 border border-slate-300"
+                  ? "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
               }`}
             >
               {incident.verification_state}
@@ -263,16 +263,16 @@ export default function IncidentDetailTriagePage() {
 
         {/* Duplicate Archive Warning Banner */}
         {incident.duplicate_of_id && (
-          <div className="p-4 bg-purple-50 border border-purple-200 rounded-2xl flex items-center justify-between text-xs text-purple-900 shadow-sm">
+          <div className="p-4 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-2xl flex items-center justify-between text-xs text-brand-900 dark:text-brand-200 shadow-sm">
             <div className="flex items-center space-x-2.5">
-              <Shield className="w-4 h-4 text-purple-600 shrink-0" />
+              <Shield className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" />
               <span>
                 <strong>Archived Duplicate:</strong> This incident has been merged into a primary operational incident by the coordination team.
               </span>
             </div>
             <Link
               href={`/coordinator/incidents/${incident.duplicate_of_id}`}
-              className="font-bold text-purple-700 underline hover:text-purple-900 shrink-0 ml-2"
+              className="font-bold text-brand-700 dark:text-brand-300 underline hover:text-brand-900 dark:hover:text-brand-200 shrink-0 ml-2"
             >
               Inspect Primary Report →
             </Link>
@@ -280,40 +280,40 @@ export default function IncidentDetailTriagePage() {
         )}
 
         {/* Incident Summary Card */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div className="flex items-center space-x-2.5">
-              <span className="font-mono text-base font-bold text-slate-800">
+              <span className="font-mono text-base font-bold text-slate-800 dark:text-slate-100">
                 {incident.public_id}
               </span>
-              <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg uppercase">
+              <span className="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold rounded-lg uppercase">
                 {incident.crisis_type}
               </span>
             </div>
 
-            <div className="text-xs text-slate-400 flex items-center space-x-3">
+            <div className="text-xs text-slate-400 dark:text-slate-500 flex items-center space-x-3">
               <span className="flex items-center space-x-1">
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{new Date(incident.created_at).toLocaleString()}</span>
               </span>
               {incident.contact_phone && (
-                <span className="flex items-center space-x-1 text-slate-600 font-medium">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+                <span className="flex items-center space-x-1 text-slate-600 dark:text-slate-300 font-medium">
+                  <Phone className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   <span>{incident.contact_phone}</span>
                 </span>
               )}
             </div>
           </div>
 
-          <h2 className="text-xl font-bold text-slate-900 leading-snug">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 leading-snug">
             {incident.title}
           </h2>
 
-          <p className="text-xs text-slate-500 flex items-center space-x-1">
-            <MapPin className="w-4 h-4 text-red-500 shrink-0" />
-            <span className="font-semibold text-slate-800">{incident.district}:</span>
+          <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-1">
+            <MapPin className="w-4 h-4 text-red-500 dark:text-red-400 shrink-0" />
+            <span className="font-semibold text-slate-800 dark:text-slate-200">{incident.district}:</span>
             <span>{incident.location_text}</span>
-            <span className="text-slate-400 font-mono pl-1">
+            <span className="text-slate-400 dark:text-slate-500 font-mono pl-1">
               ({incident.latitude.toFixed(4)}, {incident.longitude.toFixed(4)})
             </span>
           </p>
@@ -324,30 +324,30 @@ export default function IncidentDetailTriagePage() {
           {/* Left 2 Cols: Report Comparison & AI Explainability */}
           <div className="lg:col-span-2 space-y-6">
             {/* Raw vs Normalized Text */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center space-x-2 border-b border-slate-100 pb-3">
-                <FileText className="w-4 h-4 text-brand-600" />
-                <h3 className="font-bold text-sm text-slate-900">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                <FileText className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                   Citizen Report & Normalization
                 </h3>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
                     Original Citizen Submission
                   </span>
-                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-800 leading-relaxed font-sans">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans">
                     {incident.raw_text}
                   </div>
                 </div>
 
                 {incident.normalized_text && (
                   <div>
-                    <span className="text-xs font-bold text-brand-600 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider block mb-1">
                       AI Normalized Structured Summary
                     </span>
-                    <div className="p-4 bg-brand-50/30 rounded-xl border border-brand-100 text-xs text-brand-900 leading-relaxed font-sans">
+                    <div className="p-4 bg-brand-50/30 dark:bg-brand-950/40 rounded-xl border border-brand-100 dark:border-brand-800 text-xs text-brand-900 dark:text-brand-200 leading-relaxed font-sans">
                       {incident.normalized_text}
                     </div>
                   </div>
@@ -356,7 +356,7 @@ export default function IncidentDetailTriagePage() {
                 {/* Attached Evidence Photos */}
                 {incident.media && incident.media.length > 0 && (
                   <div>
-                    <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">
                       Attached Photos & Evidence ({incident.media.length})
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -370,7 +370,7 @@ export default function IncidentDetailTriagePage() {
                             href={fileSrc}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block group rounded-xl overflow-hidden border border-slate-200 bg-slate-100 hover:opacity-90 transition"
+                            className="block group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:opacity-90 transition"
                           >
                             <img
                               src={fileSrc}
@@ -395,17 +395,17 @@ export default function IncidentDetailTriagePage() {
             />
 
             {/* Interactive Location Map */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-                <span className="font-bold text-sm text-slate-800 flex items-center space-x-1.5">
-                  <MapPin className="w-4 h-4 text-red-600" />
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                <span className="font-bold text-sm text-slate-800 dark:text-slate-100 flex items-center space-x-1.5">
+                  <MapPin className="w-4 h-4 text-red-600 dark:text-red-400" />
                   <span>Incident Locus Location</span>
                 </span>
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${incident.latitude},${incident.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+                  className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 flex items-center space-x-1"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Open in Google Maps</span>
@@ -437,57 +437,57 @@ export default function IncidentDetailTriagePage() {
 
             {/* AI Dispatch & Responder Recommendations */}
             {recommendations && (
-              <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div className="flex items-center space-x-2">
-                    <Users className="w-4 h-4 text-brand-600" />
-                    <h3 className="font-bold text-sm text-slate-900">
+                    <Users className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                       AI Recommended Responders & Field Units
                     </h3>
                   </div>
-                  <span className="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
+                  <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded border border-brand-200 dark:border-brand-800">
                     Rule-Based Ranking
                   </span>
                 </div>
 
                 <div className="space-y-3">
                   {(!recommendations.recommended_volunteers || recommendations.recommended_volunteers.length === 0) ? (
-                    <div className="p-4 bg-slate-50 rounded-xl text-center text-xs text-slate-400">
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-center text-xs text-slate-400 dark:text-slate-500">
                       No standby approved volunteers found in this operational zone.
                     </div>
                   ) : (
                     recommendations.recommended_volunteers.slice(0, 3).map((v) => (
                       <div
                         key={v.volunteer_id}
-                        className="p-3.5 bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-xl text-xs space-y-2 transition"
+                        className="p-3.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs space-y-2 transition"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <div className="flex items-center space-x-2">
-                            <span className="font-bold text-slate-900 text-sm">{v.name}</span>
-                            <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px] rounded">
+                            <span className="font-bold text-slate-900 dark:text-slate-100 text-sm">{v.name}</span>
+                            <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 font-mono font-bold text-[10px] rounded">
                               Match: {Math.round(v.match_score)}%
                             </span>
                           </div>
-                          <span className="font-mono text-slate-500 text-[11px]">
+                          <span className="font-mono text-slate-500 dark:text-slate-400 text-[11px]">
                             {v.distance_km} km away
                           </span>
                         </div>
 
-                        <p className="text-[11px] text-slate-600 leading-snug">
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
                           {v.recommendation_rationale}
                         </p>
 
                         <div className="flex items-center justify-between pt-1">
                           <div className="flex flex-wrap gap-1">
                             {(v.skills || []).slice(0, 3).map((sk) => (
-                              <span key={sk} className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px] text-slate-600">
+                              <span key={sk} className="px-1.5 py-0.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-[10px] text-slate-600 dark:text-slate-300">
                                 {sk}
                               </span>
                             ))}
                           </div>
                           <Link
                             href={`/coordinator/tasks?incident_id=${id}&volunteer_id=${v.volunteer_id}`}
-                            className="px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-lg text-xs transition"
+                            className="px-3 py-1 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-semibold rounded-lg text-xs transition"
                           >
                             Dispatch Directive →
                           </Link>
@@ -498,20 +498,20 @@ export default function IncidentDetailTriagePage() {
                 </div>
 
                 {recommendations.recommended_resources && recommendations.recommended_resources.length > 0 && (
-                  <div className="pt-3 border-t border-slate-100 space-y-2">
-                    <span className="text-xs font-bold text-slate-700 block">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2">
+                    <span className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
                       Recommended Staging Pool Resources:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {recommendations.recommended_resources.slice(0, 4).map((r) => (
-                        <div key={r.resource_id} className="p-2.5 bg-purple-50/50 border border-purple-100 rounded-xl text-xs space-y-1">
+                        <div key={r.resource_id} className="p-2.5 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-800 rounded-xl text-xs space-y-1">
                           <div className="flex justify-between font-semibold">
-                            <span className="text-purple-900 line-clamp-1">{r.name}</span>
-                            <span className="text-purple-700 font-mono font-bold">
+                            <span className="text-brand-900 dark:text-brand-200 line-clamp-1">{r.name}</span>
+                            <span className="text-brand-700 dark:text-brand-300 font-mono font-bold">
                               x{r.suggested_dispatch_quantity}
                             </span>
                           </div>
-                          <p className="text-[10px] text-slate-500 line-clamp-1">
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">
                             {r.location_name} ({r.available_quantity} {r.unit} avail)
                           </p>
                         </div>
@@ -526,15 +526,15 @@ export default function IncidentDetailTriagePage() {
           {/* Right 1 Col: Human-In-The-Loop Triage Actions & Notes */}
           <div className="space-y-6">
             {/* Verification Action Box */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center space-x-2 border-b border-slate-100 pb-3">
-                <Shield className="w-4 h-4 text-brand-600" />
-                <h3 className="font-bold text-sm text-slate-900">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                <Shield className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
                   Human-In-The-Loop Decision
                 </h3>
               </div>
 
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 As per national disaster guidelines, automated AI never dispatches units directly. A human coordinator must verify the situation.
               </p>
 
@@ -544,7 +544,7 @@ export default function IncidentDetailTriagePage() {
                   disabled={incident.verification_state === "verified"}
                   className={`w-full py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 ${
                     incident.verification_state === "verified"
-                      ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+                      ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed"
                       : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
                   }`}
                 >
@@ -561,8 +561,8 @@ export default function IncidentDetailTriagePage() {
                   disabled={incident.verification_state === "rejected"}
                   className={`w-full py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center space-x-2 ${
                     incident.verification_state === "rejected"
-                      ? "bg-slate-100 text-slate-400 cursor-not-allowed"
-                      : "bg-red-50 hover:bg-red-100 text-red-700 border border-red-200"
+                      ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed"
+                      : "bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-950 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"
                   }`}
                 >
                   <XCircle className="w-4 h-4" />
@@ -571,10 +571,10 @@ export default function IncidentDetailTriagePage() {
               </div>
 
               {/* Direct Task Dispatch Button */}
-              <div className="pt-3 border-t border-slate-100">
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                 <Link
                   href="/coordinator/tasks"
-                  className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center justify-center space-x-2"
+                  className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center justify-center space-x-2"
                 >
                   <Package className="w-4 h-4" />
                   <span>Dispatch Volunteer Mission →</span>
@@ -583,14 +583,14 @@ export default function IncidentDetailTriagePage() {
             </div>
 
             {/* Coordinator Notes & Manual Overrides Form */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-              <h3 className="font-bold text-sm text-slate-900 border-b border-slate-100 pb-3">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3">
                 Triage Notes & Overrides
               </h3>
 
               <form onSubmit={handleSaveTriageNotes} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Coordinator Internal Remarks
                   </label>
                   <textarea
@@ -598,19 +598,19 @@ export default function IncidentDetailTriagePage() {
                     placeholder="Enter verification notes, police dispatch call notes, or instructions..."
                     value={coordinatorNotes}
                     onChange={(e) => setCoordinatorNotes(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Override Urgency
                     </label>
                     <select
                       value={overridePriority}
                       onChange={(e) => setOverridePriority(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       <option value="critical">Critical</option>
                       <option value="high">High</option>
@@ -620,13 +620,13 @@ export default function IncidentDetailTriagePage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
                       Crisis Type
                     </label>
                     <select
                       value={overrideCrisisType}
                       onChange={(e) => setOverrideCrisisType(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     >
                       <option value="flood">Flood</option>
                       <option value="landslide">Landslide</option>
@@ -641,7 +641,7 @@ export default function IncidentDetailTriagePage() {
                 <button
                   type="submit"
                   disabled={savingNotes}
-                  className="w-full mt-2 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5"
+                  className="w-full mt-2 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5"
                 >
                   {savingNotes ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
