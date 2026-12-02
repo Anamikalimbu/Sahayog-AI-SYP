@@ -33,7 +33,7 @@ export default function Footer() {
           {/* Brand & Mission Statement (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-teal-500 flex items-center justify-center font-black text-xl text-white shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center font-black text-xl text-white shadow-md">
                 S
               </div>
               <span className="text-xl font-extrabold text-white tracking-tight">
