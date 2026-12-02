@@ -114,20 +114,20 @@ export default function VolunteerProfilePage() {
     <AppLayout allowedRoles={["volunteer", "coordinator", "admin"]} title="Volunteer Readiness Profile">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Banner */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl shrink-0">
               <User className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800">{user?.full_name}</h1>
-              <div className="flex items-center space-x-3 text-xs text-slate-500 mt-1">
+              <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">{user?.full_name}</h1>
+              <div className="flex items-center space-x-3 text-xs text-slate-500 dark:text-slate-400 mt-1">
                 <span className="flex items-center space-x-1">
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
+                  <Mail className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   <span>{user?.email}</span>
                 </span>
                 <span className="flex items-center space-x-1">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+                  <Phone className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   <span>{user?.phone || "+977-9800000000"}</span>
                 </span>
               </div>
@@ -137,8 +137,8 @@ export default function VolunteerProfilePage() {
           <span
             className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shrink-0 ${
               isAvailable
-                ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                : "bg-slate-100 text-slate-600 border border-slate-200"
+                ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
+                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
             }`}
           >
             {isAvailable ? "Ready for Dispatch" : "Offline / On Leave"}
@@ -155,19 +155,19 @@ export default function VolunteerProfilePage() {
         )}
 
         {/* Profile Form */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
           {loading ? (
-            <div className="p-12 text-center text-slate-400">
+            <div className="p-12 text-center text-slate-400 dark:text-slate-500">
               <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
               <p className="text-sm">Loading volunteer details...</p>
             </div>
           ) : (
             <form onSubmit={handleSave} className="space-y-6">
               {/* Availability Switch */}
-              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-bold text-slate-800">Dispatch Availability</p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Dispatch Availability</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Switch off when sleeping, traveling, or unavailable for rapid emergency missions
                   </p>
                 </div>
@@ -175,7 +175,7 @@ export default function VolunteerProfilePage() {
                   type="button"
                   onClick={() => setIsAvailable(!isAvailable)}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
-                    isAvailable ? "bg-emerald-600" : "bg-slate-300"
+                    isAvailable ? "bg-emerald-600" : "bg-slate-300 dark:bg-slate-700"
                   }`}
                 >
                   <span
@@ -188,7 +188,7 @@ export default function VolunteerProfilePage() {
 
               {/* Skills Multi-Select Pills */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                   Emergency Skills & Certifications
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -202,7 +202,7 @@ export default function VolunteerProfilePage() {
                         className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
                           active
                             ? "bg-brand-600 text-white border-brand-600 shadow-sm"
-                            : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200"
+                            : "bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
                         }`}
                       >
                         {active && <Check className="w-3.5 h-3.5" />}
@@ -216,13 +216,13 @@ export default function VolunteerProfilePage() {
               {/* Vehicle Type */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                     Available Transport Vehicle
                   </label>
                   <select
                     value={vehicleType}
                     onChange={(e) => setVehicleType(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     {VEHICLE_OPTIONS.map((v) => (
                       <option key={v} value={v}>
@@ -235,7 +235,7 @@ export default function VolunteerProfilePage() {
                 {/* Staging Coordinates */}
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                       Latitude
                     </label>
                     <input
@@ -243,11 +243,11 @@ export default function VolunteerProfilePage() {
                       step="any"
                       value={latitude}
                       onChange={(e) => setLatitude(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                       Longitude
                     </label>
                     <input
@@ -255,7 +255,7 @@ export default function VolunteerProfilePage() {
                       step="any"
                       value={longitude}
                       onChange={(e) => setLongitude(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -263,7 +263,7 @@ export default function VolunteerProfilePage() {
 
               {/* Capacity Notes */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                   Readiness & Capacity Remarks
                 </label>
                 <textarea
@@ -271,7 +271,7 @@ export default function VolunteerProfilePage() {
                   placeholder="e.g., Equipped with 2-way VHF radio, familiar with Koshi river settlements, available for night rescue."
                   value={capacityNotes}
                   onChange={(e) => setCapacityNotes(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export default function VolunteerProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold shadow-sm transition"
+                  className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-sm font-bold shadow-sm transition"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
