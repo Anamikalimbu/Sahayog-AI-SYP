@@ -10,12 +10,61 @@
   --foreground-rgb: 15, 23, 42;
   --background-start-rgb: 248, 250, 252;
   --background-end-rgb: 255, 255, 255;
+
+  /* Semantic Surface Tokens */
+  --surface-page: 248 250 252;
+  --surface-card: 255 255 255;
+  --surface-raised: 241 245 249;
+  --surface-border: 226 232 240;
+  --surface-divider: 241 245 249;
+
+  /* Semantic Text Tokens */
+  --text-primary: 15 23 42;
+  --text-secondary: 51 65 85;
+  --text-muted: 100 116 139;
+  --text-inverse: 255 255 255;
+
+  /* Semantic Primary Tokens (brand scale) */
+  --primary: 0 110 197;
+  --primary-hover: 1 88 160;
+  --primary-active: 5 74 131;
+  --primary-ring: 11 139 231;
+
+  /* Semantic Status & Crisis Tokens */
+  --status-success: 16 185 129;
+  --status-warning: 245 158 11;
+  --status-danger: 220 38 38;
+  --status-info: 14 165 233;
+  --crisis-critical: 220 38 38;
+  --crisis-high: 234 88 12;
+  --crisis-medium: 217 119 6;
+  --crisis-low: 22 163 74;
+  --crisis-info: 2 132 199;
 }
 
 html.dark {
   --foreground-rgb: 241, 245, 249;
   --background-start-rgb: 2, 6, 23;
   --background-end-rgb: 15, 23, 42;
+
+  /* Semantic Surface Tokens (Dark) */
+  --surface-page: 2 6 23;
+  --surface-card: 15 23 42;
+  --surface-raised: 30 41 59;
+  --surface-border: 30 41 59;
+  --surface-divider: 30 41 59;
+
+  /* Semantic Text Tokens (Dark) */
+  --text-primary: 241 245 249;
+  --text-secondary: 203 213 225;
+  --text-muted: 148 163 184;
+  --text-inverse: 2 6 23;
+
+  /* Semantic Primary Tokens (Dark) */
+  --primary: 0 110 197;
+  --primary-hover: 11 139 231;
+  --primary-active: 54 167 247;
+  --primary-ring: 11 139 231;
 }
 
 html,
@@ -25,14 +74,14 @@ body {
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-start-rgb));
+  color: rgb(var(--text-primary));
+  background: rgb(var(--surface-page));
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   min-height: 100vh;
 }
 
 /* Accessibility focus ring */
 *:focus-visible {
-  outline: 2px solid #0b8be7;
+  outline: 2px solid rgb(var(--primary-ring));
   outline-offset: 2px;
 }
