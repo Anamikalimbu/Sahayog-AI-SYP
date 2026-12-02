@@ -134,16 +134,16 @@ export default function AIEvaluationPanel({
   };
 
   return (
-    <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+    <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
       {/* Header & Confidence Badge */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
         <div className="flex items-center space-x-2">
-          <Brain className="w-5 h-5 text-brand-600" />
+          <Brain className="w-5 h-5 text-brand-600 dark:text-brand-400" />
           <div>
-            <h3 className="font-bold text-sm text-slate-900">
+            <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
               {t("ai_explain.title") || "Explainable AI Decision Engine"}
             </h3>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               {t("ai_explain.confidence_desc") ||
                 "Model extraction confidence threshold evaluated against national safety guidelines."}
             </p>
@@ -155,14 +155,14 @@ export default function AIEvaluationPanel({
           <span
             className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold border ${
               isConfident
-                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                : "bg-amber-50 text-amber-800 border-amber-200 animate-pulse"
+                ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+                : "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800 animate-pulse"
             }`}
           >
             {isConfident ? (
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             ) : (
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400" />
             )}
             <span>
               {isConfident
@@ -179,11 +179,11 @@ export default function AIEvaluationPanel({
       {/* 1. Why is the Priority Score what it is? */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-1.5">
-            <TrendingUp className="w-4 h-4 text-brand-600" />
+          <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center space-x-1.5">
+            <TrendingUp className="w-4 h-4 text-brand-600 dark:text-brand-400" />
             <span>{t("ai_explain.priority_why") || "Why this Priority Score?"}</span>
           </h4>
-          <span className="text-xs font-black text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded-lg">
+          <span className="text-xs font-black text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/70 border border-red-200 dark:border-red-800 px-2 py-0.5 rounded-lg">
             {Math.round(incident?.priority_score || 0)} / 100 ({incident?.priority_label?.toUpperCase()})
           </span>
         </div>
@@ -198,23 +198,23 @@ export default function AIEvaluationPanel({
               return (
                 <div
                   key={key}
-                  className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs"
+                  className="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs"
                 >
-                  <div className="flex justify-between items-center font-bold text-slate-900">
+                  <div className="flex justify-between items-center font-bold text-slate-900 dark:text-slate-100">
                     <span className="capitalize">{key.replace(/_/g, " ")}</span>
-                    <span className="font-mono text-[11px] bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-700">
+                    <span className="font-mono text-[11px] bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
                       +{contrib} / {weight} pts
                     </span>
                   </div>
 
-                  <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                     <div
                       className="bg-brand-500 h-full rounded-full transition-all"
                       style={{ width: `${percent}%` }}
                     />
                   </div>
 
-                  <p className="text-[11px] text-slate-600 leading-relaxed font-sans">
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                     {getFactorExplanation(key, factor)}
                   </p>
                 </div>
@@ -226,53 +226,53 @@ export default function AIEvaluationPanel({
 
       {/* 2. Why was a Duplicate Flagged? (If incident has duplicate link or duplicate candidates exist) */}
       {(incident?.duplicate_of_id || duplicateCandidate) && (
-        <div className="p-4 bg-purple-50/70 border border-purple-200 rounded-xl space-y-3">
-          <div className="flex items-center space-x-2 text-purple-900 font-bold text-xs">
-            <Layers className="w-4 h-4 text-purple-600" />
+        <div className="p-4 bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-800 rounded-xl space-y-3">
+          <div className="flex items-center space-x-2 text-brand-900 dark:text-brand-200 font-bold text-xs">
+            <Layers className="w-4 h-4 text-brand-600 dark:text-brand-400" />
             <span>{t("ai_explain.duplicate_why") || "Why was a Duplicate Flagged?"}</span>
           </div>
 
-          <p className="text-[11px] text-purple-800 leading-relaxed">
+          <p className="text-[11px] text-brand-800 dark:text-brand-300 leading-relaxed">
             {isNe
               ? "एआई प्रणालीले स्थानिक दुरी, शब्द समानता, र समय अन्तरको संयुक्त मूल्याङ्कन गरेर यो प्रतिवेदनलाई दोहोरिएको रूपमा पहिचान गर्‍यो।"
               : "The multi-modal duplicate engine identified high spatial proximity, description overlap, and active window timing."}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-            <div className="p-2.5 bg-white rounded-lg border border-purple-100 space-y-1">
-              <span className="text-[10px] font-bold text-purple-700 block uppercase">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-brand-100 dark:border-brand-800/70 space-y-1">
+              <span className="text-[10px] font-bold text-brand-700 dark:text-brand-300 block uppercase">
                 {t("ai_explain.duplicate_similarity") || "Text Similarity"}
               </span>
-              <span className="text-base font-black text-purple-900 block">
+              <span className="text-base font-black text-brand-900 dark:text-brand-100 block">
                 {duplicateCandidate?.text_similarity_percent || 78.5}%
               </span>
-              <p className="text-[10px] text-slate-500">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
                 {t("ai_explain.duplicate_similarity_desc") ||
                   "High linguistic and semantic keyword overlap detected between reports."}
               </p>
             </div>
 
-            <div className="p-2.5 bg-white rounded-lg border border-purple-100 space-y-1">
-              <span className="text-[10px] font-bold text-purple-700 block uppercase">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-brand-100 dark:border-brand-800/70 space-y-1">
+              <span className="text-[10px] font-bold text-brand-700 dark:text-brand-300 block uppercase">
                 {t("ai_explain.duplicate_distance") || "Spatial Proximity"}
               </span>
-              <span className="text-base font-black text-purple-900 block">
+              <span className="text-base font-black text-brand-900 dark:text-brand-100 block">
                 {duplicateCandidate?.distance_meters ? `${duplicateCandidate.distance_meters} m` : "320 m"}
               </span>
-              <p className="text-[10px] text-slate-500">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
                 {t("ai_explain.duplicate_distance_desc") ||
                   "Located within the 1,000-meter local crisis perimeter."}
               </p>
             </div>
 
-            <div className="p-2.5 bg-white rounded-lg border border-purple-100 space-y-1">
-              <span className="text-[10px] font-bold text-purple-700 block uppercase">
+            <div className="p-2.5 bg-white dark:bg-slate-900 rounded-lg border border-brand-100 dark:border-brand-800/70 space-y-1">
+              <span className="text-[10px] font-bold text-brand-700 dark:text-brand-300 block uppercase">
                 {t("ai_explain.duplicate_time_gap") || "Temporal Gap"}
               </span>
-              <span className="text-base font-black text-purple-900 block">
+              <span className="text-base font-black text-brand-900 dark:text-brand-100 block">
                 &lt; 24h
               </span>
-              <p className="text-[10px] text-slate-500">
+              <p className="text-[10px] text-slate-500 dark:text-slate-400">
                 {t("ai_explain.duplicate_time_desc") ||
                   "Reported within the active 24-hour disaster window."}
               </p>
@@ -282,21 +282,21 @@ export default function AIEvaluationPanel({
       )}
 
       {/* 3. Coordinator AI Feedback Form */}
-      <div className="pt-3 border-t border-slate-100 space-y-4">
+      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-1.5">
-              <ShieldCheck className="w-4 h-4 text-brand-600" />
+            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center space-x-1.5">
+              <ShieldCheck className="w-4 h-4 text-brand-600 dark:text-brand-400" />
               <span>{t("ai_explain.feedback_title") || "Coordinator AI Verification Feedback"}</span>
             </h4>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               {t("ai_explain.feedback_desc") ||
                 "Audit and grade AI extraction quality to refine crisis model accuracy."}
             </p>
           </div>
 
           {feedbackSubmitted && (
-            <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300">
               <Check className="w-3.5 h-3.5" />
               <span>Logged</span>
             </span>
@@ -305,11 +305,11 @@ export default function AIEvaluationPanel({
 
         <form onSubmit={handleSubmitFeedback} className="space-y-3.5">
           {/* Row 1: Crisis Type */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {t("ai_explain.field_crisis_type") || "Crisis Category"}:{" "}
-                <span className="text-brand-700 font-semibold uppercase">{incident?.crisis_type}</span>
+                <span className="text-brand-700 dark:text-brand-300 font-semibold uppercase">{incident?.crisis_type}</span>
               </span>
               <div className="flex items-center space-x-1.5">
                 {["correct", "wrong", "corrected"].map((v) => (
@@ -323,8 +323,8 @@ export default function AIEvaluationPanel({
                           ? "bg-emerald-600 text-white shadow-sm"
                           : v === "wrong"
                           ? "bg-red-600 text-white shadow-sm"
-                          : "bg-blue-600 text-white shadow-sm"
-                        : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                          : "bg-brand-600 text-white shadow-sm"
+                        : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
                     {t(`ai_explain.verdict_${v}`) || v}
@@ -339,17 +339,17 @@ export default function AIEvaluationPanel({
                 placeholder={t("ai_explain.corrected_value_placeholder") || "Enter corrected category"}
                 value={crisisTypeCorrected}
                 onChange={(e) => setCrisisTypeCorrected(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             )}
           </div>
 
           {/* Row 2: People Affected */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {t("ai_explain.field_people_affected") || "People Affected"}:{" "}
-                <span className="text-brand-700 font-semibold">{incident?.people_affected || 0}</span>
+                <span className="text-brand-700 dark:text-brand-300 font-semibold">{incident?.people_affected || 0}</span>
               </span>
               <div className="flex items-center space-x-1.5">
                 {["correct", "wrong", "corrected"].map((v) => (
@@ -363,8 +363,8 @@ export default function AIEvaluationPanel({
                           ? "bg-emerald-600 text-white shadow-sm"
                           : v === "wrong"
                           ? "bg-red-600 text-white shadow-sm"
-                          : "bg-blue-600 text-white shadow-sm"
-                        : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                          : "bg-brand-600 text-white shadow-sm"
+                        : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
                     {t(`ai_explain.verdict_${v}`) || v}
@@ -379,17 +379,17 @@ export default function AIEvaluationPanel({
                 placeholder={t("ai_explain.corrected_value_placeholder") || "Enter corrected count"}
                 value={peopleAffectedCorrected}
                 onChange={(e) => setPeopleAffectedCorrected(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             )}
           </div>
 
           {/* Row 3: Immediate Needs */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {t("ai_explain.field_needs") || "Immediate Needs"}:{" "}
-                <span className="text-brand-700 font-semibold">
+                <span className="text-brand-700 dark:text-brand-300 font-semibold">
                   {(incident?.immediate_needs || []).join(", ") || "None"}
                 </span>
               </span>
@@ -405,8 +405,8 @@ export default function AIEvaluationPanel({
                           ? "bg-emerald-600 text-white shadow-sm"
                           : v === "wrong"
                           ? "bg-red-600 text-white shadow-sm"
-                          : "bg-blue-600 text-white shadow-sm"
-                        : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                          : "bg-brand-600 text-white shadow-sm"
+                        : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
                     {t(`ai_explain.verdict_${v}`) || v}
@@ -421,17 +421,17 @@ export default function AIEvaluationPanel({
                 placeholder="Enter comma-separated needs (e.g. boats, medical, food)"
                 value={needsCorrected}
                 onChange={(e) => setNeedsCorrected(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             )}
           </div>
 
           {/* Row 4: Vulnerable Groups */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs">
+          <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold text-slate-800">
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {t("ai_explain.field_vulnerable_groups") || "Vulnerable Demographics"}:{" "}
-                <span className="text-brand-700 font-semibold">
+                <span className="text-brand-700 dark:text-brand-300 font-semibold">
                   {(incident?.vulnerable_groups || []).join(", ") || "None"}
                 </span>
               </span>
@@ -447,8 +447,8 @@ export default function AIEvaluationPanel({
                           ? "bg-emerald-600 text-white shadow-sm"
                           : v === "wrong"
                           ? "bg-red-600 text-white shadow-sm"
-                          : "bg-blue-600 text-white shadow-sm"
-                        : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                          : "bg-brand-600 text-white shadow-sm"
+                        : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
                     }`}
                   >
                     {t(`ai_explain.verdict_${v}`) || v}
@@ -463,7 +463,7 @@ export default function AIEvaluationPanel({
                 placeholder="Enter comma-separated groups (e.g. children, elderly, pregnant)"
                 value={vulnCorrected}
                 onChange={(e) => setVulnCorrected(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             )}
           </div>
@@ -475,14 +475,14 @@ export default function AIEvaluationPanel({
               placeholder="Optional remarks on AI extraction accuracy or field observations..."
               value={feedbackNotes}
               onChange={(e) => setFeedbackNotes(e.target.value)}
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
           <button
             type="submit"
             disabled={submittingFeedback}
-            className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center justify-center space-x-1.5 disabled:opacity-60"
+            className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center justify-center space-x-1.5 disabled:opacity-60"
           >
             {submittingFeedback ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
