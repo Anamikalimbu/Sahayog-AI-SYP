@@ -39,7 +39,7 @@ export default function ReliefFundSection() {
   }, []);
 
   return (
-    <section className="py-12 bg-gradient-to-b from-slate-900 to-brand-950 text-white relative overflow-hidden">
+    <section className="py-12 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white relative overflow-hidden">
       {/* Decorative background blur */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -76,7 +76,7 @@ export default function ReliefFundSection() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link
                 href="/donate"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 text-white font-black text-xs sm:text-sm shadow-lg shadow-red-600/30 transition transform active:scale-95 flex items-center space-x-2"
+                className="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white font-black text-xs sm:text-sm shadow-lg shadow-red-600/30 transition transform active:scale-95 flex items-center space-x-2"
               >
                 <HeartHandshake className="w-4 h-4" />
                 <span>{locale === "ne" ? "राहत सहयोग गर्नुहोस्" : "Contribute Relief Aid"}</span>
@@ -116,7 +116,7 @@ export default function ReliefFundSection() {
             {/* Progress bar */}
             <div className="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-emerald-500 via-teal-400 to-brand-500 h-full rounded-full transition-all duration-700"
+                className="bg-emerald-500 h-full rounded-full transition-all duration-700"
                 style={{ width: `${Math.min(100, summary?.progress_pct || 0)}%` }}
               />
             </div>
@@ -125,7 +125,7 @@ export default function ReliefFundSection() {
             <div className="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-700/60 text-xs font-mono">
               <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
                 <div className="text-[10px] text-slate-400 uppercase">Disbursed</div>
-                <div className="font-black text-rose-400 mt-0.5">
+                <div className="font-black text-red-400 mt-0.5">
                   {summary ? formatNPR(summary.total_disbursed_paisa) : "..."}
                 </div>
               </div>
