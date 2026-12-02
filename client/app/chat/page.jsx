@@ -163,9 +163,9 @@ export default function ChatPage() {
 
   const formatInline = (str) => {
     return str
-      .replace(/\*\*(.*?)\*\*/g, "<strong class='font-bold text-slate-900'>$1</strong>")
-      .replace(/\*(.*?)\*/g, "<em class='italic text-slate-600'>$1</em>")
-      .replace(/`([^`]+)`/g, "<code class='bg-slate-200 text-slate-800 px-1 py-0.5 rounded font-mono text-xs'>$1</code>");
+      .replace(/\*\*(.*?)\*\*/g, "<strong class='font-bold text-slate-900 dark:text-slate-100'>$1</strong>")
+      .replace(/\*(.*?)\*/g, "<em class='italic text-slate-600 dark:text-slate-400'>$1</em>")
+      .replace(/`([^`]+)`/g, "<code class='bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1 py-0.5 rounded font-mono text-xs'>$1</code>");
   };
 
   const renderFormattedText = (text) => {
@@ -175,7 +175,7 @@ export default function ChatPage() {
     return lines.map((line, idx) => {
       if (line.startsWith("### ")) {
         return (
-          <h4 key={idx} className="font-bold text-slate-900 text-base mt-2 mb-1.5">
+          <h4 key={idx} className="font-bold text-slate-900 dark:text-slate-100 text-base mt-2 mb-1.5">
             {line.replace("### ", "")}
           </h4>
         );
@@ -183,14 +183,14 @@ export default function ChatPage() {
       if (line.startsWith("- ") || line.startsWith("* ")) {
         const bulletText = line.replace(/^[-*]\s+/, "");
         return (
-          <li key={idx} className="ml-5 list-disc text-slate-700 leading-relaxed my-1 text-sm">
+          <li key={idx} className="ml-5 list-disc text-slate-700 dark:text-slate-300 leading-relaxed my-1 text-sm">
             <span dangerouslySetInnerHTML={{ __html: formatInline(bulletText) }} />
           </li>
         );
       }
       if (/^\d+\.\s/.test(line)) {
         return (
-          <div key={idx} className="ml-3 font-medium text-slate-800 leading-relaxed my-1.5 text-sm">
+          <div key={idx} className="ml-3 font-medium text-slate-800 dark:text-slate-200 leading-relaxed my-1.5 text-sm">
             <span dangerouslySetInnerHTML={{ __html: formatInline(line) }} />
           </div>
         );
@@ -199,7 +199,7 @@ export default function ChatPage() {
         return <div key={idx} className="h-2" />;
       }
       return (
-        <p key={idx} className="leading-relaxed my-1 text-slate-700 text-sm">
+        <p key={idx} className="leading-relaxed my-1 text-slate-700 dark:text-slate-300 text-sm">
           <span dangerouslySetInnerHTML={{ __html: formatInline(line) }} />
         </p>
       );
@@ -213,9 +213,9 @@ export default function ChatPage() {
     >
       <div className="max-w-4xl mx-auto space-y-4">
         {/* Header Hero Banner */}
-        <div className="bg-gradient-to-r from-slate-900 via-brand-950 to-indigo-950 text-white p-6 rounded-3xl shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white p-6 rounded-3xl shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center shadow-inner shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center shadow-inner shrink-0">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -250,17 +250,17 @@ export default function ChatPage() {
         </div>
 
         {/* Emergency Disclaimer */}
-        <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl flex items-center space-x-2.5 text-xs text-amber-900">
-          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="p-3.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-2xl flex items-center space-x-2.5 text-xs text-amber-900 dark:text-amber-300">
+          <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           <span>
             <strong>Official Protocol Reminder:</strong> Sahayog AI coordinates community intelligence and does not replace official Nepal Armed Police or National Emergency Operations. In immediate peril, call <strong>100</strong> (Police) or <strong>102</strong> (Ambulance).
           </span>
         </div>
 
         {/* Chat Window Card */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col h-[650px] overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-[650px] overflow-hidden">
           {/* Scrollable Conversation Stream */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50/40">
+          <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50/40 dark:bg-slate-950/40">
             {messages.map((msg) => {
               const isUser = msg.role === "user";
               return (
@@ -274,7 +274,7 @@ export default function ChatPage() {
                     className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm ${
                       isUser
                         ? "bg-brand-600 text-white"
-                        : "bg-gradient-to-br from-brand-600 to-indigo-700 text-white shadow-xs"
+                        : "bg-gradient-to-br from-brand-600 to-brand-500 text-white shadow-xs"
                     }`}
                   >
                     {isUser ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
@@ -284,8 +284,8 @@ export default function ChatPage() {
                     <div
                       className={`p-4 rounded-2xl shadow-xs leading-relaxed ${
                         isUser
-                          ? "bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-tr-none text-sm"
-                          : "bg-white border border-slate-200 text-slate-800 rounded-tl-none"
+                          ? "bg-brand-600 text-white rounded-tr-none text-sm"
+                          : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none"
                       }`}
                     >
                       {isUser ? (
@@ -302,9 +302,9 @@ export default function ChatPage() {
                           <a
                             key={i}
                             href={`tel:${c.number}`}
-                            className="inline-flex items-center space-x-1 px-3 py-1 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-xl border border-red-200 transition"
+                            className="inline-flex items-center space-x-1 px-3 py-1 bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold rounded-xl border border-red-200 dark:border-red-800 transition"
                           >
-                            <Phone className="w-3.5 h-3.5 text-red-600" />
+                            <Phone className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                             <span>{c.name}: {c.number}</span>
                           </a>
                         ))}
@@ -318,17 +318,17 @@ export default function ChatPage() {
                           <button
                             key={i}
                             onClick={() => router.push(act.url)}
-                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-semibold rounded-xl border border-brand-200 transition shadow-2xs"
+                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 text-xs font-semibold rounded-xl border border-brand-200 dark:border-brand-800 transition shadow-2xs"
                           >
                             <span>{act.label}</span>
-                            <ExternalLink className="w-3.5 h-3.5 text-brand-600 ml-0.5" />
+                            <ExternalLink className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 ml-0.5" />
                           </button>
                         ))}
                       </div>
                     )}
 
                     <div
-                      className={`text-[10px] text-slate-400 ${
+                      className={`text-[10px] text-slate-400 dark:text-slate-500 ${
                         isUser ? "text-right" : "text-left"
                       }`}
                     >
@@ -341,11 +341,11 @@ export default function ChatPage() {
 
             {loading && (
               <div className="flex items-start space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center shrink-0">
                   <Bot className="w-5 h-5" />
                 </div>
-                <div className="p-4 bg-white border border-slate-200 rounded-2xl rounded-tl-none shadow-xs flex items-center space-x-2.5 text-slate-500">
-                  <Loader2 className="w-4 h-4 animate-spin text-brand-600" />
+                <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-none shadow-xs flex items-center space-x-2.5 text-slate-500 dark:text-slate-400">
+                  <Loader2 className="w-4 h-4 animate-spin text-brand-600 dark:text-brand-400" />
                   <span className="text-xs font-medium">Retrieving crisis intelligence and safety SOPs...</span>
                 </div>
               </div>
@@ -356,15 +356,15 @@ export default function ChatPage() {
 
           {/* Quick Prompts Starters */}
           {starters.length > 0 && (
-            <div className="px-5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center space-x-2 overflow-x-auto no-scrollbar">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider shrink-0">
+            <div className="px-5 py-2.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center space-x-2 overflow-x-auto no-scrollbar">
+              <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0">
                 Suggested Prompts:
               </span>
               {starters.map((s, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSend(s.text)}
-                  className="shrink-0 px-3 py-1.5 bg-white hover:bg-brand-50 text-slate-700 hover:text-brand-700 border border-slate-200 hover:border-brand-300 rounded-full text-xs transition shadow-2xs flex items-center space-x-1.5 font-medium"
+                  className="shrink-0 px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-brand-950/60 text-slate-700 dark:text-slate-300 hover:text-brand-700 dark:hover:text-brand-300 border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 rounded-full text-xs transition shadow-2xs flex items-center space-x-1.5 font-medium"
                 >
                   <span>{s.icon || "💡"}</span>
                   <span className="truncate max-w-[200px]">{s.text}</span>
@@ -374,7 +374,7 @@ export default function ChatPage() {
           )}
 
           {/* Input Form */}
-          <div className="p-4 bg-white border-t border-slate-200">
+          <div className="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -389,12 +389,12 @@ export default function ChatPage() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={loading}
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
+                className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white font-bold text-sm flex items-center space-x-1.5 shadow-sm transition shrink-0"
+                className="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 disabled:opacity-40 text-white font-bold text-sm flex items-center space-x-1.5 shadow-sm transition shrink-0"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
