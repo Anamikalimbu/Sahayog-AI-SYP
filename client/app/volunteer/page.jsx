@@ -244,34 +244,34 @@ export default function VolunteerDashboard() {
     <AppLayout allowedRoles={["volunteer", "coordinator", "admin"]} title="Volunteer Mission Dashboard">
       <div className="space-y-6">
         {/* Volunteer Duty & Status Banner */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-start space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold text-xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl shrink-0">
               <CheckSquare className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center space-x-3">
-                <h1 className="text-xl font-bold text-slate-800">
+                <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">
                   {user?.full_name}
                 </h1>
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ${
                     profile?.is_available
-                      ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                      : "bg-slate-100 text-slate-600 border border-slate-200"
+                      ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
+                      : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   {profile?.is_available ? "ONLINE FOR MISSIONS" : "OFFLINE / STANDBY"}
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Community Emergency Response Volunteer • Barahakshetra & Sunsari Unit
               </p>
 
               {/* Skills and Vehicle Badges */}
               <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
                 {profile?.vehicle_type && (
-                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 bg-blue-50 text-blue-700 text-xs font-medium rounded-lg border border-blue-200">
+                  <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 text-xs font-medium rounded-lg border border-sky-200 dark:border-sky-800">
                     <Truck className="w-3.5 h-3.5" />
                     <span>{profile.vehicle_type}</span>
                   </span>
@@ -279,7 +279,7 @@ export default function VolunteerDashboard() {
                 {(profile?.skills || []).map((skill, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-0.5 bg-slate-100 text-slate-700 text-xs font-medium rounded-lg"
+                    className="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium rounded-lg"
                   >
                     {skill}
                   </span>
@@ -295,8 +295,8 @@ export default function VolunteerDashboard() {
               disabled={togglingAvailability}
               className={`inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition shadow-sm border ${
                 profile?.is_available
-                  ? "bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600"
-                  : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
+                  ? "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600"
+                  : "bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700"
               }`}
             >
               <Power className="w-4 h-4" />
@@ -308,8 +308,8 @@ export default function VolunteerDashboard() {
         </div>
 
         {/* Official Emergency Disclaimer */}
-        <div className="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl flex items-start space-x-3 text-xs text-amber-900 leading-relaxed">
-          <Shield className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="p-4 bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-2xl flex items-start space-x-3 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+          <Shield className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">Official Responder Coordination Protocol</p>
             <p className="mt-0.5">
@@ -345,7 +345,7 @@ export default function VolunteerDashboard() {
                 className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                   activeTab === "assigned"
                     ? "bg-white text-brand-700"
-                    : "bg-brand-100 text-brand-700"
+                    : "bg-brand-100 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300"
                 }`}
               >
                 {assignedTasks.length}
@@ -365,7 +365,7 @@ export default function VolunteerDashboard() {
             {activeTasks.length > 0 && (
               <span
                 className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                  activeTab === "active" ? "bg-white text-brand-700" : "bg-blue-100 text-blue-700"
+                  activeTab === "active" ? "bg-white text-brand-700" : "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300"
                 }`}
               >
                 {activeTasks.length}
@@ -386,7 +386,7 @@ export default function VolunteerDashboard() {
               className={`px-2 py-0.5 rounded-full text-xs font-bold ${
                 activeTab === "completed"
                   ? "bg-white text-brand-700"
-                  : "bg-slate-100 text-slate-600"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
               }`}
             >
               {completedTasks.length}
@@ -414,20 +414,20 @@ export default function VolunteerDashboard() {
             displayedTasks.map((task) => {
               const priorityColor =
                 task.priority === "critical"
-                  ? "bg-red-50 text-red-700 border-red-200"
+                  ? "bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800"
                   : task.priority === "high"
-                  ? "bg-amber-50 text-amber-700 border-amber-200"
-                  : "bg-blue-50 text-blue-700 border-blue-200";
+                  ? "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800"
+                  : "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800";
 
               return (
                 <div
                   key={task.id}
-                  className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:border-slate-300 transition space-y-4"
+                  className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition space-y-4"
                 >
                   {/* Top Bar: Title, Priority, Status */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                     <div className="flex items-center space-x-2.5">
-                      <span className="px-2.5 py-0.5 bg-slate-100 text-slate-700 font-mono text-xs font-bold rounded-lg">
+                      <span className="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs font-bold rounded-lg">
                         Task #{task.id.slice(0, 8)}
                       </span>
                       <PriorityBadge priority={task.priority} size="sm" />
@@ -437,18 +437,18 @@ export default function VolunteerDashboard() {
                       <span
                         className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                           task.status === "assigned"
-                            ? "bg-amber-100 text-amber-800"
+                            ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
                             : task.status === "accepted"
-                            ? "bg-blue-100 text-blue-800"
+                            ? "bg-brand-100 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300"
                             : task.status === "on_the_way"
-                            ? "bg-indigo-100 text-indigo-800"
+                            ? "bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300"
                             : task.status === "in_progress"
-                            ? "bg-purple-100 text-purple-800 animate-pulse"
+                            ? "bg-brand-600 text-white animate-pulse"
                             : task.status === "completed"
-                            ? "bg-emerald-100 text-emerald-800"
+                            ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
                             : task.status === "confirmed"
                             ? "bg-emerald-700 text-white"
-                            : "bg-slate-200 text-slate-700"
+                            : "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                         }`}
                       >
                         {task.status.replace(/_/g, " ")}
@@ -458,24 +458,24 @@ export default function VolunteerDashboard() {
 
                   {/* Task Title & Description */}
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 leading-snug">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
                       {task.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                       {task.description}
                     </p>
                   </div>
 
                   {/* Allocated Resource if present */}
                   {task.resource && (
-                    <div className="p-3 bg-brand-50/40 border border-brand-100 rounded-xl flex items-center justify-between text-xs">
+                    <div className="p-3 bg-brand-50/40 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-800 rounded-xl flex items-center justify-between text-xs">
                       <div className="flex items-center space-x-2">
-                        <Package className="w-4 h-4 text-brand-600" />
-                        <span className="font-semibold text-slate-800">
+                        <Package className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">
                           Allocated Resource: {task.resource.name}
                         </span>
                       </div>
-                      <span className="font-bold text-brand-700">
+                      <span className="font-bold text-brand-700 dark:text-brand-300">
                         {task.allocated_quantity} {task.resource.unit}
                       </span>
                     </div>
@@ -483,8 +483,8 @@ export default function VolunteerDashboard() {
 
                   {/* Progress Notes */}
                   {task.progress_notes && (
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 whitespace-pre-line font-mono">
-                      <span className="font-sans font-bold text-slate-500 block mb-1">
+                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-700 dark:text-slate-300 whitespace-pre-line font-mono">
+                      <span className="font-sans font-bold text-slate-500 dark:text-slate-400 block mb-1">
                         Mission Log & Notes:
                       </span>
                       {task.progress_notes}
@@ -492,16 +492,16 @@ export default function VolunteerDashboard() {
                   )}
 
                   {/* Meta: Timing & Direct Navigation */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500 border-t border-slate-100">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
                     <div className="flex items-center space-x-4">
                       {task.due_at && (
                         <span className="flex items-center space-x-1">
-                          <Clock className="w-3.5 h-3.5 text-slate-400" />
+                          <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                           <span>Due: {new Date(task.due_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                         </span>
                       )}
                       <span className="flex items-center space-x-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                        <Calendar className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                         <span>Created: {new Date(task.created_at).toLocaleDateString()}</span>
                       </span>
                     </div>
@@ -509,10 +509,10 @@ export default function VolunteerDashboard() {
                     <div className="flex items-center space-x-2">
                       <button
                         onClick={() => handleOpenAiGuidance(task.id)}
-                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-gradient-to-r from-brand-50 to-indigo-50 hover:from-brand-100 hover:to-indigo-100 text-brand-700 font-semibold rounded-lg transition border border-brand-200 shadow-xs"
+                        className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 dark:bg-brand-950/70 hover:bg-brand-100 dark:hover:bg-brand-900/70 text-brand-700 dark:text-brand-300 font-semibold rounded-lg transition border border-brand-200 dark:border-brand-800 shadow-xs"
                         title="View situational safety protocol and gear checklist"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-brand-600" />
+                        <Sparkles className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
                         <span>AI Protocol & Checklist</span>
                       </button>
 
@@ -521,16 +521,16 @@ export default function VolunteerDashboard() {
                         href={`https://www.google.com/maps/dir/?api=1&destination=26.8378,87.1592`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center space-x-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg transition"
+                        className="inline-flex items-center space-x-1 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-lg transition"
                       >
-                        <Navigation className="w-3.5 h-3.5 text-blue-600" />
+                        <Navigation className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
                         <span>Open Turn-by-Turn GPS</span>
                       </a>
                     </div>
                   </div>
 
                   {/* Interactive Action Controls by Status */}
-                  <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2.5">
                     {task.status === "assigned" && (
                       <>
                         <button
@@ -539,7 +539,7 @@ export default function VolunteerDashboard() {
                             setShowRejectModal(true);
                           }}
                           disabled={actionLoading}
-                          className="px-4 py-2 bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-red-700 text-xs font-bold rounded-xl transition"
+                          className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-red-50 dark:hover:bg-red-950/50 text-slate-700 dark:text-slate-200 hover:text-red-700 dark:hover:text-red-300 text-xs font-bold rounded-xl transition"
                         >
                           Decline Mission
                         </button>
@@ -560,7 +560,7 @@ export default function VolunteerDashboard() {
                           handleProgress(task.id, "on_the_way", "Mobilizing transport to site")
                         }
                         disabled={actionLoading}
-                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition"
+                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-sm transition"
                       >
                         <Truck className="w-4 h-4" />
                         <span>Depart: Start Journey (On The Way)</span>
@@ -573,7 +573,7 @@ export default function VolunteerDashboard() {
                           handleProgress(task.id, "in_progress", "Arrived on site, commencing relief")
                         }
                         disabled={actionLoading}
-                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl shadow-sm transition"
+                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-sm transition"
                       >
                         <MapPin className="w-4 h-4" />
                         <span>Arrived: Commencing Work (In Progress)</span>
@@ -595,14 +595,14 @@ export default function VolunteerDashboard() {
                     )}
 
                     {task.status === "completed" && (
-                      <div className="flex items-center space-x-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                      <div className="flex items-center space-x-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Submitted • Awaiting Coordinator Verification</span>
                       </div>
                     )}
 
                     {task.status === "confirmed" && (
-                      <div className="flex items-center space-x-2 text-xs font-bold text-emerald-800 bg-emerald-100 px-3 py-1.5 rounded-xl">
+                      <div className="flex items-center space-x-2 text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/70 px-3 py-1.5 rounded-xl">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>Verified & Confirmed by Response HQ</span>
                       </div>
@@ -616,21 +616,21 @@ export default function VolunteerDashboard() {
 
         {/* Modal: Decline Task */}
         {showRejectModal && selectedTask && (
-          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800">
               <button
                 onClick={() => setShowRejectModal(false)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <h3 className="text-lg font-bold text-slate-900 mb-1">Decline Assignment</h3>
-              <p className="text-xs text-slate-500 mb-4">{selectedTask.title}</p>
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">Decline Assignment</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">{selectedTask.title}</p>
 
               <form onSubmit={handleReject} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Reason for Declining *
                   </label>
                   <textarea
@@ -639,9 +639,9 @@ export default function VolunteerDashboard() {
                     placeholder="e.g., Road submerged, route inaccessible, or vehicle mechanical breakdown"
                     value={rejectReason}
                     onChange={(e) => setRejectReason(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                     Allocated resources will be immediately returned to the central pool.
                   </p>
                 </div>
@@ -650,7 +650,7 @@ export default function VolunteerDashboard() {
                   <button
                     type="button"
                     onClick={() => setShowRejectModal(false)}
-                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold"
                   >
                     Cancel
                   </button>
@@ -669,28 +669,28 @@ export default function VolunteerDashboard() {
 
         {/* Modal: Complete Mission & Evidence */}
         {showCompleteModal && selectedTask && (
-          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800">
               <button
                 onClick={() => setShowCompleteModal(false)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900">Mark Mission Completed</h3>
-                  <p className="text-xs text-slate-500">{selectedTask.title}</p>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Mark Mission Completed</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{selectedTask.title}</p>
                 </div>
               </div>
 
               <form onSubmit={handleComplete} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Completion Field Summary *
                   </label>
                   <textarea
@@ -699,12 +699,12 @@ export default function VolunteerDashboard() {
                     placeholder="e.g., Successfully delivered 200 water packets and relocated stranded families to the relief center."
                     value={completionNotes}
                     onChange={(e) => setCompletionNotes(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Photo / Evidence Note (Optional)
                   </label>
                   <input
@@ -712,12 +712,12 @@ export default function VolunteerDashboard() {
                     placeholder="e.g., Handed over to Barahakshetra Ward 4 representative"
                     value={evidenceNote}
                     onChange={(e) => setEvidenceNote(e.target.value)}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                     Upload Field Evidence Photo (JPG, PNG, WebP)
                   </label>
                   <input
@@ -734,10 +734,10 @@ export default function VolunteerDashboard() {
                         setEvidenceFile(file);
                       }
                     }}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 dark:file:bg-emerald-950 file:text-emerald-700 dark:file:text-emerald-300 hover:file:bg-emerald-100 dark:hover:file:bg-emerald-900"
                   />
                   {evidenceFile && (
-                    <p className="text-[11px] text-emerald-600 mt-1 font-medium">
+                    <p className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 font-medium">
                       Selected: {evidenceFile.name} ({(evidenceFile.size / 1024 / 1024).toFixed(2)} MB)
                     </p>
                   )}
@@ -747,7 +747,7 @@ export default function VolunteerDashboard() {
                   <button
                     type="button"
                     onClick={() => setShowCompleteModal(false)}
-                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold"
                   >
                     Cancel
                   </button>
@@ -767,59 +767,59 @@ export default function VolunteerDashboard() {
 
         {/* Modal: AI Field Mission Protocol & Checklist */}
         {guidanceModalOpen && (
-          <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
               <button
                 onClick={() => setGuidanceModalOpen(false)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+                className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center font-bold shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center font-bold shadow-sm">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <h3 className="text-lg font-bold text-slate-900">AI Mission Protocol</h3>
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">AI Mission Protocol</h3>
                     {activeGuidance && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-brand-800">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-100 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300">
                         {activeGuidance.crisis_type || "Crisis"}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     {activeGuidance?.task_title || "Field SOP & Safety Guidance"}
                   </p>
                 </div>
               </div>
 
               {guidanceLoading ? (
-                <div className="p-8 text-center text-slate-400">
-                  <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-brand-600" />
+                <div className="p-8 text-center text-slate-400 dark:text-slate-500">
+                  <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-brand-600 dark:text-brand-400" />
                   <p className="text-xs">Generating crisis-specific field protocols and safety checklist...</p>
                 </div>
               ) : activeGuidance ? (
                 <div className="space-y-4 text-xs">
                   {/* Incident Context */}
                   {activeGuidance.incident_title && (
-                    <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl">
-                      <span className="font-bold text-slate-700 block">Incident: {activeGuidance.incident_title}</span>
-                      <p className="text-slate-500 text-[11px] mt-0.5">
-                        Priority Level: <span className="font-semibold text-slate-800 uppercase">{activeGuidance.incident_severity}</span>
+                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 block">Incident: {activeGuidance.incident_title}</span>
+                      <p className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5">
+                        Priority Level: <span className="font-semibold text-slate-800 dark:text-slate-200 uppercase">{activeGuidance.incident_severity}</span>
                       </p>
                     </div>
                   )}
 
                   {/* Situational Precautions */}
                   {activeGuidance.precautions?.length > 0 && (
-                    <div className="p-3.5 bg-amber-50/80 border border-amber-200 rounded-xl space-y-2">
-                      <div className="flex items-center space-x-1.5 text-amber-900 font-bold">
-                        <ShieldAlert className="w-4 h-4 text-amber-600" />
+                    <div className="p-3.5 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-xl space-y-2">
+                      <div className="flex items-center space-x-1.5 text-amber-900 dark:text-amber-200 font-bold">
+                        <ShieldAlert className="w-4 h-4 text-amber-700 dark:text-amber-400" />
                         <span>⚠️ Situational Hazards & Precautions</span>
                       </div>
-                      <ul className="space-y-1.5 pl-5 list-disc text-amber-900">
+                      <ul className="space-y-1.5 pl-5 list-disc text-amber-900 dark:text-amber-200">
                         {activeGuidance.precautions.map((p, idx) => (
                           <li key={idx} className="leading-relaxed">{p}</li>
                         ))}
@@ -829,13 +829,13 @@ export default function VolunteerDashboard() {
 
                   {/* Gear Readiness Checklist */}
                   {activeGuidance.gear_checklist?.length > 0 && (
-                    <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl space-y-2">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-1.5 text-slate-800 font-bold">
-                          <ListChecks className="w-4 h-4 text-brand-600" />
+                        <div className="flex items-center space-x-1.5 text-slate-800 dark:text-slate-200 font-bold">
+                          <ListChecks className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                           <span>🦺 Field Readiness & Equipment Checklist</span>
                         </div>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
                           {Object.values(checkedGear).filter(Boolean).length} / {activeGuidance.gear_checklist.length} Ready
                         </span>
                       </div>
@@ -847,8 +847,10 @@ export default function VolunteerDashboard() {
                             <label
                               key={idx}
                               className={`flex items-center space-x-2.5 p-2 rounded-lg cursor-pointer transition ${
-                                isChecked ? "bg-emerald-50 text-emerald-800 font-medium" : "bg-white hover:bg-slate-100 text-slate-700"
-                              } border border-slate-200`}
+                                isChecked
+                                  ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-medium"
+                                  : "bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200"
+                              } border border-slate-200 dark:border-slate-700`}
                             >
                               <input
                                 type="checkbox"
@@ -871,12 +873,12 @@ export default function VolunteerDashboard() {
 
                   {/* SOP Steps */}
                   {activeGuidance.sop_steps?.length > 0 && (
-                    <div className="p-3.5 bg-blue-50/50 border border-blue-200 rounded-xl space-y-2">
-                      <span className="font-bold text-blue-900 block">📋 Standard Operating Procedure (SOP)</span>
-                      <ol className="space-y-2 pl-4 list-decimal text-slate-700">
+                    <div className="p-3.5 bg-sky-50/50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 rounded-xl space-y-2">
+                      <span className="font-bold text-sky-900 dark:text-sky-200 block">📋 Standard Operating Procedure (SOP)</span>
+                      <ol className="space-y-2 pl-4 list-decimal text-slate-700 dark:text-slate-300">
                         {activeGuidance.sop_steps.map((step, idx) => (
                           <li key={idx} className="leading-relaxed">
-                            <span className="font-medium text-slate-800">{step}</span>
+                            <span className="font-medium text-slate-800 dark:text-slate-200">{step}</span>
                           </li>
                         ))}
                       </ol>
@@ -884,14 +886,14 @@ export default function VolunteerDashboard() {
                   )}
 
                   {/* Nepal Emergency Hotlines Reminder */}
-                  <div className="pt-2 text-[11px] text-slate-400 text-center">
-                    Emergency: Nepal Police <span className="font-semibold text-slate-600">100</span> | Ambulance <span className="font-semibold text-slate-600">102</span> | Fire <span className="font-semibold text-slate-600">101</span>
+                  <div className="pt-2 text-[11px] text-slate-400 dark:text-slate-500 text-center">
+                    Emergency: Nepal Police <span className="font-semibold text-slate-600 dark:text-slate-300">100</span> | Ambulance <span className="font-semibold text-slate-600 dark:text-slate-300">102</span> | Fire <span className="font-semibold text-slate-600 dark:text-slate-300">101</span>
                   </div>
 
                   <div className="flex justify-end pt-2">
                     <button
                       onClick={() => setGuidanceModalOpen(false)}
-                      className="px-5 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition shadow-sm"
+                      className="px-5 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-bold transition shadow-sm"
                     >
                       Understood & Proceed
                     </button>

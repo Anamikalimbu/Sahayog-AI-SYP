@@ -59,27 +59,27 @@ export default function VolunteerTaskMapPage() {
     <AppLayout allowedRoles={["volunteer", "coordinator", "admin"]} title="Task Dispatch Map">
       <div className="space-y-4">
         {/* Banner */}
-        <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-800">Operational Task Map</h1>
-              <p className="text-xs text-slate-500">
+              <h1 className="text-lg font-bold text-slate-800 dark:text-slate-100">Operational Task Map</h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Spatial overview of your assigned missions and disaster deployment points
               </p>
             </div>
           </div>
-          <span className="text-xs font-semibold px-3 py-1 bg-slate-100 text-slate-700 rounded-lg">
+          <span className="text-xs font-semibold px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg">
             {tasks.length} Assigned Missions
           </span>
         </div>
 
         {/* Map Container */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-[540px] relative z-0">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden h-[540px] relative z-0">
           {!mounted || loading ? (
-            <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+            <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
               <Loader2 className="w-8 h-8 animate-spin text-brand-500 mb-2" />
               <p className="text-sm">Loading mission map coordinates...</p>
             </div>
@@ -121,7 +121,7 @@ export default function VolunteerTaskMapPage() {
                           href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center space-x-1 text-blue-600 hover:text-blue-800 font-semibold pt-1"
+                          className="inline-flex items-center space-x-1 text-brand-600 hover:text-brand-800 font-semibold pt-1"
                         >
                           <Navigation className="w-3.5 h-3.5" />
                           <span>Turn-by-turn Directions</span>
