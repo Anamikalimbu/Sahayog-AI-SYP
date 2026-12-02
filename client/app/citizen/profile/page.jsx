@@ -87,28 +87,28 @@ export default function CitizenProfilePage() {
         )}
 
         {/* Profile Header Card */}
-        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-500 text-white flex items-center justify-center font-black text-2xl shadow-md">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center font-black text-2xl shadow-md">
               {fullName?.charAt(0) || "A"}
             </div>
             <div className="space-y-1">
-              <h2 className="text-xl font-bold text-slate-900 leading-tight">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 leading-tight">
                 {fullName}
               </h2>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span className="flex items-center space-x-1">
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
+                  <Mail className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   <span>{user?.email || "citizen@sahayog.test"}</span>
                 </span>
-                <span className="text-slate-300">•</span>
+                <span className="text-slate-300 dark:text-slate-600">•</span>
                 <span className="flex items-center space-x-1">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+                  <Phone className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                   <span>{phone}</span>
                 </span>
               </div>
               <div className="pt-0.5">
-                <span className="px-2.5 py-0.5 bg-brand-50 text-brand-700 text-[11px] font-bold rounded-lg uppercase tracking-wide border border-brand-200">
+                <span className="px-2.5 py-0.5 bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 text-[11px] font-bold rounded-lg uppercase tracking-wide border border-brand-200 dark:border-brand-800">
                   Citizen Reporter
                 </span>
               </div>
@@ -116,13 +116,13 @@ export default function CitizenProfilePage() {
           </div>
 
           <div className="flex items-center space-x-3 text-center">
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl min-w-[90px]">
-              <span className="text-[10px] font-bold text-slate-400 uppercase block">Reports</span>
-              <span className="text-xl font-black text-slate-800">{reportsCount}</span>
+            <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl min-w-[90px]">
+              <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase block">Reports</span>
+              <span className="text-xl font-black text-slate-800 dark:text-slate-100">{reportsCount}</span>
             </div>
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl min-w-[90px]">
-              <span className="text-[10px] font-bold text-emerald-600 uppercase block">Verified</span>
-              <span className="text-xl font-black text-emerald-700">{verifiedCount}</span>
+            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 rounded-xl min-w-[90px]">
+              <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 uppercase block">Verified</span>
+              <span className="text-xl font-black text-emerald-700 dark:text-emerald-300">{verifiedCount}</span>
             </div>
           </div>
         </div>
@@ -130,15 +130,15 @@ export default function CitizenProfilePage() {
         {/* Edit Form & Account Security Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Left 2 Cols: Edit Details Form */}
-          <div className="md:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-            <div className="flex items-center space-x-2 border-b border-slate-100 pb-3">
-              <User className="w-4 h-4 text-brand-600" />
-              <h3 className="font-bold text-sm text-slate-900">Personal & Contact Details</h3>
+          <div className="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+              <User className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+              <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">Personal & Contact Details</h3>
             </div>
 
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div>
-                <label className="font-bold text-slate-700 block mb-1">
+                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
                   Full Name
                 </label>
                 <input
@@ -146,13 +146,13 @@ export default function CitizenProfilePage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Anamika Limbu"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900 dark:text-slate-100"
                   required
                 />
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">
+                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
                   Primary Contact Phone
                 </label>
                 <input
@@ -160,22 +160,22 @@ export default function CitizenProfilePage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+977-9801234567"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-mono font-medium text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-mono font-medium text-slate-900 dark:text-slate-100"
                   required
                 />
-                <span className="text-[11px] text-slate-400 mt-1 block">
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">
                   Used by dispatchers and rescue squads to coordinate emergency assistance.
                 </span>
               </div>
 
               <div>
-                <label className="font-bold text-slate-700 block mb-1">
+                <label className="font-bold text-slate-700 dark:text-slate-300 block mb-1">
                   Preferred Language
                 </label>
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900 dark:text-slate-100"
                 >
                   <option value="ne">नेपाली (Nepali)</option>
                   <option value="en">English (US/UK)</option>
@@ -186,7 +186,7 @@ export default function CitizenProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition shadow-sm flex items-center space-x-1.5 disabled:opacity-50"
+                  className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold rounded-xl transition shadow-sm flex items-center space-x-1.5 disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -201,37 +201,37 @@ export default function CitizenProfilePage() {
 
           {/* Right 1 Col: Account Metadata & Hotlines */}
           <div className="space-y-6">
-            <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs">
-              <div className="flex items-center space-x-2 border-b border-slate-100 pb-2.5">
-                <Shield className="w-4 h-4 text-emerald-600" />
-                <h4 className="font-bold text-slate-900">Account Credentials</h4>
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 text-xs">
+              <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <Shield className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <h4 className="font-bold text-slate-900 dark:text-slate-100">Account Credentials</h4>
               </div>
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Account Role:</span>
-                  <span className="font-semibold text-slate-800 capitalize">{user?.role || "Citizen"}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Account Role:</span>
+                  <span className="font-semibold text-slate-800 dark:text-slate-200 capitalize">{user?.role || "Citizen"}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Account Status:</span>
-                  <span className="font-semibold text-emerald-600">Active / Verified</span>
+                  <span className="text-slate-500 dark:text-slate-400">Account Status:</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">Active / Verified</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-500">Security Encryption:</span>
-                  <span className="font-mono text-slate-700">Argon2id (Strict)</span>
+                  <span className="text-slate-500 dark:text-slate-400">Security Encryption:</span>
+                  <span className="font-mono text-slate-700 dark:text-slate-300">Argon2id (Strict)</span>
                 </div>
               </div>
             </div>
 
-            <div className="p-4 bg-red-50 border border-red-200 rounded-2xl space-y-2 text-xs">
-              <span className="font-bold text-red-800 block flex items-center space-x-1.5">
-                <AlertTriangle className="w-4 h-4 text-red-600" />
+            <div className="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl space-y-2 text-xs">
+              <span className="font-bold text-red-800 dark:text-red-300 block flex items-center space-x-1.5">
+                <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" />
                 <span>Emergency Contact Numbers</span>
               </span>
-              <p className="text-[11px] text-red-700 leading-tight">
+              <p className="text-[11px] text-red-700 dark:text-red-300 leading-tight">
                 For life-threatening emergencies, call official services first:
               </p>
-              <div className="space-y-1 font-mono font-bold text-red-900 text-[11px]">
+              <div className="space-y-1 font-mono font-bold text-red-900 dark:text-red-200 text-[11px]">
                 <div>Nepal Police: 100</div>
                 <div>Fire Department: 101</div>
                 <div>Ambulance: 102</div>
