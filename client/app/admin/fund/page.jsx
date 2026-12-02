@@ -197,12 +197,12 @@ export default function AdminFundManagementPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-20">
       {/* Top Banner */}
-      <div className="bg-slate-900 text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold mb-2">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Admin & Command Operations</span>
             </div>
@@ -220,7 +220,7 @@ export default function AdminFundManagementPage() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border flex items-center space-x-1.5 ${
                   reconciliation.is_balanced
                     ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
-                    : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+                    : "bg-red-500/10 border-red-500/30 text-red-300"
                 }`}
               >
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -248,7 +248,7 @@ export default function AdminFundManagementPage() {
           </div>
           <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700">
             <div className="text-[11px] text-slate-400 font-medium">Total Paid Disbursements</div>
-            <div className="text-2xl font-black text-rose-400 font-mono mt-1">
+            <div className="text-2xl font-black text-red-400 font-mono mt-1">
               {summary ? formatNPR(summary.total_disbursed_paisa) : "..."}
             </div>
           </div>
@@ -264,21 +264,21 @@ export default function AdminFundManagementPage() {
       {/* Main Body */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         {statusMessage && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex justify-between items-center">
+          <div className="mb-4 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-bold flex justify-between items-center">
             <span>{statusMessage}</span>
             <button onClick={() => setStatusMessage(null)}>&times;</button>
           </div>
         )}
 
         {/* Tab Controls */}
-        <div className="flex flex-wrap items-center justify-between border-b border-slate-200 pb-3 gap-3">
+        <div className="flex flex-wrap items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-3">
           <div className="flex items-center space-x-2">
             <button
               onClick={() => setActiveTab("donations")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                 activeTab === "donations"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
               Donations & Ledger ({donations.length})
@@ -287,8 +287,8 @@ export default function AdminFundManagementPage() {
               onClick={() => setActiveTab("campaigns")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                 activeTab === "campaigns"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
               Campaigns ({campaigns.length})
@@ -297,8 +297,8 @@ export default function AdminFundManagementPage() {
               onClick={() => setActiveTab("disbursements")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                 activeTab === "disbursements"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
               Disbursements ({disbursements.length})
@@ -307,8 +307,8 @@ export default function AdminFundManagementPage() {
               onClick={() => setActiveTab("reconciliation")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
                 activeTab === "reconciliation"
-                  ? "bg-slate-900 text-white"
-                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                  ? "bg-brand-600 text-white"
+                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
               Reconciliation Audit
@@ -321,7 +321,7 @@ export default function AdminFundManagementPage() {
                 href={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1"}/admin/donations?format=csv`}
                 target="_blank"
                 rel="noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center space-x-1.5 shadow-2xs"
+                className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center space-x-1.5 shadow-2xs"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Export CSV</span>
@@ -330,7 +330,7 @@ export default function AdminFundManagementPage() {
             {activeTab === "campaigns" && (
               <button
                 onClick={() => setShowCreateCampaignModal(true)}
-                className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center space-x-1.5 shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-xs transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New Campaign</span>
@@ -344,7 +344,7 @@ export default function AdminFundManagementPage() {
                   }
                   setShowProposeDisbursementModal(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center space-x-1.5 shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-xs transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Propose Disbursement</span>
@@ -355,14 +355,14 @@ export default function AdminFundManagementPage() {
 
         {/* TAB 1: DONATIONS TABLE */}
         {activeTab === "donations" && (
-          <div className="mt-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="mt-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             {/* Filters */}
-            <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center gap-3 text-xs">
-              <span className="font-bold text-slate-600">Filters:</span>
+            <div className="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-wrap items-center gap-3 text-xs">
+              <span className="font-bold text-slate-600 dark:text-slate-300">Filters:</span>
               <select
                 value={donationStatusFilter}
                 onChange={(e) => setDonationStatusFilter(e.target.value)}
-                className="bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs"
+                className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-800 dark:text-slate-100"
               >
                 <option value="">All Statuses</option>
                 <option value="succeeded">Succeeded</option>
@@ -376,7 +376,7 @@ export default function AdminFundManagementPage() {
               <select
                 value={donationProviderFilter}
                 onChange={(e) => setDonationProviderFilter(e.target.value)}
-                className="bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs"
+                className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-800 dark:text-slate-100"
               >
                 <option value="">All Providers</option>
                 <option value="esewa">eSewa</option>
@@ -387,7 +387,7 @@ export default function AdminFundManagementPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 text-[11px] uppercase">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase">
                   <tr>
                     <th className="px-4 py-3">Reference</th>
                     <th className="px-4 py-3">Date</th>
@@ -398,31 +398,31 @@ export default function AdminFundManagementPage() {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {donations.map((d) => (
-                    <tr key={d.id} className="hover:bg-slate-50/70">
-                      <td className="px-4 py-3 font-mono font-bold text-slate-900">{d.reference}</td>
-                      <td className="px-4 py-3 text-slate-500 font-mono whitespace-nowrap">
+                    <tr key={d.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-slate-100">{d.reference}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400 font-mono whitespace-nowrap">
                         {new Date(d.created_at).toLocaleDateString()}
                       </td>
                       <td className="px-4 py-3">
-                        <div className="font-bold text-slate-800">{d.donor_name}</div>
-                        {d.donor_email && <div className="text-[10px] text-slate-400">{d.donor_email}</div>}
+                        <div className="font-bold text-slate-800 dark:text-slate-100">{d.donor_name}</div>
+                        {d.donor_email && <div className="text-[10px] text-slate-400 dark:text-slate-500">{d.donor_email}</div>}
                       </td>
-                      <td className="px-4 py-3 font-mono font-black text-emerald-600">
+                      <td className="px-4 py-3 font-mono font-black text-emerald-600 dark:text-emerald-400">
                         {formatNPR(d.amount_paisa)}
                       </td>
-                      <td className="px-4 py-3 uppercase font-bold text-slate-700">{d.provider}</td>
+                      <td className="px-4 py-3 uppercase font-bold text-slate-700 dark:text-slate-300">{d.provider}</td>
                       <td className="px-4 py-3">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                             d.status === "succeeded"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
                               : d.status === "flagged"
-                              ? "bg-rose-50 text-rose-700 border border-rose-200"
+                              ? "bg-red-50 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"
                               : d.status === "refunded"
-                              ? "bg-purple-50 text-purple-700 border border-purple-200"
-                              : "bg-slate-100 text-slate-600"
+                              ? "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                           }`}
                         >
                           {d.status}
@@ -432,7 +432,7 @@ export default function AdminFundManagementPage() {
                         {d.status === "succeeded" && (
                           <button
                             onClick={() => handleRefund(d.id)}
-                            className="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold rounded text-[10px] border border-purple-200"
+                            className="px-2 py-1 bg-amber-50 dark:bg-amber-950/70 hover:bg-amber-100 dark:hover:bg-amber-900 text-amber-800 dark:text-amber-300 font-bold rounded text-[10px] border border-amber-200 dark:border-amber-800"
                             title="Refund donation with compensating ledger entry"
                           >
                             Refund
@@ -441,7 +441,7 @@ export default function AdminFundManagementPage() {
                         {d.status !== "flagged" && (
                           <button
                             onClick={() => handleFlag(d.id)}
-                            className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[10px] border border-rose-200"
+                            className="px-2 py-1 bg-red-50 dark:bg-red-950/70 hover:bg-red-100 dark:hover:bg-red-900 text-red-700 dark:text-red-300 font-bold rounded text-[10px] border border-red-200 dark:border-red-800"
                             title="Flag suspicious"
                           >
                             Flag
@@ -449,7 +449,7 @@ export default function AdminFundManagementPage() {
                         )}
                         <button
                           onClick={() => handleRecheck(d.id)}
-                          className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded text-[10px]"
+                          className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded text-[10px]"
                           title="Re-verify with gateway"
                         >
                           Recheck
@@ -467,32 +467,32 @@ export default function AdminFundManagementPage() {
         {activeTab === "campaigns" && (
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {campaigns.map((c) => (
-              <div key={c.id} className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+              <div key={c.id} className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 uppercase">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 uppercase">
                     {c.status}
                   </span>
                   {c.is_default && (
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-brand-50 text-brand-700">
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300">
                       DEFAULT
                     </span>
                   )}
                 </div>
-                <h3 className="font-extrabold text-slate-900 mt-2">{c.title_en}</h3>
-                <p className="text-xs text-slate-500 mt-1 line-clamp-2">{c.description_en}</p>
+                <h3 className="font-extrabold text-slate-900 dark:text-slate-100 mt-2">{c.title_en}</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{c.description_en}</p>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 text-xs font-mono space-y-1">
+                <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-mono space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Raised:</span>
-                    <span className="font-bold text-emerald-600">{formatNPR(c.raised_paisa)}</span>
+                    <span className="text-slate-400 dark:text-slate-500">Raised:</span>
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatNPR(c.raised_paisa)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Disbursed:</span>
-                    <span className="font-bold text-rose-600">{formatNPR(c.disbursed_paisa)}</span>
+                    <span className="text-slate-400 dark:text-slate-500">Disbursed:</span>
+                    <span className="font-bold text-red-600 dark:text-red-400">{formatNPR(c.disbursed_paisa)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Goal:</span>
-                    <span className="font-bold text-slate-700">{formatNPR(c.goal_paisa)}</span>
+                    <span className="text-slate-400 dark:text-slate-500">Goal:</span>
+                    <span className="font-bold text-slate-700 dark:text-slate-300">{formatNPR(c.goal_paisa)}</span>
                   </div>
                 </div>
               </div>
@@ -502,11 +502,11 @@ export default function AdminFundManagementPage() {
 
         {/* TAB 3: DISBURSEMENTS WORKFLOW */}
         {activeTab === "disbursements" && (
-          <div className="mt-4 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+          <div className="mt-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="font-extrabold text-sm text-slate-900">Relief Spending & Approvals</h3>
-                <p className="text-xs text-slate-400">
+                <h3 className="font-extrabold text-sm text-slate-900 dark:text-slate-100">Relief Spending & Approvals</h3>
+                <p className="text-xs text-slate-400 dark:text-slate-500">
                   Separation of duties enforced: Proposer cannot approve their own disbursement.
                 </p>
               </div>
@@ -514,7 +514,7 @@ export default function AdminFundManagementPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 text-[11px] uppercase">
+                <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 font-bold border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase">
                   <tr>
                     <th className="px-4 py-3">Purpose</th>
                     <th className="px-4 py-3">Category</th>
@@ -525,31 +525,31 @@ export default function AdminFundManagementPage() {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {disbursements.map((disb) => (
-                    <tr key={disb.id} className="hover:bg-slate-50/70">
-                      <td className="px-4 py-3 font-bold text-slate-800 max-w-xs">{disb.purpose}</td>
-                      <td className="px-4 py-3 uppercase text-[10px] font-bold text-slate-600">
+                    <tr key={disb.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+                      <td className="px-4 py-3 font-bold text-slate-800 dark:text-slate-100 max-w-xs">{disb.purpose}</td>
+                      <td className="px-4 py-3 uppercase text-[10px] font-bold text-slate-600 dark:text-slate-300">
                         {disb.category}
                       </td>
-                      <td className="px-4 py-3 text-slate-700">{disb.campaign_title}</td>
-                      <td className="px-4 py-3 font-mono font-black text-rose-600">
+                      <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{disb.campaign_title}</td>
+                      <td className="px-4 py-3 font-mono font-black text-red-600 dark:text-red-400">
                         {formatNPR(disb.amount_paisa)}
                       </td>
                       <td className="px-4 py-3">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                             disb.status === "paid"
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              ? "bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
                               : disb.status === "proposed"
-                              ? "bg-amber-50 text-amber-700 border border-amber-200"
-                              : "bg-slate-100 text-slate-600"
+                              ? "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
+                              : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                           }`}
                         >
                           {disb.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-500">{disb.proposed_by_name || "Staff"}</td>
+                      <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{disb.proposed_by_name || "Staff"}</td>
                       <td className="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
                         {disb.status === "proposed" && (
                           <>
@@ -561,14 +561,14 @@ export default function AdminFundManagementPage() {
                             </button>
                             <button
                               onClick={() => handleReviewDisbursement(disb.id, "rejected")}
-                              className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[11px]"
+                              className="px-2.5 py-1 bg-red-50 dark:bg-red-950/70 hover:bg-red-100 dark:hover:bg-red-900 text-red-700 dark:text-red-300 font-bold rounded text-[11px]"
                             >
                               Reject
                             </button>
                           </>
                         )}
                         {disb.receipt_file_path && (
-                          <span className="text-[10px] text-slate-400 font-mono">Receipt Attached</span>
+                          <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">Receipt Attached</span>
                         )}
                       </td>
                     </tr>
@@ -581,21 +581,21 @@ export default function AdminFundManagementPage() {
 
         {/* TAB 4: RECONCILIATION AUDIT */}
         {activeTab === "reconciliation" && reconciliation && (
-          <div className="mt-4 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+          <div className="mt-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <h3 className="font-black text-base text-slate-900">
+                <h3 className="font-black text-base text-slate-900 dark:text-slate-100">
                   Append-Only Ledger Mathematical Consistency Audit
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Inspected at {new Date(reconciliation.inspected_at).toLocaleString()}
                 </p>
               </div>
               <div
                 className={`px-3 py-1.5 rounded-xl text-xs font-black ${
                   reconciliation.is_balanced
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-rose-100 text-rose-800"
+                    ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
+                    : "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300"
                 }`}
               >
                 {reconciliation.status}
@@ -603,42 +603,42 @@ export default function AdminFundManagementPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="text-slate-500 font-bold uppercase text-[10px]">1. Append-Only Ledger Totals</div>
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                <div className="text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px]">1. Append-Only Ledger Totals</div>
                 <div className="flex justify-between">
                   <span>Ledger Net Balance:</span>
-                  <span className="font-black text-slate-900">{formatNPR(reconciliation.ledger_balance_paisa)}</span>
+                  <span className="font-black text-slate-900 dark:text-slate-100">{formatNPR(reconciliation.ledger_balance_paisa)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Ledger Verified Raised:</span>
-                  <span className="text-emerald-600 font-bold">{formatNPR(reconciliation.ledger_raised_paisa)}</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">{formatNPR(reconciliation.ledger_raised_paisa)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Ledger Paid Disbursed:</span>
-                  <span className="text-rose-600 font-bold">{formatNPR(reconciliation.ledger_disbursed_paisa)}</span>
+                  <span className="text-red-600 dark:text-red-400 font-bold">{formatNPR(reconciliation.ledger_disbursed_paisa)}</span>
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div className="text-slate-500 font-bold uppercase text-[10px]">2. Source Tables Totals</div>
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
+                <div className="text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px]">2. Source Tables Totals</div>
                 <div className="flex justify-between">
                   <span>Succeeded Donations Sum:</span>
-                  <span className="text-emerald-600 font-bold">{formatNPR(reconciliation.donations_succeeded_sum_paisa)}</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">{formatNPR(reconciliation.donations_succeeded_sum_paisa)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Paid Disbursements Sum:</span>
-                  <span className="text-rose-600 font-bold">{formatNPR(reconciliation.disbursements_paid_sum_paisa)}</span>
+                  <span className="text-red-600 dark:text-red-400 font-bold">{formatNPR(reconciliation.disbursements_paid_sum_paisa)}</span>
                 </div>
-                <div className="flex justify-between pt-2 border-t border-slate-200">
+                <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
                   <span className="font-bold">Calculated Balance:</span>
-                  <span className="font-black text-slate-900">{formatNPR(reconciliation.calculated_balance_paisa)}</span>
+                  <span className="font-black text-slate-900 dark:text-slate-100">{formatNPR(reconciliation.calculated_balance_paisa)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 p-4 rounded-xl bg-slate-900 text-white font-mono text-xs flex justify-between items-center">
+            <div className="mt-4 p-4 rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white font-mono text-xs flex justify-between items-center border border-slate-800">
               <span>Discrepancy Difference:</span>
-              <span className={`text-base font-black ${reconciliation.difference_paisa === 0 ? "text-emerald-400" : "text-rose-400"}`}>
+              <span className={`text-base font-black ${reconciliation.difference_paisa === 0 ? "text-emerald-400" : "text-red-400"}`}>
                 {formatNPR(reconciliation.difference_paisa)}
               </span>
             </div>
@@ -651,73 +651,73 @@ export default function AdminFundManagementPage() {
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleCreateCampaignSubmit}
-            className="max-w-lg w-full bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4"
+            className="max-w-lg w-full bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4"
           >
-            <h3 className="font-black text-lg text-slate-900">Create Relief Campaign</h3>
+            <h3 className="font-black text-lg text-slate-900 dark:text-slate-100">Create Relief Campaign</h3>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Slug (URL identifier)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Slug (URL identifier)</label>
               <input
                 type="text"
                 placeholder="e.g. terai-coldwave-aid"
                 value={campaignForm.slug}
                 onChange={(e) => setCampaignForm({ ...campaignForm, slug: e.target.value })}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Title (English)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Title (English)</label>
               <input
                 type="text"
                 placeholder="e.g. Terai Cold Wave Emergency Blanket Drive"
                 value={campaignForm.title_en}
                 onChange={(e) => setCampaignForm({ ...campaignForm, title_en: e.target.value })}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Title (Nepali)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Title (Nepali)</label>
               <input
                 type="text"
                 placeholder="तराई शितलहर आपतकालीन कम्बल राहत कोष"
                 value={campaignForm.title_ne}
                 onChange={(e) => setCampaignForm({ ...campaignForm, title_ne: e.target.value })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Goal (NPR)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Goal (NPR)</label>
               <input
                 type="number"
                 value={campaignForm.goal_rupees}
                 onChange={(e) => setCampaignForm({ ...campaignForm, goal_rupees: parseInt(e.target.value, 10) })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-100"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">District</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">District</label>
               <input
                 type="text"
                 placeholder="e.g. Rautahat"
                 value={campaignForm.district}
                 onChange={(e) => setCampaignForm({ ...campaignForm, district: e.target.value })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
               />
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex justify-end space-x-2">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end space-x-2">
               <button
                 type="button"
                 onClick={() => setShowCreateCampaignModal(false)}
-                className="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"
+                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={actionLoading}
-                className="px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-xl shadow-xs"
+                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-xs transition"
               >
                 {actionLoading ? "Creating..." : "Save Campaign"}
               </button>
@@ -731,15 +731,15 @@ export default function AdminFundManagementPage() {
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleProposeDisbursementSubmit}
-            className="max-w-lg w-full bg-white rounded-3xl p-6 shadow-2xl border border-slate-200 space-y-4"
+            className="max-w-lg w-full bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4"
           >
-            <h3 className="font-black text-lg text-slate-900">Propose Relief Disbursement</h3>
+            <h3 className="font-black text-lg text-slate-900 dark:text-slate-100">Propose Relief Disbursement</h3>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Campaign</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Campaign</label>
               <select
                 value={disbursementForm.campaign_id}
                 onChange={(e) => setDisbursementForm({ ...disbursementForm, campaign_id: e.target.value })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-slate-100"
               >
                 {campaigns.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -749,20 +749,20 @@ export default function AdminFundManagementPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Amount (NPR)</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Amount (NPR)</label>
               <input
                 type="number"
                 value={disbursementForm.amount_rupees}
                 onChange={(e) => setDisbursementForm({ ...disbursementForm, amount_rupees: parseInt(e.target.value, 10) })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-100"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Category</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Category</label>
               <select
                 value={disbursementForm.category}
                 onChange={(e) => setDisbursementForm({ ...disbursementForm, category: e.target.value })}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100"
               >
                 <option value="water">Water / Purification</option>
                 <option value="food">Food Rations</option>
@@ -774,40 +774,40 @@ export default function AdminFundManagementPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Purpose & Description</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Purpose & Description</label>
               <textarea
                 rows={2}
                 placeholder="Specific breakdown of goods/services procured..."
                 value={disbursementForm.purpose}
                 onChange={(e) => setDisbursementForm({ ...disbursementForm, purpose: e.target.value })}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Recipient / Depot Description</label>
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Recipient / Depot Description</label>
               <input
                 type="text"
                 placeholder="e.g. Sunsari Red Cross Emergency Depot"
                 value={disbursementForm.recipient_description}
                 onChange={(e) => setDisbursementForm({ ...disbursementForm, recipient_description: e.target.value })}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full p-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
               />
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex justify-end space-x-2">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end space-x-2">
               <button
                 type="button"
                 onClick={() => setShowProposeDisbursementModal(false)}
-                className="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-bold rounded-xl"
+                className="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={actionLoading}
-                className="px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-xl shadow-xs"
+                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-xs transition"
               >
                 {actionLoading ? "Submitting..." : "Submit Proposal"}
               </button>
