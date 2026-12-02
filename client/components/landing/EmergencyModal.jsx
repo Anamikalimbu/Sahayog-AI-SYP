@@ -42,10 +42,10 @@ export default function EmergencyModal({ isOpen, onClose, contacts = [] }) {
   if (!isOpen) return null;
 
   const getContactIcon = (number) => {
-    if (number === "100") return <ShieldAlert className="w-5 h-5 text-blue-600" />;
-    if (number === "101") return <Flame className="w-5 h-5 text-red-600" />;
-    if (number === "102") return <Ambulance className="w-5 h-5 text-emerald-600" />;
-    return <PhoneCall className="w-5 h-5 text-amber-600" />;
+    if (number === "100") return <ShieldAlert className="w-5 h-5 text-brand-600 dark:text-brand-400" />;
+    if (number === "101") return <Flame className="w-5 h-5 text-red-600 dark:text-red-400" />;
+    if (number === "102") return <Ambulance className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />;
+    return <PhoneCall className="w-5 h-5 text-amber-700 dark:text-amber-400" />;
   };
 
   return (
@@ -60,7 +60,7 @@ export default function EmergencyModal({ isOpen, onClose, contacts = [] }) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all"
+        className="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform transition-all"
       >
         {/* Modal Header */}
         <div className="bg-amber-500 text-slate-950 p-6 flex items-start justify-between relative overflow-hidden">
@@ -89,8 +89,8 @@ export default function EmergencyModal({ isOpen, onClose, contacts = [] }) {
         </div>
 
         {/* Warning Banner inside modal */}
-        <div className="p-4 bg-amber-50 border-b border-amber-200/80 flex items-start space-x-3 text-xs text-amber-950 font-medium">
-          <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+        <div className="p-4 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200/80 dark:border-amber-800/70 flex items-start space-x-3 text-xs text-amber-950 dark:text-amber-200 font-medium">
+          <AlertTriangle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             {t("landing.emergency_modal_warning")}
           </p>
@@ -101,24 +101,24 @@ export default function EmergencyModal({ isOpen, onClose, contacts = [] }) {
           {contacts.map((contact) => (
             <div
               key={contact.id || contact.number}
-              className="p-4 rounded-2xl border border-slate-200 hover:border-brand-300 bg-slate-50/60 hover:bg-brand-50/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 bg-slate-50/60 dark:bg-slate-800/60 hover:bg-brand-50/30 dark:hover:bg-brand-950/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="flex items-start space-x-3.5">
-                <div className="p-2.5 rounded-xl bg-white shadow-xs border border-slate-100 shrink-0 mt-0.5">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 shadow-xs border border-slate-100 dark:border-slate-700 shrink-0 mt-0.5">
                   {getContactIcon(contact.number)}
                 </div>
                 <div>
                   <div className="flex items-center space-x-2">
-                    <span className="font-extrabold text-sm text-slate-900">
+                    <span className="font-extrabold text-sm text-slate-900 dark:text-slate-100">
                       {locale === "ne" ? contact.name_ne : contact.name_en}
                     </span>
                     {contact.is_toll_free && (
-                      <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded">
+                      <span className="px-1.5 py-0.5 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10px] font-bold rounded">
                         {t("landing.toll_free")}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                     {locale === "ne" ? contact.description_ne : contact.description_en}
                   </p>
                 </div>
@@ -126,9 +126,9 @@ export default function EmergencyModal({ isOpen, onClose, contacts = [] }) {
 
               <a
                 href={`tel:${contact.number}`}
-                className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 bg-slate-900 hover:bg-brand-600 active:bg-brand-700 text-white font-mono font-bold text-sm rounded-xl transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 shrink-0"
+                className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 bg-slate-900 dark:bg-brand-600 hover:bg-brand-600 dark:hover:bg-brand-500 active:bg-brand-700 text-white font-mono font-bold text-sm rounded-xl transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 shrink-0"
               >
-                <PhoneCall className="w-4 h-4 text-emerald-400" />
+                <PhoneCall className="w-4 h-4 text-emerald-400 dark:text-emerald-200" />
                 <span>{contact.number}</span>
               </a>
             </div>
@@ -136,12 +136,12 @@ export default function EmergencyModal({ isOpen, onClose, contacts = [] }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
           <span>Official Government of Nepal Dispatch Directory</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 hover:bg-slate-100 transition shadow-2xs"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition shadow-2xs"
           >
             {t("common.cancel") || "Close"}
           </button>
