@@ -294,21 +294,21 @@ export default function ReportCrisisPage() {
     return (
       <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report Saved Offline">
         <div className="max-w-xl mx-auto py-12 px-4 text-center">
-          <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+          <div className="w-16 h-16 bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
             <WifiOff className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">Saved Offline</h2>
-          <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Saved Offline</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
             You are currently offline or experiencing network connectivity issues. Your crisis report has been safely saved on your device, and <strong>will send automatically</strong> as soon as your connection is restored.
           </p>
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-left">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Tracking ID (Offline Reference)</p>
-            <p className="text-xs font-mono text-slate-800 break-all select-all font-medium">{savedOfflineUuid}</p>
+          <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 mb-6 text-left">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Tracking ID (Offline Reference)</p>
+            <p className="text-xs font-mono text-slate-800 dark:text-slate-200 break-all select-all font-medium">{savedOfflineUuid}</p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => router.push("/citizen")}
-              className="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition shadow-sm"
+              className="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-sm"
             >
               Go to Citizen Dashboard
             </button>
@@ -322,7 +322,7 @@ export default function ReportCrisisPage() {
                 setVulnerableGroups([]);
                 setMediaFiles([]);
               }}
-              className="w-full sm:w-auto px-6 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-bold transition"
+              className="w-full sm:w-auto px-6 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition"
             >
               Submit Another Report
             </button>
@@ -336,53 +336,53 @@ export default function ReportCrisisPage() {
     <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report a Crisis">
       <div className="max-w-4xl mx-auto">
         {/* Wizard Stepper Bar */}
-        <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mb-6">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
           <div className="flex items-center justify-between max-w-lg mx-auto">
             <div className="flex items-center space-x-2">
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs ${
                   step >= 1
                     ? "bg-brand-600 text-white"
-                    : "bg-slate-100 text-slate-500"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 1
               </span>
-              <span className={`text-xs font-bold ${step >= 1 ? "text-slate-900" : "text-slate-400"}`}>
+              <span className={`text-xs font-bold ${step >= 1 ? "text-slate-900 dark:text-slate-100" : "text-slate-400 dark:text-slate-500"}`}>
                 Details
               </span>
             </div>
 
-            <div className={`flex-1 h-0.5 mx-4 ${step >= 2 ? "bg-brand-600" : "bg-slate-200"}`}></div>
+            <div className={`flex-1 h-0.5 mx-4 ${step >= 2 ? "bg-brand-600" : "bg-slate-200 dark:bg-slate-700"}`}></div>
 
             <div className="flex items-center space-x-2">
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs ${
                   step >= 2
                     ? "bg-brand-600 text-white"
-                    : "bg-slate-100 text-slate-500"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 2
               </span>
-              <span className={`text-xs font-bold ${step >= 2 ? "text-slate-900" : "text-slate-400"}`}>
+              <span className={`text-xs font-bold ${step >= 2 ? "text-slate-900 dark:text-slate-100" : "text-slate-400 dark:text-slate-500"}`}>
                 Location
               </span>
             </div>
 
-            <div className={`flex-1 h-0.5 mx-4 ${step >= 3 ? "bg-brand-600" : "bg-slate-200"}`}></div>
+            <div className={`flex-1 h-0.5 mx-4 ${step >= 3 ? "bg-brand-600" : "bg-slate-200 dark:bg-slate-700"}`}></div>
 
             <div className="flex items-center space-x-2">
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs ${
                   step >= 3
                     ? "bg-brand-600 text-white"
-                    : "bg-slate-100 text-slate-500"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
                 }`}
               >
                 3
               </span>
-              <span className={`text-xs font-bold ${step >= 3 ? "text-slate-900" : "text-slate-400"}`}>
+              <span className={`text-xs font-bold ${step >= 3 ? "text-slate-900 dark:text-slate-100" : "text-slate-400 dark:text-slate-500"}`}>
                 Review
               </span>
             </div>
@@ -390,42 +390,42 @@ export default function ReportCrisisPage() {
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start space-x-3 text-xs text-red-700">
-            <ShieldAlert className="w-4 h-4 flex-shrink-0 text-red-500 mt-0.5" />
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-xl flex items-start space-x-3 text-xs text-red-700 dark:text-red-300">
+            <ShieldAlert className="w-4 h-4 flex-shrink-0 text-red-500 dark:text-red-400 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {draftSavedMessage && (
-          <div className="mb-6 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center space-x-2">
-            <CheckCircle className="w-4 h-4 text-emerald-600" />
+          <div className="mb-6 p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 flex items-center space-x-2">
+            <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{draftSavedMessage}</span>
           </div>
         )}
 
         {/* STEP 1: Details */}
         {step === 1 && (
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">Step 1: Emergency Details</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Step 1: Emergency Details</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Describe the situation. You can write in Nepali, English, or romanized Nepali.
               </p>
             </div>
 
             {/* Description (Required *) */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-                Description of Crisis <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
+                Description of Crisis <span className="text-red-500 dark:text-red-400">*</span>
               </label>
               <textarea
                 rows={4}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What happened? (e.g. Flooding has entered 10 houses in Prakashpur. 14 people trapped on school roof. Water level rising quickly.)"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900"
               ></textarea>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                 Tip: Mention trapped individuals, medical emergencies, or road blocks clearly.
               </p>
             </div>
@@ -433,13 +433,13 @@ export default function ReportCrisisPage() {
             {/* Optional Crisis Type & People Affected */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-                  Crisis Type <span className="text-xs text-slate-400 font-normal">(Optional — AI will infer)</span>
+                <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
+                  Crisis Type <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">(Optional — AI will infer)</span>
                 </label>
                 <select
                   value={crisisType}
                   onChange={(e) => setCrisisType(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 >
                   <option value="">Auto-detect with AI</option>
                   <option value="flood">Flood (बाढी)</option>
@@ -452,7 +452,7 @@ export default function ReportCrisisPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                   Estimated People Affected
                 </label>
                 <input
@@ -461,14 +461,14 @@ export default function ReportCrisisPage() {
                   value={peopleAffected}
                   onChange={(e) => setPeopleAffected(e.target.value)}
                   placeholder="e.g. 15"
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
 
             {/* Immediate Needs Checkboxes */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Immediate Needs
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -479,8 +479,8 @@ export default function ReportCrisisPage() {
                     onClick={() => toggleNeed(need.id)}
                     className={`p-3 min-h-[44px] rounded-xl border text-left text-xs font-semibold transition ${
                       immediateNeeds.includes(need.id)
-                        ? "border-brand-500 bg-brand-50 text-brand-700 ring-1 ring-brand-500"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "border-brand-500 bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 ring-1 ring-brand-500"
+                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                   >
                     {need.label}
@@ -491,7 +491,7 @@ export default function ReportCrisisPage() {
 
             {/* Vulnerable Persons Checkboxes */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Vulnerable Persons Present
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -502,8 +502,8 @@ export default function ReportCrisisPage() {
                     onClick={() => toggleVulnerable(vuln.id)}
                     className={`p-3 min-h-[44px] rounded-xl border text-left text-xs font-semibold transition ${
                       vulnerableGroups.includes(vuln.id)
-                        ? "border-amber-500 bg-amber-50 text-amber-800 ring-1 ring-amber-500"
-                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                        ? "border-amber-500 bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 ring-1 ring-amber-500"
+                        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
                     }`}
                   >
                     {vuln.label}
@@ -514,13 +514,13 @@ export default function ReportCrisisPage() {
 
             {/* Media Upload */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-                Photos / Videos <span className="text-xs text-slate-400 font-normal">(Optional evidence)</span>
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
+                Photos / Videos <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">(Optional evidence)</span>
               </label>
-              <label className="border-2 border-dashed border-slate-200 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-brand-500 hover:bg-slate-50/50 transition">
-                <Upload className="w-8 h-8 text-slate-400 mb-2" />
-                <span className="text-xs font-bold text-slate-700">Click or drag files to upload</span>
-                <span className="text-[11px] text-slate-400 mt-1">Photos (PNG, JPG) or short videos up to 10MB</span>
+              <label className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-brand-500 dark:hover:border-brand-400 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
+                <Upload className="w-8 h-8 text-slate-400 dark:text-slate-500 mb-2" />
+                <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Click or drag files to upload</span>
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Photos (PNG, JPG) or short videos up to 10MB</span>
                 <input
                   type="file"
                   multiple
@@ -534,7 +534,7 @@ export default function ReportCrisisPage() {
               {mediaFiles.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
                   {mediaFiles.map((m, idx) => (
-                    <div key={idx} className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 group">
+                    <div key={idx} className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 group">
                       {m.type === "image" ? (
                         <img src={m.preview} alt="Upload preview" className="w-full h-24 object-cover" />
                       ) : (
@@ -557,24 +557,24 @@ export default function ReportCrisisPage() {
 
             {/* Contact Phone */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-                Contact Phone <span className="text-xs text-slate-400 font-normal">(For coordinator follow-up)</span>
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
+                Contact Phone <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">(For coordinator follow-up)</span>
               </label>
               <input
                 type="tel"
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="+977-98XXXXXXXX"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             {/* Step 1 Actions */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
               <button
                 type="button"
                 onClick={saveDraftLocally}
-                className="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+                className="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition"
               >
                 <Save className="w-4 h-4" />
                 <span>Save Draft</span>
@@ -583,7 +583,7 @@ export default function ReportCrisisPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition"
               >
                 <span>Continue to Location</span>
                 <ArrowRight className="w-4 h-4" />
@@ -594,19 +594,19 @@ export default function ReportCrisisPage() {
 
         {/* STEP 2: Location */}
         {step === 2 && (
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">Step 2: Emergency Location</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Step 2: Emergency Location</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Pinpoint the location on the map or describe nearest landmarks. GPS is optional.
               </p>
             </div>
 
             {/* GPS Pinpoint Button */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-brand-50/60 border border-brand-200 rounded-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-brand-50/60 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-xl">
               <div>
-                <p className="text-xs font-bold text-brand-900">Current Device Coordinates</p>
-                <p className="text-[11px] text-brand-700">
+                <p className="text-xs font-bold text-brand-900 dark:text-brand-200">Current Device Coordinates</p>
+                <p className="text-[11px] text-brand-700 dark:text-brand-300">
                   Latitude: {position[0].toFixed(5)}, Longitude: {position[1].toFixed(5)}
                 </p>
               </div>
@@ -614,7 +614,7 @@ export default function ReportCrisisPage() {
                 type="button"
                 onClick={handleUseMyLocation}
                 disabled={locating}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition shadow-sm disabled:opacity-70"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl transition shadow-sm disabled:opacity-70"
               >
                 <Navigation className="w-4 h-4" />
                 <span>{locating ? "Locating..." : "Use My GPS Location"}</span>
@@ -623,38 +623,38 @@ export default function ReportCrisisPage() {
 
             {/* Leaflet Map Picker */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-2">
                 Click or Drag Pin on Map
               </label>
               <MapPicker position={position} setPosition={setPosition} height="340px" />
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                 OpenStreetMap tile layer. You can drag the red pin directly to the affected neighborhood.
               </p>
             </div>
 
             {/* Address / Landmark text */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-                Location Address & Landmarks <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
+                Location Address & Landmarks <span className="text-red-500 dark:text-red-400">*</span>
               </label>
               <input
                 type="text"
                 value={locationText}
                 onChange={(e) => setLocationText(e.target.value)}
                 placeholder="e.g. Ward 4 near Prakashpur Secondary School, next to Koshi river embankment"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
             {/* District dropdown */}
             <div>
-              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1.5">
-                District <span className="text-red-500">*</span>
+              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
+                District <span className="text-red-500 dark:text-red-400">*</span>
               </label>
               <select
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               >
                 {DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -665,11 +665,11 @@ export default function ReportCrisisPage() {
             </div>
 
             {/* Step 2 Actions */}
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={handleBack}
-                className="inline-flex items-center space-x-1.5 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Details</span>
@@ -678,7 +678,7 @@ export default function ReportCrisisPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 min-h-[44px] bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 min-h-[44px] bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition"
               >
                 <span>Review & Submit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -689,58 +689,58 @@ export default function ReportCrisisPage() {
 
         {/* STEP 3: Review & Submit */}
         {step === 3 && (
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div>
-              <h3 className="text-lg font-bold text-slate-900">Step 3: Review Your Report</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Step 3: Review Your Report</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Verify all details before submitting to the coordination team.
               </p>
             </div>
 
             {/* Summary Review Card */}
-            <div className="p-5 bg-slate-50 rounded-2xl border border-slate-200 space-y-4 text-xs">
-              <div className="border-b border-slate-200 pb-3">
-                <span className="text-slate-400 uppercase tracking-wider text-[10px] font-bold">
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4 text-xs">
+              <div className="border-b border-slate-200 dark:border-slate-700 pb-3">
+                <span className="text-slate-400 dark:text-slate-500 uppercase tracking-wider text-[10px] font-bold">
                   Description
                 </span>
-                <p className="text-sm font-semibold text-slate-900 mt-1">{description}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1">{description}</p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 pb-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-slate-200 dark:border-slate-700 pb-3">
                 <div>
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">Crisis Type</span>
-                  <p className="font-semibold text-slate-800 capitalize mt-0.5">
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">Crisis Type</span>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 capitalize mt-0.5">
                     {crisisType || "Auto-detect with AI"}
                   </p>
                 </div>
                 <div>
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">People Affected</span>
-                  <p className="font-semibold text-slate-800 mt-0.5">{peopleAffected || "Unspecified"}</p>
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">People Affected</span>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{peopleAffected || "Unspecified"}</p>
                 </div>
                 <div>
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">District</span>
-                  <p className="font-semibold text-slate-800 mt-0.5">{district}</p>
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">District</span>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{district}</p>
                 </div>
                 <div>
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">Contact Phone</span>
-                  <p className="font-semibold text-slate-800 mt-0.5">{contactPhone || "None"}</p>
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">Contact Phone</span>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{contactPhone || "None"}</p>
                 </div>
               </div>
 
-              <div className="border-b border-slate-200 pb-3">
-                <span className="text-slate-400 uppercase text-[10px] font-bold">Location & Landmarks</span>
-                <p className="font-semibold text-slate-800 mt-0.5">{locationText}</p>
-                <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+              <div className="border-b border-slate-200 dark:border-slate-700 pb-3">
+                <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">Location & Landmarks</span>
+                <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{locationText}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                   Coordinates: {position[0].toFixed(5)}, {position[1].toFixed(5)}
                 </p>
               </div>
 
               {immediateNeeds.length > 0 && (
-                <div className="border-b border-slate-200 pb-3">
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">Immediate Needs</span>
+                <div className="border-b border-slate-200 dark:border-slate-700 pb-3">
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">Immediate Needs</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {immediateNeeds.map((n) => (
-                      <span key={n} className="px-2 py-0.5 bg-brand-100 text-brand-800 font-semibold rounded text-[11px] capitalize">
+                      <span key={n} className="px-2 py-0.5 bg-brand-100 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300 font-semibold rounded text-[11px] capitalize">
                         {n}
                       </span>
                     ))}
@@ -749,11 +749,11 @@ export default function ReportCrisisPage() {
               )}
 
               {vulnerableGroups.length > 0 && (
-                <div className="border-b border-slate-200 pb-3">
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">Vulnerable Groups</span>
+                <div className="border-b border-slate-200 dark:border-slate-700 pb-3">
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">Vulnerable Groups</span>
                   <div className="flex flex-wrap gap-1.5 mt-1">
                     {vulnerableGroups.map((v) => (
-                      <span key={v} className="px-2 py-0.5 bg-amber-100 text-amber-800 font-semibold rounded text-[11px] capitalize">
+                      <span key={v} className="px-2 py-0.5 bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-semibold rounded text-[11px] capitalize">
                         {v}
                       </span>
                     ))}
@@ -763,38 +763,38 @@ export default function ReportCrisisPage() {
 
               {mediaFiles.length > 0 && (
                 <div>
-                  <span className="text-slate-400 uppercase text-[10px] font-bold">Attached Evidence</span>
-                  <p className="font-semibold text-slate-800 mt-0.5">{mediaFiles.length} file(s) attached</p>
+                  <span className="text-slate-400 dark:text-slate-500 uppercase text-[10px] font-bold">Attached Evidence</span>
+                  <p className="font-semibold text-slate-800 dark:text-slate-200 mt-0.5">{mediaFiles.length} file(s) attached</p>
                 </div>
               )}
             </div>
 
             {/* Upload progress message */}
             {uploadProgress && (
-              <div className="p-3 bg-brand-50 border border-brand-200 rounded-xl text-xs text-brand-800 flex items-center space-x-2">
-                <div className="w-3.5 h-3.5 border-2 border-brand-600 border-t-transparent rounded-full animate-spin flex-shrink-0" />
+              <div className="p-3 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-xl text-xs text-brand-800 dark:text-brand-300 flex items-center space-x-2">
+                <div className="w-3.5 h-3.5 border-2 border-brand-600 dark:border-brand-400 border-t-transparent rounded-full animate-spin flex-shrink-0" />
                 <span>{uploadProgress}</span>
               </div>
             )}
 
             {/* Offline note */}
-            <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-start space-x-3 text-xs text-slate-600">
-              <Info className="w-4 h-4 text-brand-600 flex-shrink-0 mt-0.5" />
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-start space-x-3 text-xs text-slate-600 dark:text-slate-300">
+              <Info className="w-4 h-4 text-brand-600 dark:text-brand-400 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-slate-800">Automatic Sync & Offline Resilience</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="font-semibold text-slate-800 dark:text-slate-200">Automatic Sync & Offline Resilience</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                   Offline? Your report is saved locally on your device and submitted automatically when internet connectivity resumes.
                 </p>
               </div>
             </div>
 
             {/* Step 3 Actions */}
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="button"
                 onClick={handleBack}
                 disabled={submitting}
-                className="inline-flex items-center space-x-1.5 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 min-h-[44px] text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Location</span>
