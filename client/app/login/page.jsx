@@ -105,15 +105,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-slate-50 dark:bg-slate-950">
       {/* Top Banner: Emergency notice */}
-      <div className="lg:hidden bg-amber-500 text-slate-900 px-4 py-2 text-xs font-semibold text-center flex items-center justify-center space-x-1">
+      <div className="lg:hidden bg-amber-500 text-slate-950 px-4 py-2 text-xs font-semibold text-center flex items-center justify-center space-x-1">
         <PhoneCall className="w-3.5 h-3.5" />
         <span>In emergency call 100 / 101 / 102 first</span>
       </div>
 
       {/* Left Brand Panel */}
-      <div className="lg:w-5/12 bg-slate-900 text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+      <div className="lg:w-5/12 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -121,7 +121,7 @@ export default function LoginPage() {
           {/* Logo & Lang Switcher */}
           <div className="flex items-center justify-between mb-12">
             <Link href="/" className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-brand-400 flex items-center justify-center font-black text-white text-xl shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center font-black text-white text-xl shadow-md">
                 S
               </div>
               <div>
@@ -255,19 +255,19 @@ export default function LoginPage() {
 
       {/* Right Login Form */}
       <div className="lg:w-7/12 flex items-center justify-center p-6 sm:p-12 lg:p-16">
-        <div className="max-w-md w-full bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-200">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
               {t("auth.login_title")}
             </h2>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
               {t("auth.login_subtitle")}
             </p>
           </div>
 
           {serverError && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start space-x-3 text-sm text-red-700">
-              <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-500" />
+            <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded-xl flex items-start space-x-3 text-sm text-red-700 dark:text-red-300">
+              <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-500 dark:text-red-400" />
               <span>{serverError}</span>
             </div>
           )}
@@ -275,7 +275,7 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email Field */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
                 {t("auth.email")}
               </label>
               <input
@@ -283,24 +283,24 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className={`w-full px-4 py-2.5 bg-slate-50 border rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition ${
-                  errors.email ? "border-red-500" : "border-slate-200"
+                className={`w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition ${
+                  errors.email ? "border-red-500 dark:border-red-600" : "border-slate-200 dark:border-slate-700"
                 }`}
               />
               {errors.email && (
-                <p className="text-xs text-red-600 mt-1">{errors.email}</p>
+                <p className="text-xs text-red-600 dark:text-red-400 mt-1">{errors.email}</p>
               )}
             </div>
 
             {/* Password Field */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                   {t("auth.password")}
                 </label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-semibold text-brand-600 hover:text-brand-700 transition"
+                  className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition"
                 >
                   {t("auth.forgot_password")}
                 </Link>
@@ -311,21 +311,21 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className={`w-full px-4 py-2.5 pr-10 bg-slate-50 border rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition ${
-                    errors.password ? "border-red-500" : "border-slate-200"
+                  className={`w-full px-4 py-2.5 pr-10 bg-slate-50 dark:bg-slate-800 border rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition ${
+                    errors.password ? "border-red-500 dark:border-red-600" : "border-slate-200 dark:border-slate-700"
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 focus:outline-none"
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {errors.password && (
-                <p className="text-xs text-red-600 mt-1">{errors.password}</p>
+                <p className="text-xs text-red-600 dark:text-red-400 mt-1">{errors.password}</p>
               )}
             </div>
 
@@ -336,9 +336,9 @@ export default function LoginPage() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 text-brand-600 border-slate-300 rounded focus:ring-brand-500"
+                className="w-4 h-4 text-brand-600 border-slate-300 dark:border-slate-700 rounded focus:ring-brand-500"
               />
-              <label htmlFor="remember_me" className="ml-2 text-xs font-medium text-slate-600">
+              <label htmlFor="remember_me" className="ml-2 text-xs font-medium text-slate-600 dark:text-slate-400">
                 {t("auth.remember_me")}
               </label>
             </div>
@@ -347,7 +347,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center space-x-2 disabled:opacity-70"
+              className="w-full py-3 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 active:bg-brand-800 text-white font-semibold text-sm rounded-xl shadow-sm transition flex items-center justify-center space-x-2 disabled:opacity-70"
             >
               {loading ? (
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -362,18 +362,18 @@ export default function LoginPage() {
             {/* OAuth Row (Live Google / Gmail Sign-In) */}
             <div className="pt-2">
               <div className="relative flex py-2 items-center">
-                <div className="flex-grow border-t border-slate-200"></div>
-                <span className="flex-shrink mx-4 text-xs font-medium text-slate-400 uppercase">
+                <div className="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+                <span className="flex-shrink mx-4 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase">
                   Or continue with
                 </span>
-                <div className="flex-grow border-t border-slate-200"></div>
+                <div className="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
               </div>
 
               <div className="mt-2">
                 <button
                   type="button"
                   onClick={handleOpenGoogle}
-                  className="w-full py-2.5 px-4 border border-slate-200 hover:border-slate-300 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 shadow-xs transition flex items-center justify-center space-x-2"
+                  className="w-full py-2.5 px-4 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-xs transition flex items-center justify-center space-x-2"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24">
                     <path
@@ -402,10 +402,10 @@ export default function LoginPage() {
           {/* Google Sign-in Modal */}
           {showGoogleModal && (
             <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center space-x-2">
-                    <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                       <svg className="w-4 h-4" viewBox="0 0 24 24">
                         <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z" />
                         <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z" />
@@ -413,30 +413,30 @@ export default function LoginPage() {
                         <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z" />
                       </svg>
                     </div>
-                    <h3 className="text-sm font-bold text-slate-900">Sign in with Google</h3>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">Sign in with Google</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowGoogleModal(false)}
-                    className="text-slate-400 hover:text-slate-600 p-1"
+                    className="text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 p-1"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <p className="text-xs text-slate-500 mb-4">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                   Enter your Gmail address to sign in or instantly register as a Citizen responder.
                 </p>
 
                 {googleError && (
-                  <div className="mb-3 p-2.5 bg-red-50 border border-red-200 rounded-lg text-xs text-red-600">
+                  <div className="mb-3 p-2.5 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded-lg text-xs text-red-700 dark:text-red-300">
                     {googleError}
                   </div>
                 )}
 
                 <form onSubmit={handleGoogleSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                       Gmail Address
                     </label>
                     <input
@@ -445,12 +445,12 @@ export default function LoginPage() {
                       value={googleEmail}
                       onChange={(e) => setGoogleEmail(e.target.value)}
                       placeholder="e.g. yourname@gmail.com"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1">
                       Full Name (Optional)
                     </label>
                     <input
@@ -458,7 +458,7 @@ export default function LoginPage() {
                       value={googleName}
                       onChange={(e) => setGoogleName(e.target.value)}
                       placeholder="e.g. Anamika Limbu"
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900"
                     />
                   </div>
 
@@ -466,14 +466,14 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => setShowGoogleModal(false)}
-                      className="w-1/2 py-2 border border-slate-200 text-slate-600 rounded-xl text-xs font-semibold hover:bg-slate-50 transition"
+                      className="w-1/2 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={googleLoading}
-                      className="w-1/2 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 disabled:opacity-70"
+                      className="w-1/2 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 disabled:opacity-70"
                     >
                       {googleLoading ? (
                         <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -488,12 +488,12 @@ export default function LoginPage() {
           )}
 
           {/* Register Link */}
-          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
-            <p className="text-xs text-slate-600">
+          <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {t("auth.need_account")}{" "}
               <Link
                 href="/register"
-                className="font-bold text-brand-600 hover:text-brand-700 transition"
+                className="font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition"
               >
                 {t("auth.register_btn")}
               </Link>
