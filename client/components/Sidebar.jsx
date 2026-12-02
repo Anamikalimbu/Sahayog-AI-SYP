@@ -93,7 +93,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed md:sticky md:self-start top-0 left-0 z-40 h-screen w-64 shrink-0 bg-slate-900 text-slate-100 flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 ${
+        className={`fixed md:sticky md:self-start top-0 left-0 z-40 h-screen w-64 shrink-0 bg-slate-900 dark:bg-slate-950 dark:border-r dark:border-slate-800 text-slate-100 flex flex-col justify-between transition-transform duration-200 ease-in-out md:translate-x-0 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -101,7 +101,7 @@ export default function Sidebar({ isOpen, onClose }) {
           {/* Logo / Header */}
           <div className="h-16 flex items-center px-6 border-b border-slate-800">
             <Link href="/" className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center font-black text-white text-lg shadow-sm">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center font-black text-white text-lg shadow-sm">
                 S
               </div>
               <div>
