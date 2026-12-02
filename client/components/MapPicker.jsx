@@ -87,7 +87,7 @@ export default function MapPicker({ position, setPosition, height = "320px" }) {
     return (
       <div
         style={{ height }}
-        className="w-full bg-slate-100 rounded-xl flex items-center justify-center border border-slate-200 text-slate-400 text-xs"
+        className="w-full bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs"
       >
         Initializing OpenStreetMap...
       </div>
@@ -97,7 +97,7 @@ export default function MapPicker({ position, setPosition, height = "320px" }) {
   const defaultCenter = position || [26.8378, 87.1592]; // Sunsari, Nepal
 
   return (
-    <div style={{ height }} className="w-full rounded-xl overflow-hidden border border-slate-200 relative z-0">
+    <div style={{ height }} className="w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 relative z-0">
       <MapContainer
         center={defaultCenter}
         zoom={13}
