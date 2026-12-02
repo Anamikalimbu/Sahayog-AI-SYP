@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Flame, AlertTriangle, Clock, CheckCircle2, Info } from "lucide-react";
+import { Flame, AlertTriangle, Clock, CheckCircle2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export function Badge({
@@ -17,15 +17,22 @@ export function Badge({
     success:
       "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800",
     warning:
-      "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800",
-    destructive:
-      "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/70 dark:text-red-300 dark:border-red-800",
+      "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800",
     danger:
       "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/70 dark:text-red-300 dark:border-red-800",
+    info:
+      "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/70 dark:text-sky-300 dark:border-sky-800",
     neutral:
       "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
-    outline:
-      "bg-transparent text-slate-700 border-slate-300 dark:text-slate-300 dark:border-slate-700",
+    // Severity variants (incident severity/priority only)
+    critical:
+      "bg-red-50 text-red-700 border-red-300 dark:bg-red-950/80 dark:text-red-300 dark:border-red-800",
+    high:
+      "bg-orange-50 text-orange-700 border-orange-300 dark:bg-orange-950/80 dark:text-orange-300 dark:border-orange-800",
+    medium:
+      "bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800",
+    low:
+      "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800",
   };
 
   const sizes = {
@@ -82,8 +89,8 @@ export function PriorityBadge({
       labelNe: "मध्यम प्राथमिकता",
       icon: Clock,
       classes:
-        "bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800",
-      iconClasses: "text-amber-600 dark:text-amber-400",
+        "bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800",
+      iconClasses: "text-amber-700 dark:text-amber-400",
     },
     low: {
       labelEn: "Low Priority",

@@ -20,8 +20,8 @@ export default function TryTheDemo() {
       btnText: t("demo.btn_citizen"),
       route: "/citizen",
       icon: User,
-      color: "bg-blue-50 text-blue-700 border-blue-200 hover:border-blue-400",
-      btnColor: "bg-blue-600 hover:bg-blue-700 text-white",
+      color: "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800 hover:border-sky-400",
+      btnColor: "bg-sky-600 hover:bg-sky-700 dark:hover:bg-sky-500 text-white",
     },
     {
       id: "volunteer",
@@ -30,8 +30,8 @@ export default function TryTheDemo() {
       btnText: t("demo.btn_volunteer"),
       route: "/volunteer",
       icon: ShieldAlert,
-      color: "bg-emerald-50 text-emerald-700 border-emerald-200 hover:border-emerald-400",
-      btnColor: "bg-emerald-600 hover:bg-emerald-700 text-white",
+      color: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 hover:border-emerald-400",
+      btnColor: "bg-emerald-600 hover:bg-emerald-700 dark:hover:bg-emerald-500 text-white",
     },
     {
       id: "coordinator",
@@ -40,8 +40,8 @@ export default function TryTheDemo() {
       btnText: t("demo.btn_coordinator"),
       route: "/coordinator",
       icon: Activity,
-      color: "bg-amber-50 text-amber-700 border-amber-200 hover:border-amber-400",
-      btnColor: "bg-amber-600 hover:bg-amber-700 text-white",
+      color: "bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800 hover:border-amber-400",
+      btnColor: "bg-amber-600 hover:bg-amber-700 dark:hover:bg-amber-500 text-white",
     },
     {
       id: "admin",
@@ -50,8 +50,8 @@ export default function TryTheDemo() {
       btnText: t("demo.btn_admin"),
       route: "/admin",
       icon: Sliders,
-      color: "bg-purple-50 text-purple-700 border-purple-200 hover:border-purple-400",
-      btnColor: "bg-purple-600 hover:bg-purple-700 text-white",
+      color: "bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-800 hover:border-brand-400",
+      btnColor: "bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white",
     },
   ];
 
@@ -88,23 +88,23 @@ export default function TryTheDemo() {
   };
 
   return (
-    <section id="demo" className="py-12 bg-gradient-to-b from-slate-50 to-white border-y border-slate-200">
+    <section id="demo" className="py-12 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900 border-y border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{t("demo.try_demo_title")}</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
             {t("demo.try_demo_title")}
           </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
+          <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
             {t("demo.try_demo_subtitle")}
           </p>
         </div>
 
         {error && (
-          <div className="max-w-md mx-auto mb-6 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl text-center">
+          <div className="max-w-md mx-auto mb-6 p-3 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs rounded-xl text-center">
             {error}
           </div>
         )}
@@ -117,19 +117,19 @@ export default function TryTheDemo() {
             return (
               <div
                 key={r.id}
-                className="flex flex-col justify-between p-5 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 shadow-sm hover:shadow-md transition duration-200"
+                className="flex flex-col justify-between p-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm hover:shadow-md transition duration-200"
               >
                 <div className="space-y-3">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center border ${r.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">{r.title}</h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{r.desc}</p>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{r.title}</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{r.desc}</p>
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-100">
+                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
                   <button
                     onClick={() => handleDemoLogin(r)}
                     disabled={loadingRole !== null}
