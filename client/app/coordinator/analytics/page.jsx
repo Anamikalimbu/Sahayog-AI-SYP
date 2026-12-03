@@ -373,7 +373,7 @@ export default function CoordinatorAnalyticsPage() {
                       </div>
                       <div className="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full overflow-hidden">
                         <div
-                          className="bg-emerald-500 h-full rounded-full"
+                          className="bg-gradient-brand h-full rounded-full"
                           style={{ width: `${stat.accuracy_percent}%` }}
                         />
                       </div>
@@ -476,7 +476,7 @@ export default function CoordinatorAnalyticsPage() {
             </div>
 
             {/* Operational Velocity & Latency */}
-            <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white p-5 rounded-2xl shadow-sm space-y-3 border border-slate-800">
+            <div className="bg-gradient-hero text-white p-5 rounded-2xl shadow-sm space-y-3 border border-slate-800">
               <div className="flex items-center space-x-2 border-b border-slate-800 pb-3">
                 <Clock className="w-4 h-4 text-brand-400" />
                 <h3 className="font-bold text-sm text-white">
@@ -534,7 +534,7 @@ export default function CoordinatorAnalyticsPage() {
                       </div>
                       <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className="bg-brand-600 dark:bg-brand-500 h-full rounded-full"
+                          className="bg-gradient-brand h-full rounded-full"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -572,7 +572,7 @@ export default function CoordinatorAnalyticsPage() {
                       <div className="w-full bg-slate-200 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${
-                            isHighBurnout ? "bg-red-500" : "bg-brand-500"
+                            isHighBurnout ? "bg-gradient-danger" : "bg-gradient-brand"
                           }`}
                           style={{ width: `${util}%` }}
                         />
