@@ -213,9 +213,9 @@ export default function ChatPage() {
     >
       <div className="max-w-4xl mx-auto space-y-4">
         {/* Header Hero Banner */}
-        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white p-6 rounded-3xl shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-gradient-hero text-white p-6 rounded-3xl shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center shadow-inner shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-brand flex items-center justify-center shadow-inner shrink-0">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -274,7 +274,7 @@ export default function ChatPage() {
                     className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm ${
                       isUser
                         ? "bg-brand-600 text-white"
-                        : "bg-gradient-to-br from-brand-600 to-brand-500 text-white shadow-xs"
+                        : "bg-gradient-brand text-white shadow-xs"
                     }`}
                   >
                     {isUser ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
@@ -341,7 +341,7 @@ export default function ChatPage() {
 
             {loading && (
               <div className="flex items-start space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-brand text-white flex items-center justify-center shrink-0">
                   <Bot className="w-5 h-5" />
                 </div>
                 <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-none shadow-xs flex items-center space-x-2.5 text-slate-500 dark:text-slate-400">
@@ -394,7 +394,7 @@ export default function ChatPage() {
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 disabled:opacity-40 text-white font-bold text-sm flex items-center space-x-1.5 shadow-sm transition shrink-0"
+                className="px-5 py-3 rounded-2xl bg-gradient-brand hover:bg-gradient-brand-strong disabled:opacity-40 text-white font-bold text-sm flex items-center space-x-1.5 shadow-sm transition shrink-0"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
