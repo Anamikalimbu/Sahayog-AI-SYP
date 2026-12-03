@@ -56,6 +56,15 @@ module.exports = {
           info: "#0284c7",     // Sky for information
         },
       },
+      backgroundImage: {
+        "gradient-brand": "var(--gradient-brand)",
+        "gradient-brand-strong": "var(--gradient-brand-strong)",
+        "gradient-hero": "var(--gradient-hero)",
+        "gradient-surface": "var(--gradient-surface)",
+        "gradient-soft": "var(--gradient-soft)",
+        "gradient-danger": "var(--gradient-danger)",
+        "gradient-success": "var(--gradient-success)",
+      },
     },
   },
   plugins: [],
