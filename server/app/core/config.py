@@ -78,6 +78,15 @@ class Settings(BaseSettings):
             )
         return v
 
+    # Automatic hazard alert ingestion (disabled by default; drafts require admin approval)
+    ALERT_INGEST_ENABLED: bool = False
+    ALERT_INGEST_INTERVAL_MINUTES: int = 15
+    ALERT_INGEST_TIMEOUT_SECONDS: float = 10.0
+    ALERT_FLOOD_WARNING_DEFAULT_M: float = 5.0
+    ALERT_FLOOD_DANGER_DEFAULT_M: float = 6.5
+    ALERT_WARNING_RATIO: float = 1.0
+    ALERT_DANGER_RATIO: float = 1.0
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
