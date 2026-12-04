@@ -5,6 +5,7 @@ import AppLayout from "@/components/AppLayout";
 import { useI18n } from "@/lib/i18n";
 import api from "@/lib/api";
 import { FALLBACK_ALERTS } from "@/lib/fallbackData";
+import AlertMetaBadges from "@/components/alerts/AlertMetaBadges";
 import {
   Bell,
   AlertTriangle,
@@ -62,9 +63,11 @@ export default function CitizenAlertsPage() {
   }, []);
 
   const filteredAlerts = alerts.filter((item) => {
+    const bodyText = item.body || item.message || "";
+    const levelText = item.level || item.severity || "";
     const matchesSearch =
       (item.title && item.title.toLowerCase().includes(search.toLowerCase())) ||
-      (item.message && item.message.toLowerCase().includes(search.toLowerCase())) ||
+      bodyText.toLowerCase().includes(search.toLowerCase()) ||
       (item.district && item.district.toLowerCase().includes(search.toLowerCase()));
 
     const matchesDistrict =
@@ -73,7 +76,7 @@ export default function CitizenAlertsPage() {
 
     const matchesSeverity =
       selectedSeverity === "All" ||
-      (item.severity && item.severity.toLowerCase() === selectedSeverity.toLowerCase());
+      levelText.toLowerCase() === selectedSeverity.toLowerCase();
 
     return matchesSearch && matchesDistrict && matchesSeverity;
   });
@@ -212,7 +215,7 @@ export default function CitizenAlertsPage() {
                             ? "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300"
                             : isWarn
                             ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
-                            : "bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300"
+                            : "bg-brand-100 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300"
                         }`}
                       >
                         <AlertTriangle className="w-3 h-3" />
@@ -234,20 +237,20 @@ export default function CitizenAlertsPage() {
 
                     {/* Body message */}
                     <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {locale === "ne" ? alert.message_ne || alert.message : alert.message}
+                      {locale === "ne"
+                        ? alert.body_ne || alert.message_ne || alert.body || alert.message
+                        : alert.body || alert.message}
                     </p>
                   </div>
 
                   {/* Footer metadata */}
-                  <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500">
+                  <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 dark:text-slate-500">
                     <span className="flex items-center space-x-1">
                       <Calendar className="w-3 h-3" />
                       <span>{alert.created_at ? new Date(alert.created_at).toLocaleDateString() : "Active Bulletin"}</span>
                     </span>
 
-                    <span className="text-[10px] font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
-                      NDRRMA Verified
-                    </span>
+                    <AlertMetaBadges alert={alert} />
                   </div>
                 </div>
               );
