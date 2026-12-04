@@ -155,7 +155,7 @@ function DonateInner() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-surface text-slate-900 dark:text-slate-100 py-10 px-4 sm:px-6 lg:px-8">
       {/* Hidden eSewa auto-post form */}
       {esewaFormData && (
         <form
@@ -492,7 +492,7 @@ function DonateInner() {
             <button
               type="submit"
               disabled={loading || !amountRupees}
-              className="py-3.5 px-8 rounded-xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-black text-sm shadow-md shadow-brand-600/20 transition transform active:scale-95 disabled:opacity-50 flex items-center justify-center space-x-2"
+              className="py-3.5 px-8 rounded-xl bg-gradient-brand hover:bg-gradient-brand-strong text-white font-black text-sm shadow-md shadow-brand-600/20 transition transform active:scale-95 disabled:opacity-50 flex items-center justify-center space-x-2"
             >
               <span>{loading ? "Initializing Gateway..." : `Proceed to Pay ${formatRupees(amountRupees)}`}</span>
               <ArrowRight className="w-4 h-4" />

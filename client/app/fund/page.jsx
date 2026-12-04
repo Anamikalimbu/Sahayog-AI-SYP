@@ -102,7 +102,7 @@ export default function PublicFundPortalPage() {
   }, [selectedCampaign, ledgerPage]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-20">
+    <div className="min-h-screen bg-gradient-surface text-slate-900 dark:text-slate-100 pb-20">
       {/* Top Banner: Transparency & Prototype notice */}
       {summary?.demo_mode && (
         <div className="bg-amber-500/10 border-b border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-300 px-4 py-2 text-xs font-semibold flex items-center justify-center space-x-2">
@@ -116,7 +116,7 @@ export default function PublicFundPortalPage() {
       )}
 
       {/* Hero Header */}
-      <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
+      <div className="bg-gradient-hero text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
@@ -149,7 +149,7 @@ export default function PublicFundPortalPage() {
 
               <Link
                 href="/donate"
-                className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-black text-sm shadow-lg shadow-brand-600/30 transition transform active:scale-95"
+                className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-gradient-brand hover:bg-gradient-brand-strong text-white font-black text-sm shadow-lg shadow-brand-600/30 transition transform active:scale-95"
               >
                 <HeartHandshake className="w-4 h-4" />
                 <span>{locale === "ne" ? "राहत सहयोग गर्नुहोस्" : "Donate Now"}</span>
@@ -216,7 +216,7 @@ export default function PublicFundPortalPage() {
               </div>
               <div className="mt-3 w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
                 <div
-                  className="bg-brand-500 h-full rounded-full transition-all duration-500"
+                  className="bg-gradient-brand h-full rounded-full transition-all duration-500"
                   style={{ width: `${Math.min(100, summary?.progress_pct || 0)}%` }}
                 />
               </div>
@@ -452,7 +452,7 @@ export default function PublicFundPortalPage() {
                   </div>
                   <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
                     <div
-                      className="bg-brand-600 h-full rounded-full"
+                      className="bg-gradient-brand h-full rounded-full"
                       style={{ width: `${Math.min(100, camp.progress_pct || 0)}%` }}
                     />
                   </div>
