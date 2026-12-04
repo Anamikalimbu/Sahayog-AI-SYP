@@ -299,7 +299,7 @@ export default function CoordinatorTasksPage() {
         {/* Top Header Card */}
         <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center font-bold shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
               <CheckSquare className="w-6 h-6" />
             </div>
             <div>
@@ -355,7 +355,7 @@ export default function CoordinatorTasksPage() {
         )}
 
         {/* AI Task Urgency Banner */}
-        <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+        <div className="bg-gradient-hero rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
