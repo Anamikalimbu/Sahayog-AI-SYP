@@ -22,7 +22,7 @@ export const Button = forwardRef(function Button(
 
   const variants = {
     brand:
-      "bg-brand-600 hover:bg-brand-700 text-white shadow-sm active:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500",
+      "bg-gradient-brand hover:bg-gradient-brand-strong active:bg-gradient-brand-strong text-white shadow-sm",
     secondary:
       "bg-slate-100 hover:bg-slate-200 text-slate-800 active:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-100",
     danger:
