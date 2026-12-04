@@ -1,0 +1,58 @@
+[
+  {
+    "external_id": "dhm-mock-koshi-chatara-20261204-01",
+    "station_id": "DHM-ST-101",
+    "river_name": "Saptakoshi River (Chatara)",
+    "river_name_ne": "सप्तकोशी नदी (चतरा)",
+    "district": "Sunsari",
+    "district_ne": "सुनसरी",
+    "water_level": 7.85,
+    "warning_level": 6.0,
+    "danger_level": 7.0,
+    "unit": "m",
+    "trend": "rising",
+    "timestamp": "2026-12-04T13:30:00Z"
+  },
+  {
+    "external_id": "dhm-mock-narayani-devghat-20261204-01",
+    "station_id": "DHM-ST-204",
+    "river_name": "Narayani River (Devghat)",
+    "river_name_ne": "नारायणी नदी (देवघाट)",
+    "district": "Chitwan",
+    "district_ne": "चितवन",
+    "water_level": 7.65,
+    "warning_level": 7.3,
+    "danger_level": 8.0,
+    "unit": "m",
+    "trend": "steady",
+    "timestamp": "2026-12-04T13:45:00Z"
+  },
+  {
+    "external_id": "dhm-mock-karnali-chisapani-20261204-01",
+    "station_id": "DHM-ST-309",
+    "river_name": "Karnali River (Chisapani)",
+    "river_name_ne": "कर्णाली नदी (चिसापानी)",
+    "district": "Kailali",
+    "district_ne": "कैलाली",
+    "water_level": 11.4,
+    "warning_level": 10.0,
+    "danger_level": 10.8,
+    "unit": "m",
+    "trend": "rising",
+    "timestamp": "2026-12-04T13:50:00Z"
+  },
+  {
+    "external_id": "dhm-mock-bagmati-khokana-20261204-01",
+    "station_id": "DHM-ST-402",
+    "river_name": "Bagmati River (Khokana)",
+    "river_name_ne": "बागमती नदी (खोकना)",
+    "district": "Lalitpur",
+    "district_ne": "ललितपुर",
+    "water_level": 3.1,
+    "warning_level": 4.0,
+    "danger_level": 5.0,
+    "unit": "m",
+    "trend": "falling",
+    "timestamp": "2026-12-04T13:55:00Z"
+  }
+]

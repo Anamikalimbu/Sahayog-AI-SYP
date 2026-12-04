@@ -1,6 +1,7 @@
 import uuid
-from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from datetime import datetime, timezone
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -8,6 +9,7 @@ from app.core.deps import get_db
 from app.core.rbac import require_admin
 from app.core.config import settings
 from app.models.user import User
+from app.models.public import Alert
 from app.models.settings import SystemSetting, get_or_create_system_settings
 from app.models.resource import ResourceType
 from app.schemas.admin import (
@@ -17,6 +19,13 @@ from app.schemas.admin import (
     ResourceTypeUpdate,
     ResourceTypeOut,
 )
+from app.schemas.public import (
+    AdminAlertOut,
+    AdminAlertApproveIn,
+    AdminAlertRejectIn,
+    AlertIngestSummaryOut,
+)
+from app.services.alert_ingest import MockFloodSource, ingest_hazard_alerts
 from app.services.audit import log_audit_event
 
 router = APIRouter(prefix="/admin", tags=["Admin"])
@@ -240,3 +249,159 @@ async def reset_demo_data(
     await db.commit()
 
     return {"message": "Demo data successfully re-seeded and restored."}
+
+
+@router.get("/alerts", response_model=List[AdminAlertOut])
+async def list_admin_alerts(
+    alert_status: Optional[str] = Query(
+        None,
+        alias="status",
+        pattern="^(draft|published|rejected)$",
+        description="Filter alerts by moderation status",
+    ),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_admin),
+):
+    """List alerts across draft, published, and rejected states for moderation (Admin only)."""
+    stmt = select(Alert)
+    if alert_status:
+        stmt = stmt.where(Alert.status == alert_status)
+    stmt = stmt.order_by(Alert.created_at.desc())
+    res = await db.execute(stmt)
+    return res.scalars().all()
+
+
+@router.post("/alerts/ingest", response_model=AlertIngestSummaryOut)
+async def trigger_mock_alert_ingest(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_admin),
+):
+    """Run hazard feed ingestion against MockFloodSource to generate draft alerts (Admin only)."""
+    summary = await ingest_hazard_alerts(
+        db=db,
+        sources=[MockFloodSource()],
+        cfg=settings,
+        actor_id=current_user.id,
+        notify_admins=True,
+    )
+    await db.commit()
+    return AlertIngestSummaryOut(
+        created_count=summary.created_count,
+        skipped_duplicates=summary.skipped_duplicates,
+        below_threshold=summary.below_threshold,
+        errors=summary.errors,
+        created_ids=summary.created_ids,
+    )
+
+
+@router.post("/alerts/{alert_id}/approve", response_model=AdminAlertOut)
+async def approve_alert(
+    alert_id: uuid.UUID,
+    payload: Optional[AdminAlertApproveIn] = None,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_admin),
+):
+    """Approve a draft alert (with optional EN/NE copy edits) so it publishes publicly (Admin only)."""
+    res = await db.execute(select(Alert).where(Alert.id == alert_id))
+    alert = res.scalar_one_or_none()
+    if not alert:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Alert not found.",
+        )
+
+    before_state = {
+        "status": alert.status,
+        "level": alert.level,
+        "title": alert.title,
+        "title_ne": alert.title_ne,
+        "body": alert.body,
+        "body_ne": alert.body_ne,
+        "district": alert.district,
+    }
+
+    if payload is not None:
+        if payload.title is not None:
+            alert.title = payload.title.strip()
+        if payload.title_ne is not None:
+            alert.title_ne = payload.title_ne.strip()
+        if payload.body is not None:
+            alert.body = payload.body.strip()
+        if payload.body_ne is not None:
+            alert.body_ne = payload.body_ne.strip()
+        if payload.level is not None:
+            alert.level = payload.level
+        if payload.district is not None:
+            alert.district = payload.district.strip() or None
+
+    alert.status = "published"
+    alert.reviewed_by = current_user.id
+    alert.reviewed_at = datetime.now(timezone.utc)
+    alert.reject_reason = None
+
+    await log_audit_event(
+        db=db,
+        action="alert.approve",
+        entity_type="alert",
+        entity_id=str(alert.id),
+        actor_id=current_user.id,
+        before=before_state,
+        after={
+            "status": alert.status,
+            "level": alert.level,
+            "title": alert.title,
+            "title_ne": alert.title_ne,
+            "district": alert.district,
+            "source": alert.source,
+        },
+    )
+    await db.commit()
+    await db.refresh(alert)
+    return alert
+
+
+@router.post("/alerts/{alert_id}/reject", response_model=AdminAlertOut)
+async def reject_alert(
+    alert_id: uuid.UUID,
+    payload: AdminAlertRejectIn,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(require_admin),
+):
+    """Reject a hazard alert draft with a required reason (Admin only)."""
+    reason = payload.reason.strip()
+    if len(reason) < 3:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Rejection reason must be at least 3 characters.",
+        )
+
+    res = await db.execute(select(Alert).where(Alert.id == alert_id))
+    alert = res.scalar_one_or_none()
+    if not alert:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Alert not found.",
+        )
+
+    before_state = {"status": alert.status, "reject_reason": alert.reject_reason}
+    alert.status = "rejected"
+    alert.reject_reason = reason
+    alert.reviewed_by = current_user.id
+    alert.reviewed_at = datetime.now(timezone.utc)
+
+    await log_audit_event(
+        db=db,
+        action="alert.reject",
+        entity_type="alert",
+        entity_id=str(alert.id),
+        actor_id=current_user.id,
+        before=before_state,
+        after={
+            "status": alert.status,
+            "reject_reason": alert.reject_reason,
+            "source": alert.source,
+        },
+    )
+    await db.commit()
+    await db.refresh(alert)
+    return alert

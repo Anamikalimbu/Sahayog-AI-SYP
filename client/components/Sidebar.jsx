@@ -73,6 +73,7 @@ export default function Sidebar({ isOpen, onClose }) {
       { href: "/admin/users", label: "Users", icon: User },
       { href: "/admin/departments", label: t("nav.departments"), icon: Building2 },
       { href: "/admin/reports", label: "Incident Reports", icon: AlertTriangle },
+      { href: "/admin/alerts", label: t("nav.pending_alerts"), icon: Bell },
       { href: "/admin/fund", label: "Fund Admin", icon: Wallet },
       { href: "/admin/settings", label: "System Settings", icon: Settings },
       { href: "/admin/audit", label: t("nav.audit_logs"), icon: FileText },
@@ -101,7 +102,7 @@ export default function Sidebar({ isOpen, onClose }) {
           {/* Logo / Header */}
           <div className="h-16 flex items-center px-6 border-b border-slate-800">
             <Link href="/" className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center font-black text-white text-lg shadow-sm">
+              <div className="w-9 h-9 rounded-xl bg-gradient-brand flex items-center justify-center font-black text-white text-lg shadow-sm">
                 S
               </div>
               <div>

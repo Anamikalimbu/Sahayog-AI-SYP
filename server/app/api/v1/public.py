@@ -4,7 +4,7 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
-from sqlalchemy import select, func, and_
+from sqlalchemy import select, func, and_, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
@@ -165,7 +165,11 @@ async def get_public_alerts(
     """Public emergency alerts list."""
     response.headers["Cache-Control"] = "public, max-age=30"
 
-    stmt = select(Alert)
+    now_utc = datetime.now(timezone.utc)
+    stmt = select(Alert).where(
+        Alert.status == "published",
+        or_(Alert.expires_at.is_(None), Alert.expires_at > now_utc),
+    )
     if district:
         stmt = stmt.where(Alert.district.ilike(f"%{district}%"))
 
@@ -182,6 +186,9 @@ async def get_public_alerts(
             body=a.body,
             body_ne=a.body_ne,
             district=a.district,
+            source=a.source,
+            reviewed_by=a.reviewed_by,
+            reviewed_at=a.reviewed_at,
             created_at=a.created_at,
             expires_at=a.expires_at,
         )

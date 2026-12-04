@@ -193,7 +193,7 @@ export default function NotificationCenter({ roleTitle = "Notifications" }) {
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center font-bold shadow-sm">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
               <Bell className="w-6 h-6" />
             </div>
             <div>

@@ -32,14 +32,14 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-hero flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-brand-500/10 blur-3xl pointer-events-none rounded-full" />
 
       {/* Brand Header */}
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center relative z-10 mb-6">
         <Link href="/" className="inline-flex items-center space-x-3 group">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center font-black text-xl text-white shadow-lg">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-brand flex items-center justify-center font-black text-xl text-white shadow-lg">
             S
           </div>
           <span className="text-2xl font-extrabold text-white tracking-tight">
@@ -131,7 +131,7 @@ export default function ForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
+                className="w-full py-2.5 px-4 bg-gradient-brand hover:bg-gradient-brand-strong text-white text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
               >
                 {loading
                   ? locale === "ne"

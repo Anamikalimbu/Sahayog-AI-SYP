@@ -44,12 +44,11 @@ import { useTheme } from "@/lib/theme";
 
 // Role-specific labels/icons with unified brand header theme colors
 const UNIFIED_HEADER_THEME = {
-  gradientTop: "from-brand-600 to-brand-500",
   badgeClass:
     "bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-800 ring-1 ring-brand-500/20",
   dotClass: "bg-brand-500",
   ringClass: "ring-brand-500",
-  avatarBg: "bg-gradient-to-br from-brand-600 to-brand-500",
+  avatarBg: "bg-gradient-brand",
 };
 
 const ROLE_CONFIG = {
@@ -410,10 +409,6 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
   return (
     <>
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(0,0,0,0.05)] dark:shadow-[0_1px_3px_0_rgba(0,0,0,0.3)] h-16 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 md:px-8">
-        {/* 2px Top Accent Glow Strip anchored inside sticky header */}
-        <div
-          className={`pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${config.gradientTop} transition-all duration-300`}
-        />
 
         {/* ================= LEFT SECTION: Navigation & Clean Single-Line Header ================= */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">

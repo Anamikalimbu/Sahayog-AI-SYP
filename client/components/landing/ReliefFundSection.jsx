@@ -39,7 +39,7 @@ export default function ReliefFundSection() {
   }, []);
 
   return (
-    <section className="py-12 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white relative overflow-hidden">
+    <section className="py-12 bg-gradient-hero text-white relative overflow-hidden">
       {/* Decorative background blur */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -116,7 +116,7 @@ export default function ReliefFundSection() {
             {/* Progress bar */}
             <div className="w-full bg-slate-700 rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-700"
+                className="bg-gradient-brand h-full rounded-full transition-all duration-700"
                 style={{ width: `${Math.min(100, summary?.progress_pct || 0)}%` }}
               />
             </div>

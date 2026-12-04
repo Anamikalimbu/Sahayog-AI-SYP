@@ -11,7 +11,7 @@ export default function AppLayout({ children, allowedRoles = [], title }) {
 
   return (
     <RouteGuard allowedRoles={allowedRoles}>
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex transition-colors duration-150">
+      <div className="min-h-screen bg-gradient-surface text-slate-900 dark:text-slate-100 flex transition-colors duration-150">
         {/* Left Sidebar */}
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 

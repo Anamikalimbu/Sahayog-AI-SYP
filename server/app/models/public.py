@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from typing import Optional
-from sqlalchemy import String, Text, Integer, DateTime, Boolean, Uuid
+from sqlalchemy import String, Text, Integer, DateTime, Boolean, Uuid, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import TimeStampedUUIDModel
@@ -17,6 +17,13 @@ class Alert(TimeStampedUUIDModel):
     body_ne: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     district: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)
     expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    status: Mapped[str] = mapped_column(String(20), default="published", server_default="published", nullable=False, index=True)  # draft | published | rejected
+    source: Mapped[str] = mapped_column(String(20), default="manual", server_default="manual", nullable=False, index=True)  # manual | mock | bipad | dhm
+    external_id: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, unique=True, index=True)
+    raw_data: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    reviewed_by: Mapped[Optional[uuid.UUID]] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True)
+    reviewed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    reject_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
 
 class SafetyTip(TimeStampedUUIDModel):

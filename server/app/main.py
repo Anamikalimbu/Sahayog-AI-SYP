@@ -1,8 +1,10 @@
 import asyncio
+import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 
 from app.core.config import settings
 from app.api.v1 import (
@@ -24,7 +26,33 @@ from app.api.v1 import (
 )
 from app.db.base import Base
 from app.db.session import engine
+from app.services.alert_ingest import ingest_hazard_alerts
 from app.services.fund import setup_fund_ledger_triggers, expire_abandoned_donations
+
+logger = logging.getLogger(__name__)
+
+
+def _sync_sqlite_alert_columns(sync_conn) -> None:
+    """Ensure existing SQLite alerts tables have new moderation pipeline columns."""
+    rows = sync_conn.execute(text("PRAGMA table_info(alerts)")).fetchall()
+    existing_cols = {row[1] for row in rows}
+    if not existing_cols:
+        return
+    alter_statements = [
+        ("status", "ALTER TABLE alerts ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'published'"),
+        ("source", "ALTER TABLE alerts ADD COLUMN source VARCHAR(20) NOT NULL DEFAULT 'manual'"),
+        ("external_id", "ALTER TABLE alerts ADD COLUMN external_id VARCHAR(128)"),
+        ("raw_data", "ALTER TABLE alerts ADD COLUMN raw_data TEXT"),
+        ("reviewed_by", "ALTER TABLE alerts ADD COLUMN reviewed_by CHAR(32)"),
+        ("reviewed_at", "ALTER TABLE alerts ADD COLUMN reviewed_at DATETIME"),
+        ("reject_reason", "ALTER TABLE alerts ADD COLUMN reject_reason TEXT"),
+    ]
+    for col_name, sql in alter_statements:
+        if col_name not in existing_cols:
+            sync_conn.execute(text(sql))
+    sync_conn.execute(text("CREATE INDEX IF NOT EXISTS ix_alerts_status ON alerts (status)"))
+    sync_conn.execute(text("CREATE INDEX IF NOT EXISTS ix_alerts_source ON alerts (source)"))
+    sync_conn.execute(text("CREATE UNIQUE INDEX IF NOT EXISTS ix_alerts_external_id ON alerts (external_id)"))
 
 
 @asynccontextmanager
@@ -33,6 +61,7 @@ async def lifespan(app: FastAPI):
         async with engine.begin() as conn:
             if "sqlite" in settings.DATABASE_URL:
                 await conn.run_sync(Base.metadata.create_all)
+                await conn.run_sync(_sync_sqlite_alert_columns)
             await setup_fund_ledger_triggers(conn)
 
     # Periodic background job to expire abandoned initiated checkouts (>30 min)
@@ -48,9 +77,30 @@ async def lifespan(app: FastAPI):
             except Exception:
                 pass
 
+    # Periodic hazard alert ingestion job (disabled unless ALERT_INGEST_ENABLED=true)
+    async def alert_ingest_loop():
+        from app.db.session import AsyncSessionLocal
+        interval_seconds = max(60, settings.ALERT_INGEST_INTERVAL_MINUTES * 60)
+        while True:
+            try:
+                await asyncio.sleep(interval_seconds)
+                async with AsyncSessionLocal() as session:
+                    await ingest_hazard_alerts(db=session, cfg=settings, notify_admins=True)
+                    await session.commit()
+            except asyncio.CancelledError:
+                break
+            except Exception:
+                logger.exception("Scheduled alert ingestion run failed")
+
     cleanup_task = asyncio.create_task(cleanup_loop())
+    ingest_task = None
+    if settings.ENVIRONMENT != "testing" and settings.ALERT_INGEST_ENABLED:
+        ingest_task = asyncio.create_task(alert_ingest_loop())
+
     yield
     cleanup_task.cancel()
+    if ingest_task is not None:
+        ingest_task.cancel()
     if settings.ENVIRONMENT != "testing":
         await engine.dispose()
 

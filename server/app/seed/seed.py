@@ -1380,6 +1380,8 @@ async def seed_database():
                     body_ne=a_data.get("body_ne"),
                     district=a_data.get("district"),
                     expires_at=datetime.now(timezone.utc) + timedelta(days=2),
+                    status="published",
+                    source="manual",
                 )
                 session.add(alt)
                 print(f"Created public alert: {alt.title[:35]}...", flush=True)
