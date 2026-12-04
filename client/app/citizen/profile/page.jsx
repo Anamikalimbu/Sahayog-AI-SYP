@@ -89,7 +89,7 @@ export default function CitizenProfilePage() {
         {/* Profile Header Card */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center font-black text-2xl shadow-md">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-brand text-white flex items-center justify-center font-black text-2xl shadow-md">
               {fullName?.charAt(0) || "A"}
             </div>
             <div className="space-y-1">

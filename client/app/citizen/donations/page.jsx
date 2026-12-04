@@ -81,7 +81,7 @@ export default function CitizenDonationsPage() {
         </div>
 
         {/* Total Impact Card */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-6 rounded-3xl bg-gradient-hero text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-xs text-slate-400 font-medium">Your Total Verified Contributions</div>
             <div className="text-3xl sm:text-4xl font-black text-emerald-400 font-mono mt-1">
