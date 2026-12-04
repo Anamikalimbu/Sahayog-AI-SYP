@@ -18,6 +18,7 @@ import {
   Activity,
 } from "lucide-react";
 import AlertsModal from "./AlertsModal";
+import AlertMetaBadges from "@/components/alerts/AlertMetaBadges";
 import { FALLBACK_SAFETY_TIPS, FALLBACK_ALERTS } from "@/lib/fallbackData";
 
 export default function SafetyAndAlerts() {
@@ -319,6 +320,10 @@ export default function SafetyAndAlerts() {
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
                         {locale === "ne" ? alert.body_ne || alert.body : alert.body}
                       </p>
+
+                      <div className="pt-1.5">
+                        <AlertMetaBadges alert={alert} />
+                      </div>
                     </div>
                   ))}
                 </div>
