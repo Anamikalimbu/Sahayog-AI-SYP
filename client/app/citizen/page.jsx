@@ -167,7 +167,7 @@ export default function CitizenDashboardPage() {
         {/* Report Crisis Card */}
         <Link
           href="/citizen/report"
-          className="p-5 bg-red-600 hover:bg-red-700 text-white rounded-2xl shadow-sm hover:shadow-md hover:scale-[1.01] transition group"
+          className="p-5 bg-gradient-danger hover:bg-red-700 text-white rounded-2xl shadow-sm hover:shadow-md hover:scale-[1.01] transition group"
         >
           <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mb-3">
             <AlertTriangle className="w-6 h-6 text-white" />
@@ -183,7 +183,7 @@ export default function CitizenDashboardPage() {
         {/* Track Status Card */}
         <Link
           href="/citizen/track"
-          className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-md transition group"
+          className="p-5 bg-gradient-soft border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-brand-500 dark:hover:border-brand-500 hover:shadow-md transition group"
         >
           <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3">
             <Search className="w-5 h-5" />
@@ -199,7 +199,7 @@ export default function CitizenDashboardPage() {
         {/* View Alerts Card */}
         <Link
           href="/citizen/alerts"
-          className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md transition group"
+          className="p-5 bg-gradient-soft border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-amber-500 dark:hover:border-amber-500 hover:shadow-md transition group"
         >
           <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-3">
             <Bell className="w-5 h-5" />
@@ -215,7 +215,7 @@ export default function CitizenDashboardPage() {
         {/* Community Resources Card */}
         <Link
           href="/citizen/resources"
-          className="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-md transition group"
+          className="p-5 bg-gradient-soft border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-emerald-500 dark:hover:border-emerald-500 hover:shadow-md transition group"
         >
           <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-3">
             <Package className="w-5 h-5" />
