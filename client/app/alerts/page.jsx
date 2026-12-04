@@ -80,7 +80,7 @@ export default function AlertsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200">
+    <div className="min-h-screen bg-gradient-surface text-slate-800 dark:text-slate-200">
       {/* Top Header */}
       <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 py-4 sticky top-0 z-30">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between">
