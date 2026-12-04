@@ -69,7 +69,7 @@ export default function PwaInstallBand() {
       <div className="absolute top-1/2 right-10 -translate-y-1/2 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-brand-950 rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="bg-gradient-hero rounded-3xl p-6 sm:p-10 border border-slate-700 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Left Text Block */}
           <div className="max-w-xl space-y-3.5 text-center md:text-left">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-900/60 border border-brand-700/60 text-brand-300 text-xs font-bold uppercase tracking-wider">

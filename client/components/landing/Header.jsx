@@ -4,11 +4,13 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
-import { Menu, X, Shield, Radio, ChevronRight, User, HeartHandshake } from "lucide-react";
+import { useTheme } from "@/lib/theme";
+import { Menu, X, Shield, Radio, ChevronRight, User, HeartHandshake, Sun, Moon } from "lucide-react";
 
 export default function Header() {
   const { locale, setLocale, t } = useI18n();
   const { user } = useAuth();
+  const { isDark, toggleTheme, mounted } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
@@ -77,7 +79,7 @@ export default function Header() {
             href="/"
             className="flex items-center space-x-3 group focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-xl p-1"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-gradient-brand flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
               <span>S</span>
             </div>
             <div>
@@ -127,8 +129,24 @@ export default function Header() {
             )}
           </nav>
 
-          {/* Header Controls (Language Toggle, Auth Buttons, Mobile Trigger) */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
+          {/* Header Controls (Language Toggle, Theme Toggle, Auth Buttons, Mobile Trigger) */}
+          <div className="flex items-center space-x-2.5 sm:space-x-3">
+            {/* Light / Dark Mode Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={mounted && isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-label={mounted && isDark ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={mounted ? isDark : false}
+              className="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              {mounted && isDark ? (
+                <Sun className="w-4 h-4 text-amber-400" />
+              ) : (
+                <Moon className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+              )}
+            </button>
+
             {/* EN | NP Language Toggle Segmented Control */}
             <div
               className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 p-0.5 text-xs font-bold"
@@ -189,7 +207,7 @@ export default function Header() {
                   </Link>
                   <Link
                     href="/register"
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 active:bg-brand-800 transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-brand hover:bg-gradient-brand-strong active:bg-gradient-brand-strong transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
                   >
                     {t("landing.register_btn")}
                   </Link>

@@ -335,7 +335,7 @@ export default function VolunteerDashboard() {
             onClick={() => setActiveTab("assigned")}
             className={`inline-flex items-center space-x-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold transition ${
               activeTab === "assigned"
-                ? "bg-brand-600 text-white shadow-sm"
+                ? "bg-gradient-brand text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
@@ -357,7 +357,7 @@ export default function VolunteerDashboard() {
             onClick={() => setActiveTab("active")}
             className={`inline-flex items-center space-x-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold transition ${
               activeTab === "active"
-                ? "bg-brand-600 text-white shadow-sm"
+                ? "bg-gradient-brand text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
@@ -377,7 +377,7 @@ export default function VolunteerDashboard() {
             onClick={() => setActiveTab("completed")}
             className={`inline-flex items-center space-x-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold transition ${
               activeTab === "completed"
-                ? "bg-brand-600 text-white shadow-sm"
+                ? "bg-gradient-brand text-white shadow-sm"
                 : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
             }`}
           >
@@ -560,7 +560,7 @@ export default function VolunteerDashboard() {
                           handleProgress(task.id, "on_the_way", "Mobilizing transport to site")
                         }
                         disabled={actionLoading}
-                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-sm transition"
+                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-gradient-brand hover:bg-gradient-brand-strong text-white text-xs font-bold rounded-xl shadow-sm transition"
                       >
                         <Truck className="w-4 h-4" />
                         <span>Depart: Start Journey (On The Way)</span>
@@ -573,7 +573,7 @@ export default function VolunteerDashboard() {
                           handleProgress(task.id, "in_progress", "Arrived on site, commencing relief")
                         }
                         disabled={actionLoading}
-                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-sm transition"
+                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-gradient-brand hover:bg-gradient-brand-strong text-white text-xs font-bold rounded-xl shadow-sm transition"
                       >
                         <MapPin className="w-4 h-4" />
                         <span>Arrived: Commencing Work (In Progress)</span>
@@ -587,7 +587,7 @@ export default function VolunteerDashboard() {
                           setShowCompleteModal(true);
                         }}
                         disabled={actionLoading}
-                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition"
+                        className="inline-flex items-center space-x-1.5 px-5 py-2 bg-gradient-success hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-sm transition"
                       >
                         <Upload className="w-4 h-4" />
                         <span>Complete Mission & Submit Evidence</span>
@@ -777,7 +777,7 @@ export default function VolunteerDashboard() {
               </button>
 
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center font-bold shadow-sm">
+                <div className="w-10 h-10 rounded-xl bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>

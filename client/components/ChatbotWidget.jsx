@@ -228,7 +228,7 @@ export default function ChatbotWidget() {
         <div className="fixed bottom-6 right-6 z-50 flex items-center space-x-2">
           <button
             onClick={() => setIsOpen(true)}
-            className="group flex items-center space-x-2.5 px-4 py-3 bg-gradient-to-br from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 dark:hover:from-brand-500 dark:hover:to-brand-400 text-white rounded-full shadow-xl shadow-brand-600/30 border border-brand-400/40 transition-all transform hover:-translate-y-0.5 active:scale-95"
+            className="group flex items-center space-x-2.5 px-4 py-3 bg-gradient-brand hover:bg-gradient-brand-strong text-white rounded-full shadow-xl shadow-brand-600/30 border border-brand-400/40 transition-all transform hover:-translate-y-0.5 active:scale-95"
             aria-label="Open Sahayog AI Crisis Assistant"
           >
             <div className="relative">
@@ -246,9 +246,9 @@ export default function ChatbotWidget() {
       {isOpen && (
         <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[85vh] sm:h-[600px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200 font-sans">
           {/* Header */}
-          <div className="px-5 py-3.5 bg-gradient-to-r from-slate-900 via-slate-800 to-brand-950 text-white flex items-center justify-between shadow-md shrink-0">
+          <div className="px-5 py-3.5 bg-gradient-hero text-white flex items-center justify-between shadow-md shrink-0">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center shadow-inner">
+              <div className="w-9 h-9 rounded-xl bg-gradient-brand flex items-center justify-center shadow-inner">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -306,7 +306,7 @@ export default function ChatbotWidget() {
                     className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-xs ${
                       isUser
                         ? "bg-brand-600 text-white"
-                        : "bg-gradient-to-br from-brand-600 to-brand-500 text-white shadow-xs"
+                        : "bg-gradient-brand text-white shadow-xs"
                     }`}
                   >
                     {isUser ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -379,7 +379,7 @@ export default function ChatbotWidget() {
             {/* Loading Indicator */}
             {loading && (
               <div className="flex items-start space-x-2.5">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-brand-500 text-white flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-gradient-brand text-white flex items-center justify-center shrink-0">
                   <Bot className="w-4 h-4" />
                 </div>
                 <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-none shadow-xs flex items-center space-x-2 text-slate-500 dark:text-slate-400">

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
+import AlertMetaBadges from "@/components/alerts/AlertMetaBadges";
 import {
   BellRing,
   AlertTriangle,
@@ -149,6 +150,10 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   {locale === "ne" ? alert.body_ne || alert.body : alert.body}
                 </p>
+
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <AlertMetaBadges alert={alert} />
+                </div>
               </div>
             ))
           )}

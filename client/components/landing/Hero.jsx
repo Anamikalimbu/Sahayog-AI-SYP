@@ -24,7 +24,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/60 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800"
+      className="relative overflow-hidden bg-gradient-surface pt-8 sm:pt-14 pb-12 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800"
       aria-labelledby="hero-heading"
     >
       {/* Subtle decorative background glow */}
@@ -44,7 +44,7 @@ export default function Hero() {
             {/* Main Headline */}
             <h1
               id="hero-heading"
-              className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 dark:text-white tracking-tight leading-[1.12]"
+              className="text-3xl sm:text-5xl lg:text-6xl font-black bg-gradient-brand bg-clip-text text-transparent tracking-tight leading-[1.12]"
             >
               {t("landing.hero_title")}
             </h1>
@@ -58,7 +58,7 @@ export default function Hero() {
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
               <Link
                 href={reportUrl}
-                className="inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 active:bg-brand-800 text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-3 focus:ring-brand-500 focus:ring-offset-2 min-h-[48px]"
+                className="inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-2xl bg-gradient-brand hover:bg-gradient-brand-strong active:bg-gradient-brand-strong text-white font-extrabold text-sm sm:text-base shadow-md hover:shadow-lg transition-all focus:outline-none focus:ring-3 focus:ring-brand-500 focus:ring-offset-2 min-h-[48px]"
               >
                 <AlertCircle className="w-5 h-5 text-amber-300" />
                 <span>{t("landing.report_crisis_btn")}</span>
@@ -93,7 +93,7 @@ export default function Hero() {
 
           {/* Right Column: Original Vector Landscape & Intelligence Illustration */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-md lg:max-w-none relative rounded-3xl p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white shadow-xl border border-slate-800 overflow-hidden">
+            <div className="w-full max-w-md lg:max-w-none relative rounded-3xl p-6 bg-gradient-hero text-white shadow-xl border border-slate-800 overflow-hidden">
               {/* Radar pulse ripples */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-sky-500/20 animate-ping pointer-events-none" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full border border-brand-500/10 pointer-events-none" />
