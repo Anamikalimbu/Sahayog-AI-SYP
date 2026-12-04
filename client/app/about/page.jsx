@@ -22,11 +22,11 @@ export default function AboutPage() {
   const { locale, t } = useI18n();
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200">
+    <div className="min-h-screen bg-gradient-surface text-slate-800 dark:text-slate-200">
       {/* Top Simple Header */}
       <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 h-16 flex items-center justify-between px-4 sm:px-8">
         <Link href="/" className="inline-flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-500 flex items-center justify-center font-black text-lg text-white shadow-sm">
+          <div className="w-9 h-9 rounded-xl bg-gradient-brand flex items-center justify-center font-black text-lg text-white shadow-sm">
             S
           </div>
           <span className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">
@@ -51,7 +51,7 @@ export default function AboutPage() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
+      <section className="bg-gradient-hero text-white py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center space-y-4 relative z-10">
           <div className="inline-flex items-center space-x-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold text-brand-300 border border-white/10">
             <GraduationCap className="w-4 h-4 text-brand-300" />
