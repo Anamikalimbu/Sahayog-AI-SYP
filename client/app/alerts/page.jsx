@@ -15,6 +15,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { FALLBACK_ALERTS } from "@/lib/fallbackData";
+import AlertMetaBadges from "@/components/alerts/AlertMetaBadges";
 
 export default function AlertsPage() {
   const { locale, t } = useI18n();
@@ -187,6 +188,10 @@ export default function AlertsPage() {
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {locale === "ne" ? alert.body_ne || alert.body : alert.body}
                 </p>
+
+                <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <AlertMetaBadges alert={alert} />
+                </div>
               </div>
             ))}
           </div>
