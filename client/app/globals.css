@@ -104,6 +104,20 @@ body {
   outline-offset: 2px;
 }
 
+/* Override browser autofill so light/dark inputs keep slate/white surfaces */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--surface-card)) inset !important;
+  box-shadow: 0 0 0 1000px rgb(var(--surface-card)) inset !important;
+  -webkit-text-fill-color: rgb(var(--text-primary)) !important;
+  caret-color: rgb(var(--text-primary));
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
