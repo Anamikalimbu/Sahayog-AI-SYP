@@ -16,9 +16,28 @@ from app.models.volunteer import VolunteerProfile
 from app.models.user import User
 from app.models.ai_feedback import AIFeedback
 from app.schemas.ai_feedback import AIAccuracyOut, FieldAccuracyStat
+from app.schemas.analytics import AnalyticsSummaryOut
+from app.services.analytics_summary import build_analytics_summary
 from app.services.reports.sitrep_pdf import generate_sitrep_pdf
 
 router = APIRouter(prefix="/analytics", tags=["Analytics & Situation Reports"])
+
+
+@router.get("/summary", response_model=AnalyticsSummaryOut)
+async def get_analytics_summary(
+    from_date: Optional[str] = Query(None, alias="from", description="Start date (ISO-8601 or YYYY-MM-DD)"),
+    to_date: Optional[str] = Query(None, alias="to", description="End date (ISO-8601 or YYYY-MM-DD)"),
+    district: Optional[str] = Query(None, description="Optional district filter"),
+    current_user: User = Depends(require_coordinator),
+    db: AsyncSession = Depends(get_db),
+) -> AnalyticsSummaryOut:
+    """Read-only SQL-aggregated response performance analytics (Coordinator / Admin only)."""
+    return await build_analytics_summary(
+        db=db,
+        from_str=from_date,
+        to_str=to_date,
+        district=district,
+    )
 
 
 @router.get("/overview")
