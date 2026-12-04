@@ -44,8 +44,54 @@ class PublicAlertItem(BaseModel):
     body: str
     body_ne: Optional[str] = None
     district: Optional[str] = None
+    source: str = "manual"
+    reviewed_by: Optional[uuid.UUID] = None
+    reviewed_at: Optional[datetime] = None
     created_at: datetime
     expires_at: Optional[datetime] = None
+
+
+class AdminAlertOut(BaseModel):
+    id: uuid.UUID
+    level: str
+    title: str
+    title_ne: Optional[str] = None
+    body: str
+    body_ne: Optional[str] = None
+    district: Optional[str] = None
+    status: str
+    source: str
+    external_id: Optional[str] = None
+    raw_data: Optional[str] = None
+    reviewed_by: Optional[uuid.UUID] = None
+    reviewed_at: Optional[datetime] = None
+    reject_reason: Optional[str] = None
+    created_at: datetime
+    updated_at: Optional[datetime] = None
+    expires_at: Optional[datetime] = None
+
+    model_config = {"from_attributes": True}
+
+
+class AdminAlertApproveIn(BaseModel):
+    title: Optional[str] = Field(None, min_length=3, max_length=255)
+    title_ne: Optional[str] = Field(None, max_length=255)
+    body: Optional[str] = Field(None, min_length=5, max_length=5000)
+    body_ne: Optional[str] = Field(None, max_length=5000)
+    level: Optional[str] = Field(None, pattern="^(info|warning|critical)$")
+    district: Optional[str] = Field(None, max_length=100)
+
+
+class AdminAlertRejectIn(BaseModel):
+    reason: str = Field(..., min_length=3, max_length=1000)
+
+
+class AlertIngestSummaryOut(BaseModel):
+    created_count: int
+    skipped_duplicates: int
+    below_threshold: int
+    errors: List[str] = []
+    created_ids: List[uuid.UUID] = []
 
 
 class PublicSafetyTipItem(BaseModel):
