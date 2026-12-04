@@ -264,7 +264,9 @@ async def test_alert_pipeline_rbac_approval_rejection_and_public_filtering(clien
     # 7. Audit logs contain alert.ingest_drafts, alert.approve, and alert.reject
     audit_res = await client.get("/api/v1/audit?limit=50", headers=admin_hdr)
     assert audit_res.status_code == 200
-    actions = {entry["action"] for entry in audit_res.json()}
+    audit_data = audit_res.json()
+    audit_items = audit_data.get("items", audit_data.get("logs", [])) if isinstance(audit_data, dict) else audit_data
+    actions = {entry["action"] for entry in audit_items}
     assert {"alert.ingest_drafts", "alert.approve", "alert.reject"}.issubset(actions)
 
     # 8. Expired published alert is NOT returned by /public/alerts
