@@ -221,7 +221,7 @@ export default function CoordinatorDashboardPage() {
 
         {/* 4 Stat KPI Cards (Wireframe 1) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
               Total Incidents
             </span>
@@ -233,7 +233,7 @@ export default function CoordinatorDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider block mb-1">
               Pending Verification
             </span>
@@ -247,7 +247,7 @@ export default function CoordinatorDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider block mb-1">
               Active Missions Dispatched
             </span>
@@ -259,7 +259,7 @@ export default function CoordinatorDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block mb-1">
               Resolved & Closed
             </span>
@@ -601,7 +601,7 @@ export default function CoordinatorDashboardPage() {
             </div>
 
             {/* Staging Summary Link */}
-            <div className="p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white rounded-2xl space-y-2 border border-slate-800">
+            <div className="p-4 bg-gradient-hero text-white rounded-2xl space-y-2 border border-slate-800">
               <div className="flex items-center space-x-2">
                 <Package className="w-4 h-4 text-brand-400" />
                 <h5 className="font-bold text-xs uppercase tracking-wider text-slate-300">
