@@ -5,6 +5,7 @@ import AppLayout from "@/components/AppLayout";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 import { api } from "@/lib/api";
+import { getOfflineQueue, flushOfflineQueue } from "@/lib/offlineSync";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -30,22 +31,31 @@ export default function CitizenDashboardPage() {
   const [offlineDraftCount, setOfflineDraftCount] = useState(0);
   const [isOnline, setIsOnline] = useState(true);
 
-  // Check online/offline status & localStorage draft count
+  // Check online/offline status & queued outbox + local draft count
   useEffect(() => {
+    const refreshCount = () => {
+      const queued = getOfflineQueue().length;
+      const hasDraft = localStorage.getItem("sahayog_report_draft") ? 1 : 0;
+      setOfflineDraftCount(queued + hasDraft);
+    };
+
     setIsOnline(navigator.onLine);
-    const handleOnline = () => setIsOnline(true);
+    refreshCount();
+
+    const handleOnline = () => {
+      setIsOnline(true);
+      refreshCount();
+    };
     const handleOffline = () => setIsOnline(false);
 
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
-
-    // Check draft in storage
-    const draft = localStorage.getItem("sahayog_report_draft");
-    if (draft) setOfflineDraftCount(1);
+    window.addEventListener("sahayog_queue_updated", refreshCount);
 
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
+      window.removeEventListener("sahayog_queue_updated", refreshCount);
     };
   }, []);
 
@@ -65,33 +75,39 @@ export default function CitizenDashboardPage() {
     fetchReports();
   }, []);
 
-  // Sync offline draft
+  // Sync queued outbox reports and/or unsent local draft
   const handleSyncNow = async () => {
-    const draftStr = localStorage.getItem("sahayog_report_draft");
-    if (!draftStr) return;
-
     try {
-      const d = JSON.parse(draftStr);
-      await api.post("/incidents", {
-        description: d.description,
-        title: d.title || undefined,
-        crisis_type: d.crisisType || "other",
-        people_affected: d.peopleAffected ? parseInt(d.peopleAffected, 10) : undefined,
-        immediate_needs: d.immediateNeeds || [],
-        vulnerable_groups: d.vulnerableGroups || [],
-        latitude: d.position ? d.position[0] : 26.8378,
-        longitude: d.position ? d.position[1] : 87.1592,
-        location_text: d.locationText || "Nepal",
-        district: d.district || "Sunsari",
-        contact_phone: d.contactPhone || undefined,
-        client_uuid: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "sync-" + Date.now(),
-      });
-      localStorage.removeItem("sahayog_report_draft");
-      setOfflineDraftCount(0);
+      await flushOfflineQueue(api, { force: true });
+      const draftStr = localStorage.getItem("sahayog_report_draft");
+      if (draftStr) {
+        const d = JSON.parse(draftStr);
+        if (d.description && d.description.trim().length >= 5) {
+          await api.post("/incidents", {
+            description: d.description,
+            title: d.title || undefined,
+            crisis_type: d.crisisType || "other",
+            people_affected: d.peopleAffected ? parseInt(d.peopleAffected, 10) : undefined,
+            immediate_needs: d.immediateNeeds || [],
+            vulnerable_groups: d.vulnerableGroups || [],
+            latitude: d.position ? d.position[0] : 26.8378,
+            longitude: d.position ? d.position[1] : 87.1592,
+            location_text: d.locationText || "Nepal",
+            district: d.district || "Sunsari",
+            contact_phone: d.contactPhone || undefined,
+            client_uuid:
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : "sync-" + Date.now(),
+          });
+          localStorage.removeItem("sahayog_report_draft");
+        }
+      }
+      const remaining = getOfflineQueue().length + (localStorage.getItem("sahayog_report_draft") ? 1 : 0);
+      setOfflineDraftCount(remaining);
       fetchReports();
-      alert("Offline draft synchronized successfully with the crisis server!");
     } catch (err) {
-      alert("Failed to sync report: " + err.message);
+      console.error("Failed to sync report:", err);
     }
   };
 
