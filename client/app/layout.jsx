@@ -9,10 +9,26 @@ import ChatbotWidget from "@/components/ChatbotWidget";
 export const metadata = {
   title: "Sahayog AI — Community Crisis Intelligence Platform",
   description: "AI-assisted community disaster reporting, priority coordination, and response dispatch for Nepal.",
-  manifest: "/manifest.json",
-  icons: {
-    icon: "/favicon.ico",
+  appleWebApp: {
+    capable: true,
+    title: "Sahayog AI",
+    statusBarStyle: "default",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#006ec5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+  ],
 };
 
 export default function RootLayout({ children }) {
