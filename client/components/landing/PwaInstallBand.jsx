@@ -92,7 +92,7 @@ export default function PwaInstallBand() {
             <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs text-slate-400">
               <span className="flex items-center space-x-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span>IndexedDB Local Storage</span>
+                <span>Offline Queue & Local Cache</span>
               </span>
               <span className="flex items-center space-x-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
