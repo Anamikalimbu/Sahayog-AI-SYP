@@ -433,5 +433,26 @@
     "sev_high": "High",
     "sev_medium": "Medium",
     "sev_low": "Low"
+  },
+  "pwa": {
+    "offline_banner_title": "You are offline",
+    "offline_banner_desc": "Public safety info stays available and submitted reports are queued locally.",
+    "queue_waiting_one": "{count} report waiting to send",
+    "queue_waiting_many": "{count} reports waiting to send",
+    "sync_now": "Sync now",
+    "syncing": "Syncing...",
+    "sync_success": "Synced {count} offline report(s) successfully.",
+    "install_title": "Install Sahayog AI",
+    "install_desc": "Add to your home screen for faster access and offline crisis reporting.",
+    "install_btn": "Install",
+    "install_ios_hint": "On iPhone/iPad Safari: tap Share, then choose Add to Home Screen.",
+    "dismiss": "Dismiss",
+    "update_title": "New version available",
+    "update_refresh": "Refresh",
+    "offline_page_title": "You are currently offline",
+    "offline_page_desc": "This page could not be reached without an internet connection. Emergency numbers and offline crisis reporting remain available.",
+    "retry_connection": "Try again",
+    "open_offline_report": "Draft Offline Report",
+    "back_home": "Go Home"
   }
 }
