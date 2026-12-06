@@ -87,6 +87,9 @@ class AdminAlertRejectIn(BaseModel):
 
 
 class AlertIngestSummaryOut(BaseModel):
+    fetched: int
+    created: int
+    skipped: int
     created_count: int
     skipped_duplicates: int
     below_threshold: int
