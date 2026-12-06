@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
+import api from "@/lib/api";
 import {
   LayoutDashboard,
   AlertTriangle,
@@ -32,6 +33,34 @@ export default function Sidebar({ isOpen, onClose }) {
   const { user, logout } = useAuth();
   const { t } = useI18n();
   const pathname = usePathname();
+  const [pendingAlertCount, setPendingAlertCount] = useState(null);
+
+  const loadPendingAlertCount = useCallback(async () => {
+    if (!user || user.role !== "admin") {
+      setPendingAlertCount(null);
+      return;
+    }
+    try {
+      const res = await api.get("/admin/alerts?status=draft");
+      const list = Array.isArray(res) ? res : res?.data || [];
+      setPendingAlertCount(list.length);
+    } catch {
+      // Keep previous count silently if sidebar refresh fails
+    }
+  }, [user]);
+
+  useEffect(() => {
+    loadPendingAlertCount();
+    const handleUpdated = (event) => {
+      if (typeof event?.detail?.count === "number") {
+        setPendingAlertCount(event.detail.count);
+      } else {
+        loadPendingAlertCount();
+      }
+    };
+    window.addEventListener("sahayog_pending_alerts_updated", handleUpdated);
+    return () => window.removeEventListener("sahayog_pending_alerts_updated", handleUpdated);
+  }, [loadPendingAlertCount]);
 
   if (!user) return null;
 
@@ -73,7 +102,12 @@ export default function Sidebar({ isOpen, onClose }) {
       { href: "/admin/users", label: "Users", icon: User },
       { href: "/admin/departments", label: t("nav.departments"), icon: Building2 },
       { href: "/admin/reports", label: "Incident Reports", icon: AlertTriangle },
-      { href: "/admin/alerts", label: t("nav.pending_alerts"), icon: Bell },
+      {
+        href: "/admin/alerts/pending",
+        label: t("nav.pending_alerts"),
+        icon: Bell,
+        badge: pendingAlertCount,
+      },
       { href: "/admin/fund", label: "Fund Admin", icon: Wallet },
       { href: "/admin/settings", label: "System Settings", icon: Settings },
       { href: "/admin/audit", label: t("nav.audit_logs"), icon: FileText },
@@ -169,7 +203,21 @@ export default function Sidebar({ isOpen, onClose }) {
                         : "text-slate-400"
                     }`}
                   />
-                  <span>{item.label}</span>
+                  <span className="flex-1 truncate">{item.label}</span>
+                  {typeof item.badge === "number" && (
+                    <span
+                      aria-label={`${item.badge} pending`}
+                      className={`ml-auto px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : item.badge > 0
+                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                          : "bg-slate-800 text-slate-300"
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}
