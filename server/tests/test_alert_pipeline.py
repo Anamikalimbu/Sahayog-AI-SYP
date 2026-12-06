@@ -86,6 +86,24 @@ async def test_threshold_rule_engine_and_stubs():
     assert evaluate_reading(crit, cfg) == "critical"
     assert evaluate_reading(default_warn, cfg) == "warning"
 
+    # Boundary equality (>= warning / >= danger)
+    exact_warn = RawReading(
+        external_id="r-eq-w",
+        river_name="Babai",
+        district="Bardiya",
+        water_level=5.0,
+        timestamp="2026-12-04T10:00:00Z",
+    )
+    exact_crit = RawReading(
+        external_id="r-eq-c",
+        river_name="Babai",
+        district="Bardiya",
+        water_level=6.5,
+        timestamp="2026-12-04T10:00:00Z",
+    )
+    assert evaluate_reading(exact_warn, cfg) == "warning"
+    assert evaluate_reading(exact_crit, cfg) == "critical"
+
     # Configured multiplier shifts threshold sensitivity cleanly
     strict_cfg = Settings(ALERT_WARNING_RATIO=0.5, ALERT_DANGER_RATIO=0.6)
     assert evaluate_reading(below, strict_cfg) == "critical"
@@ -96,9 +114,9 @@ async def test_threshold_rule_engine_and_stubs():
     assert len(title_ne) > 5 and len(body_ne) > 10 and "7.80" in body
 
     # Real external source adapters must remain explicit TODO stubs
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(NotImplementedError, match="TODO: needs data access"):
         await BipadSource().fetch()
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(NotImplementedError, match="TODO: needs data access"):
         await DhmSource().fetch()
 
 
@@ -187,6 +205,9 @@ async def test_alert_pipeline_rbac_approval_rejection_and_public_filtering(clien
     ingest_res = await client.post("/api/v1/admin/alerts/ingest", headers=admin_hdr)
     assert ingest_res.status_code == 200, ingest_res.text
     ingest_data = ingest_res.json()
+    assert ingest_data["fetched"] == 4
+    assert ingest_data["created"] == 3
+    assert ingest_data["skipped"] == 0
     assert ingest_data["created_count"] == 3
     assert ingest_data["below_threshold"] == 1
     assert ingest_data["skipped_duplicates"] == 0
@@ -195,6 +216,9 @@ async def test_alert_pipeline_rbac_approval_rejection_and_public_filtering(clien
     # 3. Duplicate ingest skips already-ingested external_ids
     dup_res = await client.post("/api/v1/admin/alerts/ingest", headers=admin_hdr)
     assert dup_res.status_code == 200
+    assert dup_res.json()["fetched"] == 4
+    assert dup_res.json()["created"] == 0
+    assert dup_res.json()["skipped"] == 3
     assert dup_res.json()["created_count"] == 0
     assert dup_res.json()["skipped_duplicates"] == 3
 
