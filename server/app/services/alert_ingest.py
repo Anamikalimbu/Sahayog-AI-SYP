@@ -46,6 +46,7 @@ class RawReading:
 class IngestSummary:
     """Result summary returned by ingest_hazard_alerts."""
 
+    fetched_count: int = 0
     created_count: int = 0
     skipped_duplicates: int = 0
     below_threshold: int = 0
@@ -86,9 +87,15 @@ class MockFloodSource(HazardSource):
 
         readings: List[RawReading] = []
         for item in payload:
+            src_name = str(item.get("source") or self.source_name)
+            station_key = item.get("station_id") or item.get("river_name")
+            ext_id = str(
+                item.get("external_id")
+                or f"{src_name}:{station_key}:{item.get('timestamp')}"
+            )
             readings.append(
                 RawReading(
-                    external_id=str(item["external_id"]),
+                    external_id=ext_id,
                     river_name=str(item["river_name"]),
                     river_name_ne=item.get("river_name_ne"),
                     district=str(item["district"]),
@@ -105,7 +112,7 @@ class MockFloodSource(HazardSource):
                         else None
                     ),
                     timestamp=str(item["timestamp"]),
-                    source=str(item.get("source") or self.source_name),
+                    source=src_name,
                     station_id=item.get("station_id"),
                     unit=str(item.get("unit") or "m"),
                     trend=item.get("trend"),
@@ -125,11 +132,8 @@ class BipadSource(HazardSource):
         self.api_key = api_key
 
     async def fetch(self) -> List[RawReading]:
-        # TODO: Implement real BIPAD Portal API integration (httpx GET to BIPAD alert/realtime endpoints,
-        # map BIPAD hazard schema to RawReading with deterministic external_id like f"bipad-{id}").
-        raise NotImplementedError(
-            "BipadSource.fetch() is a stub; integrate real BIPAD Portal endpoints before enabling."
-        )
+        # TODO: needs data access (integrate real BIPAD Portal alert/realtime endpoints via httpx).
+        raise NotImplementedError("TODO: needs data access")
 
 
 class DhmSource(HazardSource):
@@ -142,11 +146,8 @@ class DhmSource(HazardSource):
         self.api_key = api_key
 
     async def fetch(self) -> List[RawReading]:
-        # TODO: Implement real DHM hydrology station feed adapter (httpx GET to DHM river-watch endpoints,
-        # normalize water level & station warning/danger thresholds into RawReading).
-        raise NotImplementedError(
-            "DhmSource.fetch() is a stub; integrate real DHM hydrology station feeds before enabling."
-        )
+        # TODO: needs data access (integrate real DHM hydrology river-watch endpoints via httpx).
+        raise NotImplementedError("TODO: needs data access")
 
 
 def resolve_thresholds(
@@ -176,9 +177,9 @@ def evaluate_reading(
 ) -> Optional[str]:
     """Evaluate a reading against configured thresholds -> 'critical', 'warning', or None."""
     warning_level, danger_level = resolve_thresholds(reading, cfg)
-    if reading.water_level > danger_level:
+    if reading.water_level >= danger_level:
         return "critical"
-    if reading.water_level > warning_level:
+    if reading.water_level >= warning_level:
         return "warning"
     return None
 
@@ -260,6 +261,8 @@ async def ingest_hazard_alerts(
             summary.errors.append(err)
             continue
         all_readings.extend(readings)
+
+    summary.fetched_count = len(all_readings)
 
     candidate_ids = [r.external_id for r in all_readings if r.external_id]
     existing_ids: set[str] = set()
