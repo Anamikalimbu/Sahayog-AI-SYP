@@ -369,7 +369,18 @@
     "ingest_result": "Ingested {created} draft alert(s) ({skipped} duplicate(s) skipped).",
     "approved_toast": "Alert approved and published publicly.",
     "rejected_toast": "Alert draft rejected.",
-    "reason_required": "Please provide a rejection reason (at least 3 characters)."
+    "reason_required": "Please provide a rejection reason (at least 3 characters).",
+    "pending_title": "Pending Hazard Alerts",
+    "no_pending": "No pending alerts",
+    "raw_reading": "Raw reading",
+    "ingest_toast": "{created} draft(s) created, {skipped} skipped",
+    "error_title": "Unable to load pending alerts",
+    "error_desc": "Check your connection or administrator session and try again.",
+    "retry": "Retry",
+    "approve_action": "Approve",
+    "sev_critical": "Critical",
+    "sev_warning": "Warning",
+    "sev_info": "Info"
   },
   "analytics": {
     "page_title": "Response Performance Analytics",
