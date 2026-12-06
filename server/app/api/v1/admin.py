@@ -286,6 +286,9 @@ async def trigger_mock_alert_ingest(
     )
     await db.commit()
     return AlertIngestSummaryOut(
+        fetched=summary.fetched_count,
+        created=summary.created_count,
+        skipped=summary.skipped_duplicates,
         created_count=summary.created_count,
         skipped_duplicates=summary.skipped_duplicates,
         below_threshold=summary.below_threshold,
