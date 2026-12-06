@@ -77,28 +77,42 @@ async def lifespan(app: FastAPI):
             except Exception:
                 pass
 
-    # Periodic hazard alert ingestion job (disabled unless ALERT_INGEST_ENABLED=true)
-    async def alert_ingest_loop():
+    # Optional hazard alert ingestion scheduler (disabled unless ALERT_INGEST_ENABLED=true)
+    async def _run_scheduled_ingest():
         from app.db.session import AsyncSessionLocal
+        try:
+            async with AsyncSessionLocal() as session:
+                await ingest_hazard_alerts(db=session, cfg=settings, notify_admins=True)
+                await session.commit()
+        except Exception:
+            logger.exception("Scheduled alert ingestion run failed")
+
+    async def alert_ingest_loop():
         interval_seconds = max(60, settings.ALERT_INGEST_INTERVAL_MINUTES * 60)
         while True:
             try:
                 await asyncio.sleep(interval_seconds)
-                async with AsyncSessionLocal() as session:
-                    await ingest_hazard_alerts(db=session, cfg=settings, notify_admins=True)
-                    await session.commit()
+                await _run_scheduled_ingest()
             except asyncio.CancelledError:
                 break
-            except Exception:
-                logger.exception("Scheduled alert ingestion run failed")
 
     cleanup_task = asyncio.create_task(cleanup_loop())
     ingest_task = None
+    scheduler = None
     if settings.ENVIRONMENT != "testing" and settings.ALERT_INGEST_ENABLED:
-        ingest_task = asyncio.create_task(alert_ingest_loop())
+        interval_minutes = max(1, settings.ALERT_INGEST_INTERVAL_MINUTES)
+        try:
+            from apscheduler.schedulers.asyncio import AsyncIOScheduler
+            scheduler = AsyncIOScheduler()
+            scheduler.add_job(_run_scheduled_ingest, "interval", minutes=interval_minutes)
+            scheduler.start()
+        except ImportError:
+            ingest_task = asyncio.create_task(alert_ingest_loop())
 
     yield
     cleanup_task.cancel()
+    if scheduler is not None:
+        scheduler.shutdown(wait=False)
     if ingest_task is not None:
         ingest_task.cancel()
     if settings.ENVIRONMENT != "testing":
