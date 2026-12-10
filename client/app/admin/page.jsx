@@ -71,41 +71,41 @@ export default function AdminDashboardPage() {
     <AppLayout allowedRoles={["admin"]} title="System Administration">
       {/* 4 Stat Cards (Wireframe 10) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
             Registered Users
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+            <span className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100">
               {totalCount || 5}
             </span>
             <Users className="w-5 h-5 text-brand-600 dark:text-brand-400" />
           </div>
         </div>
 
-        <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider block mb-1">
             Pending Approvals
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400">
+            <span className="text-2xl sm:text-3xl font-semibold text-amber-700 dark:text-amber-400">
               {pendingCount}
             </span>
             <Clock className="w-5 h-5 text-amber-500 dark:text-amber-400" />
           </div>
         </div>
 
-        <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block mb-1">
             Response Units
           </span>
           <div className="flex items-baseline justify-between">
-            <span className="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">4</span>
+            <span className="text-2xl sm:text-3xl font-semibold text-emerald-700 dark:text-emerald-400">4</span>
             <Building2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
           </div>
         </div>
 
-        <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
             System Status
           </span>
@@ -117,7 +117,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Users Management Table */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-8">
+      <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-8">
         <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">User Management & Approvals</h3>
