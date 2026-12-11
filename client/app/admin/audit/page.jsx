@@ -58,9 +58,9 @@ export default function AdminAuditLogsPage() {
     <AppLayout allowedRoles={["admin"]} title="System Audit Logs">
       <div className="space-y-6">
         {/* Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
               <Shield className="w-5 h-5" />
             </div>
             <div>
@@ -71,13 +71,13 @@ export default function AdminAuditLogsPage() {
             </div>
           </div>
 
-          <div className="text-xs font-semibold px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl">
+          <div className="text-xs font-semibold px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-md">
             {totalCount} Total Audit Records
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -85,7 +85,7 @@ export default function AdminAuditLogsPage() {
               placeholder="Search by action, entity ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-4 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -94,7 +94,7 @@ export default function AdminAuditLogsPage() {
             <select
               value={entityFilter}
               onChange={(e) => setEntityFilter(e.target.value)}
-              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1.5 font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <option value="all">All Entities</option>
               <option value="incident">Incidents</option>
@@ -108,7 +108,7 @@ export default function AdminAuditLogsPage() {
         </div>
 
         {/* Audit Log Table */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           {loading ? (
             <div className="p-12 text-center text-slate-400 dark:text-slate-500">
               <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
@@ -171,7 +171,7 @@ export default function AdminAuditLogsPage() {
                     {isExpanded && (
                       <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                         {log.before && (
-                          <div className="p-3 bg-red-50/50 dark:bg-red-950/30 border border-red-100 dark:border-red-900 rounded-xl">
+                          <div className="p-3 bg-red-50/50 dark:bg-red-950/30 border border-red-100 dark:border-red-900 rounded-md">
                             <span className="font-sans font-bold text-red-700 dark:text-red-300 block mb-1">
                               State Before:
                             </span>
@@ -182,7 +182,7 @@ export default function AdminAuditLogsPage() {
                         )}
 
                         {log.after && (
-                          <div className="p-3 bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 rounded-xl">
+                          <div className="p-3 bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900 rounded-md">
                             <span className="font-sans font-bold text-emerald-700 dark:text-emerald-300 block mb-1">
                               State After / Payload:
                             </span>
