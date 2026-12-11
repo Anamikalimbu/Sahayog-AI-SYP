@@ -170,7 +170,7 @@ export default function AdminPendingAlertsPage() {
     const normalized = String(level || "info").toLowerCase();
     if (normalized === "critical") {
       return (
-        <Badge variant="danger" className="gap-1 font-extrabold uppercase">
+        <Badge variant="danger" className="gap-1 font-semibold uppercase">
           <ShieldAlert className="w-3.5 h-3.5" />
           <span>{t("admin_alerts.sev_critical")}</span>
         </Badge>
@@ -178,14 +178,14 @@ export default function AdminPendingAlertsPage() {
     }
     if (normalized === "warning") {
       return (
-        <Badge variant="warning" className="gap-1 font-extrabold uppercase">
+        <Badge variant="warning" className="gap-1 font-semibold uppercase">
           <AlertTriangle className="w-3.5 h-3.5" />
           <span>{t("admin_alerts.sev_warning")}</span>
         </Badge>
       );
     }
     return (
-      <Badge variant="brand" className="gap-1 font-extrabold uppercase">
+      <Badge variant="brand" className="gap-1 font-semibold uppercase">
         <Info className="w-3.5 h-3.5" />
         <span>{t("admin_alerts.sev_info")}</span>
       </Badge>
@@ -195,19 +195,18 @@ export default function AdminPendingAlertsPage() {
   return (
     <AppLayout allowedRoles={["admin"]} title={t("admin_alerts.pending_title")}>
       <div className="space-y-6">
-        {/* Header */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-brand text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-lg bg-gradient-brand text-white flex items-center justify-center shrink-0 shadow-xs">
               <Bell className="w-5 h-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+                <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                   {t("admin_alerts.pending_title")}
                 </h1>
                 {!loading && !error && (
-                  <Badge variant="warning" className="font-extrabold">
+                  <Badge variant="warning" className="font-semibold">
                     {drafts.length}
                   </Badge>
                 )}
@@ -255,12 +254,12 @@ export default function AdminPendingAlertsPage() {
         ) : error ? (
           <div
             role="alert"
-            className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900/60 text-center space-y-3 shadow-xs"
+            className="p-8 rounded-lg bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900/60 text-center space-y-3 shadow-xs"
           >
-            <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-950/70 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-lg bg-red-50 dark:bg-red-950/70 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               {t("admin_alerts.error_title")}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
@@ -287,7 +286,7 @@ export default function AdminPendingAlertsPage() {
               return (
                 <article
                   key={alert.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
+                  className="p-5 sm:p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
                 >
                   {/* Metadata Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -319,11 +318,11 @@ export default function AdminPendingAlertsPage() {
 
                   {/* Bilingual Preview */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <div className="p-3.5 rounded-md bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         EN
                       </span>
-                      <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                      <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         {alert.title}
                       </h2>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -331,11 +330,11 @@ export default function AdminPendingAlertsPage() {
                       </p>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <div className="p-3.5 rounded-md bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         NE (नेपाली)
                       </span>
-                      <h2 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                      <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         {alert.title_ne || "—"}
                       </h2>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -351,7 +350,7 @@ export default function AdminPendingAlertsPage() {
                         type="button"
                         aria-expanded={rawOpen}
                         onClick={() => toggleRaw(alert.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
                       >
                         <Code2 className="w-3.5 h-3.5" />
                         <span>
@@ -379,7 +378,7 @@ export default function AdminPendingAlertsPage() {
                       <button
                         type="button"
                         onClick={() => openApproveModal(alert)}
-                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-md text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                       >
                         <CheckCircle2 className="w-4 h-4" />
                         <span>{t("admin_alerts.approve_action")}</span>
@@ -388,7 +387,7 @@ export default function AdminPendingAlertsPage() {
                   </div>
 
                   {rawOpen && (
-                    <pre className="p-3.5 rounded-xl bg-slate-900 dark:bg-slate-950 text-slate-100 text-[11px] overflow-x-auto border border-slate-800">
+                    <pre className="p-3.5 rounded-md bg-slate-900 dark:bg-slate-950 text-slate-100 text-[11px] overflow-x-auto border border-slate-800">
                       {formatRawJson(alert.raw_data)}
                     </pre>
                   )}
@@ -419,7 +418,7 @@ export default function AdminPendingAlertsPage() {
                 required
                 value={editForm.title}
                 onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-3.5 py-2.5 rounded-md text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -435,7 +434,7 @@ export default function AdminPendingAlertsPage() {
                 type="text"
                 value={editForm.title_ne}
                 onChange={(e) => setEditForm({ ...editForm, title_ne: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-3.5 py-2.5 rounded-md text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -452,7 +451,7 @@ export default function AdminPendingAlertsPage() {
                 required
                 value={editForm.body}
                 onChange={(e) => setEditForm({ ...editForm, body: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-3.5 py-2.5 rounded-md text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -468,7 +467,7 @@ export default function AdminPendingAlertsPage() {
                 rows={3}
                 value={editForm.body_ne}
                 onChange={(e) => setEditForm({ ...editForm, body_ne: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-3.5 py-2.5 rounded-md text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -483,7 +482,7 @@ export default function AdminPendingAlertsPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[44px] rounded-md text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{t("admin_alerts.confirm_publish")}</span>
@@ -523,7 +522,7 @@ export default function AdminPendingAlertsPage() {
                   if (rejectError) setRejectError("");
                 }}
                 placeholder={t("admin_alerts.reject_placeholder")}
-                className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-red-500"
+                className="w-full px-3.5 py-2.5 rounded-md text-xs sm:text-sm bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-red-500"
               />
               {rejectError && (
                 <p className="mt-1 text-xs font-bold text-red-600 dark:text-red-400">
