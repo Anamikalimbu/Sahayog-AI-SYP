@@ -61,7 +61,7 @@ export default function AdminProfilePage() {
     <AppLayout allowedRoles={["admin"]} title="Administrator Profile">
       <div className="max-w-4xl mx-auto space-y-6">
         {toastMessage && (
-          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-md flex items-center justify-between">
+          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-md shadow-md flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4" />
               <span>{toastMessage}</span>
@@ -72,9 +72,9 @@ export default function AdminProfilePage() {
           </div>
         )}
 
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-brand text-white flex items-center justify-center font-black text-2xl shadow-md">
+            <div className="w-16 h-16 rounded-lg bg-gradient-brand text-white flex items-center justify-center font-bold text-2xl shadow-md">
               {fullName?.charAt(0) || "A"}
             </div>
             <div className="space-y-1">
@@ -103,7 +103,7 @@ export default function AdminProfilePage() {
           <div className="flex items-center space-x-2">
             <Link
               href="/admin"
-              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition"
+              className="px-4 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-brand-600 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-md shadow-sm transition"
             >
               Admin Panel →
             </Link>
@@ -111,7 +111,7 @@ export default function AdminProfilePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="md:col-span-2 bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <User className="w-4 h-4 text-brand-600 dark:text-brand-400" />
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">Administrator Identity</h3>
@@ -127,7 +127,7 @@ export default function AdminProfilePage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Anamika Limbu (Admin)"
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   required
                 />
               </div>
@@ -141,7 +141,7 @@ export default function AdminProfilePage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+977-9801122334"
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-mono font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-mono font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500"
                   required
                 />
               </div>
@@ -153,7 +153,7 @@ export default function AdminProfilePage() {
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900 dark:text-slate-100"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs font-semibold text-slate-900 dark:text-slate-100"
                 >
                   <option value="en">English (US/UK)</option>
                   <option value="ne">नेपाली (Nepali)</option>
@@ -164,7 +164,7 @@ export default function AdminProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold rounded-xl transition shadow-sm flex items-center space-x-1.5 disabled:opacity-50"
+                  className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold rounded-md transition shadow-sm flex items-center space-x-1.5 disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -178,7 +178,7 @@ export default function AdminProfilePage() {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 text-xs">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 text-xs">
               <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
                 <Shield className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                 <h4 className="font-bold text-slate-900 dark:text-slate-100">Security & Privileges</h4>
