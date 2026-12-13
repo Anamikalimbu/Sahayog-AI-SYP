@@ -179,9 +179,9 @@ export default function AdminSettingsPage() {
     <AppLayout allowedRoles={["admin"]} title="System Administration & Engine Settings">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex items-center justify-between">
           <div className="flex items-center space-x-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold text-xl shadow-xs">
+            <div className="w-12 h-12 rounded-lg bg-brand-100 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold text-xl shadow-xs">
               <Settings className="w-6 h-6" />
             </div>
             <div>
@@ -196,14 +196,14 @@ export default function AdminSettingsPage() {
 
           <div className="hidden sm:flex items-center space-x-2">
             <span className="inline-flex items-center space-x-1.5 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 rounded-full text-xs font-bold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>Core Engine Active</span>
             </span>
           </div>
         </div>
 
         {error && (
-          <div className="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 rounded-2xl text-xs font-bold flex items-center justify-between shadow-2xs">
+          <div className="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 rounded-lg text-xs font-bold flex items-center justify-between shadow-2xs">
             <div className="flex items-center space-x-2">
               <AlertTriangle className="w-4 h-4 text-red-600 dark:text-red-400" />
               <span>{error}</span>
@@ -215,7 +215,7 @@ export default function AdminSettingsPage() {
         )}
 
         {savedSuccess && (
-          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 rounded-2xl text-xs font-bold flex items-center justify-between shadow-2xs animate-in fade-in duration-200">
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 rounded-lg text-xs font-bold flex items-center justify-between shadow-2xs animate-in fade-in duration-200">
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>System engine settings saved and hot-reloaded successfully.</span>
@@ -227,14 +227,14 @@ export default function AdminSettingsPage() {
         )}
 
         {loading ? (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-800">
+          <div className="bg-white dark:bg-slate-900 rounded-lg p-12 text-center border border-slate-200 dark:border-slate-800">
             <Loader2 className="w-8 h-8 text-brand-600 dark:text-brand-400 animate-spin mx-auto mb-2" />
             <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Loading system settings...</p>
           </div>
         ) : (
           <form onSubmit={handleSave} className="space-y-6">
             {/* Section 1: AI NLP & Duplicate Detection Heuristics */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center space-x-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <Brain className="w-5 h-5 text-brand-600 dark:text-brand-400" />
                 <div>
@@ -253,7 +253,7 @@ export default function AdminSettingsPage() {
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       AI Auto-Extraction Confidence Threshold:
                     </label>
-                    <span className="font-mono text-xs font-black text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
                       {aiConfidenceThreshold}%
                     </span>
                   </div>
@@ -276,7 +276,7 @@ export default function AdminSettingsPage() {
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       Spatial Duplicate Detection Radius:
                     </label>
-                    <span className="font-mono text-xs font-black text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
                       {duplicateRadiusMeters} meters
                     </span>
                   </div>
@@ -299,7 +299,7 @@ export default function AdminSettingsPage() {
                     <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
                       Duplicate Temporal Sliding Window:
                     </label>
-                    <span className="font-mono text-xs font-black text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-950/70 px-2 py-0.5 rounded">
                       {duplicateWindowHours} hours
                     </span>
                   </div>
@@ -317,7 +317,7 @@ export default function AdminSettingsPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                <div className="flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md">
                   <div>
                     <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Demo Synthetic Mode</p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -336,7 +336,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Section 2: Volunteer & Dispatch Governance */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center space-x-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <Users className="w-5 h-5 text-brand-600 dark:text-brand-400" />
                 <div>
@@ -350,7 +350,7 @@ export default function AdminSettingsPage() {
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl">
+                <div className="flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md">
                   <div>
                     <p className="text-xs font-bold text-slate-800 dark:text-slate-100">
                       Auto-Approve Registered Volunteers
@@ -371,7 +371,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Section 3: Rate Limiting & Public Anti-Spam */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
               <div className="flex items-center space-x-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <Shield className="w-5 h-5 text-brand-600 dark:text-brand-400" />
                 <div>
@@ -393,7 +393,7 @@ export default function AdminSettingsPage() {
                     type="number"
                     value={rateLimitMaxPerMin}
                     onChange={(e) => setRateLimitMaxPerMin(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 font-mono"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs text-slate-800 dark:text-slate-100 font-mono"
                   />
                 </div>
 
@@ -405,7 +405,7 @@ export default function AdminSettingsPage() {
                     value={auditLogRetentionDays}
                     onChange={(e) => setAuditLogRetentionDays(e.target.value)}
                     aria-label="Audit Log Retention Period"
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs text-slate-800 dark:text-slate-100"
                   >
                     <option value="90">90 Days</option>
                     <option value="180">180 Days</option>
@@ -421,7 +421,7 @@ export default function AdminSettingsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-xs transition disabled:opacity-50"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-md shadow-xs transition disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 <span>{saving ? "Saving Changes..." : "Save Configuration"}</span>
@@ -431,7 +431,7 @@ export default function AdminSettingsPage() {
         )}
 
         {/* Section 4: Resource Types Governance (Admin CRUD) */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-5">
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div className="flex items-center space-x-2.5">
               <HardDrive className="w-5 h-5 text-brand-600 dark:text-brand-400" />
@@ -448,7 +448,7 @@ export default function AdminSettingsPage() {
             <button
               type="button"
               onClick={() => setAddingType(!addingType)}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900 font-bold text-xs rounded-xl transition"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900 font-bold text-xs rounded-md transition"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{addingType ? "Cancel" : "Add Resource Type"}</span>
@@ -456,20 +456,20 @@ export default function AdminSettingsPage() {
           </div>
 
           {rtError && (
-            <div className="p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl text-xs font-semibold">
+            <div className="p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-md text-xs font-semibold">
               {rtError}
             </div>
           )}
 
           {rtSuccess && (
-            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 rounded-xl text-xs font-semibold">
+            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 rounded-md text-xs font-semibold">
               {rtSuccess}
             </div>
           )}
 
           {/* Add Form */}
           {addingType && (
-            <form onSubmit={handleCreateResourceType} className="p-4 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 rounded-xl space-y-3">
+            <form onSubmit={handleCreateResourceType} className="p-4 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 rounded-md space-y-3">
               <h4 className="text-xs font-bold text-brand-900 dark:text-brand-200">Create New Resource Type</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
@@ -478,20 +478,20 @@ export default function AdminSettingsPage() {
                   placeholder="Type Name (e.g., fuel, blankets)"
                   value={newTypeName}
                   onChange={(e) => setNewTypeName(e.target.value)}
-                  className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
                 <input
                   type="text"
                   placeholder="Description (Optional)"
                   value={newTypeDesc}
                   onChange={(e) => setNewTypeDesc(e.target.value)}
-                  className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition"
+                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold transition"
                 >
                   Create Type
                 </button>
@@ -500,7 +500,7 @@ export default function AdminSettingsPage() {
           )}
 
           {/* List of Resource Types */}
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-100 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="divide-y divide-slate-100 dark:divide-slate-800 border border-slate-100 dark:border-slate-800 rounded-md overflow-hidden">
             {resourceTypes.length === 0 ? (
               <p className="p-4 text-xs text-slate-400 dark:text-slate-500 text-center">No resource types defined yet.</p>
             ) : (
