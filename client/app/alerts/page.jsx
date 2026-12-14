@@ -58,7 +58,7 @@ export default function AlertsPage() {
     const l = (level || "").toLowerCase();
     if (l === "critical") {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800 uppercase">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800 uppercase">
           <ShieldAlert className="w-3.5 h-3.5" />
           <span>Critical Alert</span>
         </span>
@@ -66,14 +66,14 @@ export default function AlertsPage() {
     }
     if (l === "warning") {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase">
           <AlertTriangle className="w-3.5 h-3.5" />
           <span>Warning Watch</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 uppercase">
+      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 uppercase">
         <Info className="w-3.5 h-3.5" />
         <span>Advisory</span>
       </span>
@@ -98,15 +98,13 @@ export default function AlertsPage() {
           </span>
         </div>
       </header>
-
-      {/* Main Content */}
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
         <div>
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
             <BellRing className="w-3.5 h-3.5" />
             <span>Public Civil Advisories</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-slate-100 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-slate-100 tracking-tight">
             Active Hazard Bulletins across Nepal
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -115,7 +113,7 @@ export default function AlertsPage() {
         </div>
 
         {/* Filter Bar */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -123,7 +121,7 @@ export default function AlertsPage() {
               value={districtFilter}
               onChange={(e) => setDistrictFilter(e.target.value)}
               placeholder="Search by district name..."
-              className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-md text-xs text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
 
@@ -133,7 +131,7 @@ export default function AlertsPage() {
                 key={lvl}
                 type="button"
                 onClick={() => setLevelFilter(lvl)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition ${
+                className={`px-3 py-1.5 rounded-md text-xs font-bold capitalize transition ${
                   levelFilter === lvl
                     ? "bg-brand-600 text-white shadow-xs"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100"
@@ -149,11 +147,11 @@ export default function AlertsPage() {
         {loading ? (
           <div className="space-y-4">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-28 bg-slate-200/60 dark:bg-slate-800/60 rounded-3xl animate-pulse" />
+              <div key={n} className="h-28 bg-slate-200/60 dark:bg-slate-800/60 rounded-lg" />
             ))}
           </div>
         ) : filteredAlerts.length === 0 ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 text-xs">
             No active alerts matching your search criteria.
           </div>
         ) : (
@@ -161,13 +159,13 @@ export default function AlertsPage() {
             {filteredAlerts.map((alert) => (
               <div
                 key={alert.id}
-                className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition space-y-2.5"
+                className="p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2.5">
                     {getLevelBadge(alert.level)}
                     {alert.district && (
-                      <span className="inline-flex items-center space-x-1 text-xs font-extrabold text-slate-800 dark:text-slate-200">
+                      <span className="inline-flex items-center space-x-1 text-xs font-semibold text-slate-800 dark:text-slate-200">
                         <MapPin className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
                         <span>{alert.district} District</span>
                       </span>
@@ -181,7 +179,7 @@ export default function AlertsPage() {
                   </span>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-slate-100">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">
                   {locale === "ne" ? alert.title_ne || alert.title : alert.title}
                 </h3>
 
