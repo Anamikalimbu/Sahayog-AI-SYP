@@ -88,17 +88,17 @@ export default function CitizenAlertsPage() {
     >
       <div className="space-y-6">
         {/* Banner */}
-        <div className="bg-gradient-hero rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+        <div className="bg-gradient-hero rounded-lg p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-xs rounded-full text-xs font-bold mb-3">
-              <Radio className="w-3.5 h-3.5 animate-pulse" />
+            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs font-bold mb-3">
+              <Radio className="w-3.5 h-3.5" />
               <span>
                 {locale === "ne"
                   ? "प्रत्यक्ष विपद् पूर्वसूचना प्रणाली"
                   : "Live Crisis Bulletin & Advisory Feed"}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight">
               {locale === "ne"
                 ? "नेपाल विपद् सतर्कता तथा सुरक्षा बुलेटिन"
                 : "Nepal Disaster Alerts & Emergency Bulletins"}
@@ -115,7 +115,7 @@ export default function CitizenAlertsPage() {
         </div>
 
         {/* Filters & Search */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             {/* Search input */}
             <div className="sm:col-span-6 relative">
@@ -129,7 +129,7 @@ export default function CitizenAlertsPage() {
                     ? "चेतावनी, जिल्ला वा जोखिम खोज्नुहोस्..."
                     : "Search bulletins by keyword, river basin, district..."
                 }
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               />
             </div>
 
@@ -139,7 +139,7 @@ export default function CitizenAlertsPage() {
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
                 aria-label="Filter by district"
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               >
                 {DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -155,7 +155,7 @@ export default function CitizenAlertsPage() {
                 value={selectedSeverity}
                 onChange={(e) => setSelectedSeverity(e.target.value)}
                 aria-label="Filter by severity level"
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition capitalize"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition capitalize"
               >
                 {SEVERITIES.map((s) => (
                   <option key={s} value={s}>
@@ -173,12 +173,12 @@ export default function CitizenAlertsPage() {
 
         {/* Alerts Grid */}
         {loading ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
             <div className="inline-block animate-spin w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full mb-3" />
             <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Loading live crisis advisories...</p>
           </div>
         ) : filteredAlerts.length === 0 ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2">
             <Info className="w-8 h-8 text-slate-400 dark:text-slate-500 mx-auto" />
             <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No matching advisories found</p>
             <p className="text-xs text-slate-400 dark:text-slate-500">
@@ -198,7 +198,7 @@ export default function CitizenAlertsPage() {
               return (
                 <div
                   key={alert.id || alert.title}
-                  className={`bg-white dark:bg-slate-900 rounded-2xl p-5 border shadow-xs transition hover:shadow-md flex flex-col justify-between ${
+                  className={`bg-white dark:bg-slate-900 rounded-lg p-5 border shadow-xs transition hover:shadow-md flex flex-col justify-between ${
                     isCrit
                       ? "border-red-300 dark:border-red-800 ring-1 ring-red-100 dark:ring-red-900/40"
                       : isWarn
@@ -210,7 +210,7 @@ export default function CitizenAlertsPage() {
                     {/* Header tags */}
                     <div className="flex items-center justify-between">
                       <span
-                        className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-md text-[10px] font-black uppercase tracking-wider ${
+                        className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                           isCrit
                             ? "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300"
                             : isWarn
@@ -259,10 +259,10 @@ export default function CitizenAlertsPage() {
         )}
 
         {/* Emergency Hotline Assistance Card */}
-        <div className="p-4 sm:p-5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center font-bold shrink-0">
-              <PhoneCall className="w-5 h-5 animate-pulse" />
+            <div className="w-10 h-10 rounded-md bg-red-600 text-white flex items-center justify-center font-bold shrink-0">
+              <PhoneCall className="w-5 h-5" />
             </div>
             <div>
               <p className="font-bold text-slate-900 dark:text-slate-100 text-sm">
@@ -278,13 +278,13 @@ export default function CitizenAlertsPage() {
           <div className="flex items-center space-x-2">
             <a
               href="tel:100"
-              className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition"
+              className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-md transition"
             >
               Call 100
             </a>
             <Link
               href="/citizen/report"
-              className="px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold rounded-xl transition"
+              className="px-3 py-1.5 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold rounded-md transition"
             >
               Report Incident
             </Link>
