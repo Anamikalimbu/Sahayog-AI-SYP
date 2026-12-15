@@ -96,9 +96,9 @@ export default function CoordinatorIncidentsPage() {
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Incidents Intelligence Hub">
       <div className="space-y-6">
         {/* Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
@@ -109,14 +109,14 @@ export default function CoordinatorIncidentsPage() {
             </div>
           </div>
 
-          <div className="text-xs font-semibold px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl">
+          <div className="text-xs font-semibold px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-md">
             {totalCount} Total Reports Cataloged
           </div>
         </div>
 
         {/* Toast */}
         {toastMessage && (
-          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-md flex items-center justify-between">
+          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-md shadow-md flex items-center justify-between">
             <span>{toastMessage}</span>
             <button onClick={() => setToastMessage(null)} className="text-white font-bold ml-2">
               ×
@@ -125,7 +125,7 @@ export default function CoordinatorIncidentsPage() {
         )}
 
         {/* Filters Strip */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             {/* Search */}
             <div className="relative flex-1 max-w-md">
@@ -135,7 +135,7 @@ export default function CoordinatorIncidentsPage() {
                 placeholder="Search by keywords, location, or tracking ID (SG-xxxx)..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -145,7 +145,7 @@ export default function CoordinatorIncidentsPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
               >
                 <option value="priority">Priority Score</option>
                 <option value="created">Reported Date</option>
@@ -210,7 +210,7 @@ export default function CoordinatorIncidentsPage() {
             description="Adjust search terms or reset filters to see crisis reports."
           />
         ) : (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-slate-600 dark:text-slate-300">
                 <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase border-b border-slate-200 dark:border-slate-800">
@@ -296,7 +296,7 @@ export default function CoordinatorIncidentsPage() {
                               item.verification_state === "verified"
                                 ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
                                 : item.verification_state === "needs_review"
-                                ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 animate-pulse"
+                                ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
                                 : item.verification_state === "rejected"
                                 ? "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300"
                                 : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"

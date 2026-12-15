@@ -171,7 +171,7 @@ export default function CoordinatorDashboardPage() {
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Coordinator Command Dashboard">
       <div className="space-y-6">
         {/* Filters & Live Status Strip */}
-        <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <div className="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400">
               <Filter className="w-4 h-4 text-slate-400 dark:text-slate-500" />
@@ -180,7 +180,7 @@ export default function CoordinatorDashboardPage() {
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <option value="all">All Crisis Types</option>
               <option value="flood">Flood</option>
@@ -194,7 +194,7 @@ export default function CoordinatorDashboardPage() {
             <select
               value={filterUrgency}
               onChange={(e) => setFilterUrgency(e.target.value)}
-              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <option value="all">All Urgencies</option>
               <option value="critical">Critical</option>
@@ -208,7 +208,7 @@ export default function CoordinatorDashboardPage() {
             <button
               onClick={fetchData}
               disabled={refreshing}
-              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl transition"
+              className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-md transition"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-brand-600 dark:text-brand-400" : ""}`} />
               <span>Refresh</span>
@@ -221,24 +221,24 @@ export default function CoordinatorDashboardPage() {
 
         {/* 4 Stat KPI Cards (Wireframe 1) */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
               Total Incidents
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+              <span className="text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-slate-100">
                 {totalIncidents}
               </span>
               <span className="text-xs text-brand-600 dark:text-brand-400 font-semibold">Active Cycle</span>
             </div>
           </div>
 
-          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wider block mb-1">
               Pending Verification
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl sm:text-3xl font-extrabold text-amber-700 dark:text-amber-400">
+              <span className="text-2xl sm:text-3xl font-semibold text-amber-700 dark:text-amber-400">
                 {pendingVerification}
               </span>
               <span className="text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/70 px-2 py-0.5 rounded-lg font-bold border border-amber-200 dark:border-amber-800">
@@ -247,24 +247,24 @@ export default function CoordinatorDashboardPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider block mb-1">
               Active Missions Dispatched
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">
+              <span className="text-2xl sm:text-3xl font-semibold text-brand-600 dark:text-brand-400">
                 {inProgressMissions}
               </span>
               <span className="text-xs text-slate-400 dark:text-slate-500">Field units</span>
             </div>
           </div>
 
-          <div className="bg-gradient-soft p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div className="bg-gradient-soft p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
             <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider block mb-1">
               Resolved & Closed
             </span>
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl sm:text-3xl font-extrabold text-emerald-700 dark:text-emerald-400">
+              <span className="text-2xl sm:text-3xl font-semibold text-emerald-700 dark:text-emerald-400">
                 {resolvedCount}
               </span>
               <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">Verified</span>
@@ -273,7 +273,7 @@ export default function CoordinatorDashboardPage() {
         </div>
 
         {/* Live Operational Incident Map */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
           <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <MapPin className="w-4 h-4 text-red-600 dark:text-red-400" />
@@ -349,7 +349,7 @@ export default function CoordinatorDashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left 2 Cols: Priority Response Queue */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
@@ -388,7 +388,7 @@ export default function CoordinatorDashboardPage() {
                     return (
                       <div
                         key={inc.id}
-                        className={`p-4 rounded-xl border transition space-y-3 ${
+                        className={`p-4 rounded-md border transition space-y-3 ${
                           isCritical
                             ? "border-red-200 dark:border-red-900 bg-red-50/20 dark:bg-red-950/20 hover:bg-red-50/40 dark:hover:bg-red-950/30"
                             : isHigh
@@ -505,7 +505,7 @@ export default function CoordinatorDashboardPage() {
           {/* Right 1 Col: Intelligence Panels */}
           <div className="space-y-6">
             {/* Needs Review (Low AI Confidence) Card */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <div className="flex items-center space-x-2">
                 <Brain className="w-4 h-4 text-amber-500 dark:text-amber-400" />
                 <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -517,7 +517,7 @@ export default function CoordinatorDashboardPage() {
               </p>
 
               {needsReviewIncidents.length === 0 ? (
-                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-center text-xs text-slate-400 dark:text-slate-500">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-md text-center text-xs text-slate-400 dark:text-slate-500">
                   No flagged reports requiring immediate review.
                 </div>
               ) : (
@@ -526,7 +526,7 @@ export default function CoordinatorDashboardPage() {
                     <Link
                       key={item.id}
                       href={`/coordinator/incidents/${item.id}`}
-                      className="block p-3 bg-amber-50/40 dark:bg-amber-950/30 hover:bg-amber-50/80 dark:hover:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-xl text-xs space-y-1 transition"
+                      className="block p-3 bg-amber-50/40 dark:bg-amber-950/30 hover:bg-amber-50/80 dark:hover:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-md text-xs space-y-1 transition"
                     >
                       <div className="flex justify-between font-semibold">
                         <span className="text-slate-800 dark:text-slate-100 font-mono">{item.public_id}</span>
@@ -543,7 +543,7 @@ export default function CoordinatorDashboardPage() {
             </div>
 
             {/* Duplicate Candidates Card */}
-            <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <div className="flex items-center space-x-2">
                 <Copy className="w-4 h-4 text-brand-500 dark:text-brand-400" />
                 <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -555,7 +555,7 @@ export default function CoordinatorDashboardPage() {
               </p>
 
               {displayDuplicates.length === 0 ? (
-                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-center text-xs text-slate-400 dark:text-slate-500">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-md text-center text-xs text-slate-400 dark:text-slate-500">
                   No spatial duplicate pairs detected.
                 </div>
               ) : (
@@ -569,7 +569,7 @@ export default function CoordinatorDashboardPage() {
                     return (
                       <div
                         key={idx}
-                        className="p-3 bg-brand-50/30 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-800 rounded-xl text-xs space-y-1.5"
+                        className="p-3 bg-brand-50/30 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-800 rounded-md text-xs space-y-1.5"
                       >
                         <div className="flex justify-between font-semibold">
                           <span className="text-brand-900 dark:text-brand-200 font-mono">
@@ -601,7 +601,7 @@ export default function CoordinatorDashboardPage() {
             </div>
 
             {/* Staging Summary Link */}
-            <div className="p-4 bg-gradient-hero text-white rounded-2xl space-y-2 border border-slate-800">
+            <div className="p-4 bg-gradient-hero text-white rounded-lg space-y-2 border border-slate-800">
               <div className="flex items-center space-x-2">
                 <Package className="w-4 h-4 text-brand-400" />
                 <h5 className="font-bold text-xs uppercase tracking-wider text-slate-300">
@@ -624,8 +624,8 @@ export default function CoordinatorDashboardPage() {
 
         {/* Modal: Review & Merge Duplicate Incidents */}
         {activeMergeCandidate && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 space-y-4">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-md max-w-lg w-full p-6 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                 <div className="flex items-center space-x-2">
                   <Copy className="w-5 h-5 text-brand-600 dark:text-brand-400" />
@@ -641,14 +641,14 @@ export default function CoordinatorDashboardPage() {
                 </button>
               </div>
 
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+              <div className="p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-md text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
                 <span className="font-bold block mb-0.5">Human-In-The-Loop Protocol:</span>
                 AI detected spatial and textual overlap ({activeMergeCandidate.distance_meters ? `${Math.round(activeMergeCandidate.distance_meters)}m` : "<500m"} distance, {Math.round(activeMergeCandidate.match_score || 85)}% match). 
                 Merging will combine needs and demographics into the Primary report, and archive the Duplicate report with an immutable audit link.
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl space-y-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md space-y-1">
                   <span className="font-bold text-brand-700 dark:text-brand-400 block uppercase tracking-wider text-[10px]">
                     Primary (Active)
                   </span>
@@ -660,7 +660,7 @@ export default function CoordinatorDashboardPage() {
                   </p>
                 </div>
 
-                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl space-y-1">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md space-y-1">
                   <span className="font-bold text-slate-500 dark:text-slate-400 block uppercase tracking-wider text-[10px]">
                     Duplicate (To Archive)
                   </span>
@@ -674,7 +674,7 @@ export default function CoordinatorDashboardPage() {
               </div>
 
               {activeMergeCandidate.merge_preview && (
-                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl text-xs space-y-2">
+                <div className="p-3 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md text-xs space-y-2">
                   <span className="font-bold text-slate-700 dark:text-slate-200 block">
                     Combined Intelligence Preview:
                   </span>
@@ -700,7 +700,7 @@ export default function CoordinatorDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setActiveMergeCandidate(null)}
-                  className="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold rounded-xl text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+                  className="px-4 py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold rounded-md text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition"
                 >
                   Cancel
                 </button>
@@ -708,7 +708,7 @@ export default function CoordinatorDashboardPage() {
                   type="button"
                   disabled={merging}
                   onClick={handleExecuteMerge}
-                  className="px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold rounded-xl text-xs transition flex items-center space-x-1.5 disabled:opacity-50"
+                  className="px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold rounded-md text-xs transition flex items-center space-x-1.5 disabled:opacity-50"
                 >
                   {merging && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{merging ? "Merging..." : "Confirm & Execute Merge"}</span>
