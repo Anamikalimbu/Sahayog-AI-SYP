@@ -213,9 +213,9 @@ export default function ChatPage() {
     >
       <div className="max-w-4xl mx-auto space-y-4">
         {/* Header Hero Banner */}
-        <div className="bg-gradient-hero text-white p-6 rounded-3xl shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-gradient-hero text-white p-6 rounded-lg shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-brand flex items-center justify-center shadow-inner shrink-0">
+            <div className="w-12 h-12 rounded-lg bg-gradient-brand flex items-center justify-center shadow-inner shrink-0">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -234,14 +234,14 @@ export default function ChatPage() {
           <div className="flex items-center space-x-2 shrink-0">
             <button
               onClick={handleReset}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-semibold transition"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-md text-xs font-semibold transition"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Reset Chat</span>
             </button>
             <a
               href="tel:100"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold shadow-sm transition"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md text-xs font-bold shadow-sm transition"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Police 100</span>
@@ -250,7 +250,7 @@ export default function ChatPage() {
         </div>
 
         {/* Emergency Disclaimer */}
-        <div className="p-3.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-2xl flex items-center space-x-2.5 text-xs text-amber-900 dark:text-amber-300">
+        <div className="p-3.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-lg flex items-center space-x-2.5 text-xs text-amber-900 dark:text-amber-300">
           <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
           <span>
             <strong>Official Protocol Reminder:</strong> Sahayog AI coordinates community intelligence and does not replace official Nepal Armed Police or National Emergency Operations. In immediate peril, call <strong>100</strong> (Police) or <strong>102</strong> (Ambulance).
@@ -258,7 +258,7 @@ export default function ChatPage() {
         </div>
 
         {/* Chat Window Card */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-[650px] overflow-hidden">
+        <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col h-[650px] overflow-hidden">
           {/* Scrollable Conversation Stream */}
           <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50/40 dark:bg-slate-950/40">
             {messages.map((msg) => {
@@ -271,7 +271,7 @@ export default function ChatPage() {
                   }`}
                 >
                   <div
-                    className={`w-9 h-9 rounded-xl shrink-0 flex items-center justify-center font-bold text-sm ${
+                    className={`w-9 h-9 rounded-md shrink-0 flex items-center justify-center font-bold text-sm ${
                       isUser
                         ? "bg-brand-600 text-white"
                         : "bg-gradient-brand text-white shadow-xs"
@@ -282,7 +282,7 @@ export default function ChatPage() {
 
                   <div className={`max-w-[80%] space-y-2.5`}>
                     <div
-                      className={`p-4 rounded-2xl shadow-xs leading-relaxed ${
+                      className={`p-4 rounded-lg shadow-xs leading-relaxed ${
                         isUser
                           ? "bg-brand-600 text-white rounded-tr-none text-sm"
                           : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-none"
@@ -302,7 +302,7 @@ export default function ChatPage() {
                           <a
                             key={i}
                             href={`tel:${c.number}`}
-                            className="inline-flex items-center space-x-1 px-3 py-1 bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold rounded-xl border border-red-200 dark:border-red-800 transition"
+                            className="inline-flex items-center space-x-1 px-3 py-1 bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold rounded-md border border-red-200 dark:border-red-800 transition"
                           >
                             <Phone className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                             <span>{c.name}: {c.number}</span>
@@ -318,7 +318,7 @@ export default function ChatPage() {
                           <button
                             key={i}
                             onClick={() => router.push(act.url)}
-                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 text-xs font-semibold rounded-xl border border-brand-200 dark:border-brand-800 transition shadow-2xs"
+                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 bg-brand-50 hover:bg-brand-100 dark:bg-brand-950/60 dark:hover:bg-brand-900/60 text-brand-800 dark:text-brand-300 text-xs font-semibold rounded-md border border-brand-200 dark:border-brand-800 transition shadow-2xs"
                           >
                             <span>{act.label}</span>
                             <ExternalLink className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 ml-0.5" />
@@ -341,10 +341,10 @@ export default function ChatPage() {
 
             {loading && (
               <div className="flex items-start space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-brand text-white flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-md bg-gradient-brand text-white flex items-center justify-center shrink-0">
                   <Bot className="w-5 h-5" />
                 </div>
-                <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-none shadow-xs flex items-center space-x-2.5 text-slate-500 dark:text-slate-400">
+                <div className="p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg rounded-tl-none shadow-xs flex items-center space-x-2.5 text-slate-500 dark:text-slate-400">
                   <Loader2 className="w-4 h-4 animate-spin text-brand-600 dark:text-brand-400" />
                   <span className="text-xs font-medium">Retrieving crisis intelligence and safety SOPs...</span>
                 </div>
@@ -389,12 +389,12 @@ export default function ChatPage() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={loading}
-                className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
+                className="flex-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="px-5 py-3 rounded-2xl bg-gradient-brand hover:bg-gradient-brand-strong disabled:opacity-40 text-white font-bold text-sm flex items-center space-x-1.5 shadow-sm transition shrink-0"
+                className="px-5 py-3 rounded-lg bg-gradient-brand hover:bg-gradient-brand-strong disabled:opacity-40 text-white font-bold text-sm flex items-center space-x-1.5 shadow-sm transition shrink-0"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
