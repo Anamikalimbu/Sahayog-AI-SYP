@@ -29,7 +29,7 @@ export default function ReportSubmittedPage({ params }) {
 
   return (
     <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report Confirmation">
-      <div className="max-w-xl mx-auto my-8 bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+      <div className="max-w-xl mx-auto my-8 bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm text-center">
         {/* Success Icon */}
         <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-5 shadow-sm">
           <CheckCircle className="w-10 h-10" />
@@ -43,12 +43,12 @@ export default function ReportSubmittedPage({ params }) {
         </p>
 
         {/* Public ID Box (Wireframe 5b) */}
-        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 mb-6 text-center max-w-sm mx-auto">
+        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg p-5 mb-6 text-center max-w-sm mx-auto">
           <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider block mb-1">
             Your Tracking ID
           </span>
           <div className="flex items-center justify-center space-x-2">
-            <span className="text-3xl font-mono font-extrabold text-brand-600 dark:text-brand-400 tracking-tight">
+            <span className="text-3xl font-mono font-semibold text-brand-600 dark:text-brand-400 tracking-tight">
               {publicId}
             </span>
             <button
@@ -65,7 +65,7 @@ export default function ReportSubmittedPage({ params }) {
         </div>
 
         {/* 4-Step Status Tracker (Wireframe 5b) */}
-        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-4 mb-6 text-left">
+        <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md p-4 mb-6 text-left">
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider mb-3">
             Response Progress
           </p>
@@ -81,7 +81,7 @@ export default function ReportSubmittedPage({ params }) {
 
             {/* Step 2 */}
             <div className="flex flex-col items-center">
-              <span className="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 flex items-center justify-center text-xs font-bold mb-1 animate-pulse">
+              <span className="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 flex items-center justify-center text-xs font-bold mb-1">
                 2
               </span>
               <span className="font-semibold text-slate-600 dark:text-slate-300">Verification</span>
@@ -109,7 +109,7 @@ export default function ReportSubmittedPage({ params }) {
         </div>
 
         {/* Emergency services reminder (Core Requirement) */}
-        <div className="p-4 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-xl flex items-start space-x-3 text-xs text-amber-900 dark:text-amber-200 mb-8 text-left">
+        <div className="p-4 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-md flex items-start space-x-3 text-xs text-amber-900 dark:text-amber-200 mb-8 text-left">
           <PhoneCall className="w-4 h-4 text-amber-700 dark:text-amber-400 flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-bold">Urgent Emergency Reminder</p>
@@ -123,7 +123,7 @@ export default function ReportSubmittedPage({ params }) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href={`/citizen/track?id=${publicId}`}
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl shadow-sm transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-md shadow-sm transition"
           >
             <Search className="w-4 h-4" />
             <span>Track This Report</span>
@@ -131,7 +131,7 @@ export default function ReportSubmittedPage({ params }) {
 
           <Link
             href="/citizen"
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-xl transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-md transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Dashboard</span>

@@ -77,7 +77,7 @@ function TrackStatusContent() {
     <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Track Report Status">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Search Banner */}
-        <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="bg-white dark:bg-slate-900 p-6 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">
             Track Incident Progress
           </h2>
@@ -93,13 +93,13 @@ function TrackStatusContent() {
                 value={searchId}
                 onChange={(e) => setSearchId(e.target.value)}
                 placeholder="Enter Report ID (e.g. SG-0001)"
-                className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full pl-9 pr-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm font-mono text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition disabled:opacity-70"
+              className="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-md shadow-sm transition disabled:opacity-70"
             >
               {loading ? "Searching..." : "Track"}
             </button>
@@ -107,7 +107,7 @@ function TrackStatusContent() {
         </div>
 
         {error && (
-          <div className="p-5 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-2xl text-xs text-red-700 dark:text-red-300 flex items-start space-x-3">
+          <div className="p-5 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-lg text-xs text-red-700 dark:text-red-300 flex items-start space-x-3">
             <AlertTriangle className="w-4 h-4 text-red-500 dark:text-red-400 flex-shrink-0 mt-0.5" />
             <div>
               <p className="font-bold">Tracking ID Not Found</p>
@@ -121,7 +121,7 @@ function TrackStatusContent() {
 
         {/* Results Card & Timeline */}
         {incident && (
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden space-y-6 p-6 sm:p-8">
+          <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden space-y-6 p-6 sm:p-8">
             {/* Header info */}
             <div className="border-b border-slate-100 dark:border-slate-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -152,7 +152,7 @@ function TrackStatusContent() {
             </div>
 
             {/* Description Card */}
-            <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-md border border-slate-200 dark:border-slate-800 text-xs">
               <span className="text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider text-[10px]">
                 Original Report Text
               </span>
@@ -163,7 +163,7 @@ function TrackStatusContent() {
 
             {/* Attached Photos */}
             {incident.media && incident.media.length > 0 && (
-              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+              <div className="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-md border border-slate-200 dark:border-slate-800 text-xs">
                 <span className="text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider text-[10px] block mb-2">
                   Attached Photos ({incident.media.length})
                 </span>
@@ -178,12 +178,12 @@ function TrackStatusContent() {
                         href={fileSrc}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:opacity-90 transition"
+                        className="block group rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:opacity-90 transition"
                       >
                         <img
                           src={fileSrc}
                           alt="Report photo"
-                          className="w-full h-28 object-cover group-hover:scale-105 transition duration-200"
+                          className="w-full h-28 object-cover transition duration-200"
                         />
                       </a>
                     );
