@@ -294,21 +294,21 @@ export default function ReportCrisisPage() {
     return (
       <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report Saved Offline">
         <div className="max-w-xl mx-auto py-12 px-4 text-center">
-          <div className="w-16 h-16 bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm">
+          <div className="w-16 h-16 bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 rounded-lg flex items-center justify-center mx-auto mb-6 shadow-sm">
             <WifiOff className="w-8 h-8" />
           </div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">Saved Offline</h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
             You are currently offline or experiencing network connectivity issues. Your crisis report has been safely saved on your device, and <strong>will send automatically</strong> as soon as your connection is restored.
           </p>
-          <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-xl p-4 mb-6 text-left">
+          <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-md p-4 mb-6 text-left">
             <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Tracking ID (Offline Reference)</p>
             <p className="text-xs font-mono text-slate-800 dark:text-slate-200 break-all select-all font-medium">{savedOfflineUuid}</p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => router.push("/citizen")}
-              className="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-sm"
+              className="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold transition shadow-sm"
             >
               Go to Citizen Dashboard
             </button>
@@ -322,7 +322,7 @@ export default function ReportCrisisPage() {
                 setVulnerableGroups([]);
                 setMediaFiles([]);
               }}
-              className="w-full sm:w-auto px-6 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition"
+              className="w-full sm:w-auto px-6 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-md text-xs font-bold transition"
             >
               Submit Another Report
             </button>
@@ -336,7 +336,7 @@ export default function ReportCrisisPage() {
     <AppLayout allowedRoles={["citizen", "volunteer", "coordinator", "admin"]} title="Report a Crisis">
       <div className="max-w-4xl mx-auto">
         {/* Wizard Stepper Bar */}
-        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
+        <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
           <div className="flex items-center justify-between max-w-lg mx-auto">
             <div className="flex items-center space-x-2">
               <span
@@ -390,14 +390,14 @@ export default function ReportCrisisPage() {
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-xl flex items-start space-x-3 text-xs text-red-700 dark:text-red-300">
+          <div className="mb-6 p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-md flex items-start space-x-3 text-xs text-red-700 dark:text-red-300">
             <ShieldAlert className="w-4 h-4 flex-shrink-0 text-red-500 dark:text-red-400 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         {draftSavedMessage && (
-          <div className="mb-6 p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 flex items-center space-x-2">
+          <div className="mb-6 p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-md text-xs text-emerald-800 dark:text-emerald-300 flex items-center space-x-2">
             <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{draftSavedMessage}</span>
           </div>
@@ -405,7 +405,7 @@ export default function ReportCrisisPage() {
 
         {/* STEP 1: Details */}
         {step === 1 && (
-          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Step 1: Emergency Details</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -423,7 +423,7 @@ export default function ReportCrisisPage() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="What happened? (e.g. Flooding has entered 10 houses in Prakashpur. 14 people trapped on school roof. Water level rising quickly.)"
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900"
+                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900"
               ></textarea>
               <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                 Tip: Mention trapped individuals, medical emergencies, or road blocks clearly.
@@ -439,7 +439,7 @@ export default function ReportCrisisPage() {
                 <select
                   value={crisisType}
                   onChange={(e) => setCrisisType(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 >
                   <option value="">Auto-detect with AI</option>
                   <option value="flood">Flood (बाढी)</option>
@@ -461,7 +461,7 @@ export default function ReportCrisisPage() {
                   value={peopleAffected}
                   onChange={(e) => setPeopleAffected(e.target.value)}
                   placeholder="e.g. 15"
-                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
             </div>
@@ -477,7 +477,7 @@ export default function ReportCrisisPage() {
                     type="button"
                     key={need.id}
                     onClick={() => toggleNeed(need.id)}
-                    className={`p-3 min-h-[44px] rounded-xl border text-left text-xs font-semibold transition ${
+                    className={`p-3 min-h-[44px] rounded-md border text-left text-xs font-semibold transition ${
                       immediateNeeds.includes(need.id)
                         ? "border-brand-500 bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 ring-1 ring-brand-500"
                         : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -500,7 +500,7 @@ export default function ReportCrisisPage() {
                     type="button"
                     key={vuln.id}
                     onClick={() => toggleVulnerable(vuln.id)}
-                    className={`p-3 min-h-[44px] rounded-xl border text-left text-xs font-semibold transition ${
+                    className={`p-3 min-h-[44px] rounded-md border text-left text-xs font-semibold transition ${
                       vulnerableGroups.includes(vuln.id)
                         ? "border-amber-500 bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 ring-1 ring-amber-500"
                         : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -517,7 +517,7 @@ export default function ReportCrisisPage() {
               <label className="block text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
                 Photos / Videos <span className="text-xs text-slate-400 dark:text-slate-500 font-normal">(Optional evidence)</span>
               </label>
-              <label className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-brand-500 dark:hover:border-brand-400 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
+              <label className="border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-md p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:border-brand-500 dark:hover:border-brand-400 hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                 <Upload className="w-8 h-8 text-slate-400 dark:text-slate-500 mb-2" />
                 <span className="text-xs font-bold text-slate-700 dark:text-slate-200">Click or drag files to upload</span>
                 <span className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">Photos (PNG, JPG) or short videos up to 10MB</span>
@@ -534,7 +534,7 @@ export default function ReportCrisisPage() {
               {mediaFiles.length > 0 && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
                   {mediaFiles.map((m, idx) => (
-                    <div key={idx} className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 group">
+                    <div key={idx} className="relative rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 group">
                       {m.type === "image" ? (
                         <img src={m.preview} alt="Upload preview" className="w-full h-24 object-cover" />
                       ) : (
@@ -565,7 +565,7 @@ export default function ReportCrisisPage() {
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
                 placeholder="+977-98XXXXXXXX"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -583,7 +583,7 @@ export default function ReportCrisisPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-md shadow-sm transition"
               >
                 <span>Continue to Location</span>
                 <ArrowRight className="w-4 h-4" />
@@ -594,7 +594,7 @@ export default function ReportCrisisPage() {
 
         {/* STEP 2: Location */}
         {step === 2 && (
-          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Step 2: Emergency Location</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -603,7 +603,7 @@ export default function ReportCrisisPage() {
             </div>
 
             {/* GPS Pinpoint Button */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-brand-50/60 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-brand-50/60 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-md">
               <div>
                 <p className="text-xs font-bold text-brand-900 dark:text-brand-200">Current Device Coordinates</p>
                 <p className="text-[11px] text-brand-700 dark:text-brand-300">
@@ -614,7 +614,7 @@ export default function ReportCrisisPage() {
                 type="button"
                 onClick={handleUseMyLocation}
                 disabled={locating}
-                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-xl transition shadow-sm disabled:opacity-70"
+                className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white text-xs font-bold rounded-md transition shadow-sm disabled:opacity-70"
               >
                 <Navigation className="w-4 h-4" />
                 <span>{locating ? "Locating..." : "Use My GPS Location"}</span>
@@ -642,7 +642,7 @@ export default function ReportCrisisPage() {
                 value={locationText}
                 onChange={(e) => setLocationText(e.target.value)}
                 placeholder="e.g. Ward 4 near Prakashpur Secondary School, next to Koshi river embankment"
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
 
@@ -654,7 +654,7 @@ export default function ReportCrisisPage() {
               <select
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
               >
                 {DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -678,7 +678,7 @@ export default function ReportCrisisPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 min-h-[44px] bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-xl shadow-sm transition"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 min-h-[44px] bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-bold text-xs rounded-md shadow-sm transition"
               >
                 <span>Review & Submit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -689,7 +689,7 @@ export default function ReportCrisisPage() {
 
         {/* STEP 3: Review & Submit */}
         {step === 3 && (
-          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Step 3: Review Your Report</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -698,7 +698,7 @@ export default function ReportCrisisPage() {
             </div>
 
             {/* Summary Review Card */}
-            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-4 text-xs">
+            <div className="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700 space-y-4 text-xs">
               <div className="border-b border-slate-200 dark:border-slate-700 pb-3">
                 <span className="text-slate-400 dark:text-slate-500 uppercase tracking-wider text-[10px] font-bold">
                   Description
@@ -771,14 +771,14 @@ export default function ReportCrisisPage() {
 
             {/* Upload progress message */}
             {uploadProgress && (
-              <div className="p-3 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-xl text-xs text-brand-800 dark:text-brand-300 flex items-center space-x-2">
+              <div className="p-3 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-md text-xs text-brand-800 dark:text-brand-300 flex items-center space-x-2">
                 <div className="w-3.5 h-3.5 border-2 border-brand-600 dark:border-brand-400 border-t-transparent rounded-full animate-spin flex-shrink-0" />
                 <span>{uploadProgress}</span>
               </div>
             )}
 
             {/* Offline note */}
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-start space-x-3 text-xs text-slate-600 dark:text-slate-300">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-md border border-slate-200 dark:border-slate-700 flex items-start space-x-3 text-xs text-slate-600 dark:text-slate-300">
               <Info className="w-4 h-4 text-brand-600 dark:text-brand-400 flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-slate-800 dark:text-slate-200">Automatic Sync & Offline Resilience</p>
@@ -804,7 +804,7 @@ export default function ReportCrisisPage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="inline-flex items-center space-x-2 px-6 sm:px-8 py-3 min-h-[44px] bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-xl shadow-md transition disabled:opacity-70"
+                className="inline-flex items-center space-x-2 px-6 sm:px-8 py-3 min-h-[44px] bg-red-600 hover:bg-red-700 text-white font-bold text-sm rounded-md shadow-md transition disabled:opacity-70"
               >
                 {submitting ? (
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
