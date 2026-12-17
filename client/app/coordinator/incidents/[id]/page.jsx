@@ -197,12 +197,12 @@ export default function IncidentDetailTriagePage() {
   if (!incident) {
     return (
       <AppLayout allowedRoles={["coordinator", "admin"]} title="Incident Not Found">
-        <div className="p-12 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+        <div className="p-12 text-center text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
           <AlertTriangle className="w-12 h-12 mx-auto mb-2 text-red-500 dark:text-red-400" />
           <p className="text-lg font-bold text-slate-800 dark:text-slate-100">Incident Not Found</p>
           <Link
             href="/coordinator/incidents"
-            className="inline-block mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-semibold transition"
+            className="inline-block mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-semibold transition"
           >
             Return to Incidents Registry
           </Link>
@@ -233,7 +233,7 @@ export default function IncidentDetailTriagePage() {
                 incident.verification_state === "verified"
                   ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
                   : incident.verification_state === "needs_review"
-                  ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 animate-pulse"
+                  ? "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800"
                   : incident.verification_state === "rejected"
                   ? "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700"
@@ -253,7 +253,7 @@ export default function IncidentDetailTriagePage() {
 
         {/* Toast */}
         {toastMessage && (
-          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-md flex items-center justify-between">
+          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-md shadow-md flex items-center justify-between">
             <span>{toastMessage}</span>
             <button onClick={() => setToastMessage(null)} className="text-white font-bold ml-2">
               ×
@@ -263,7 +263,7 @@ export default function IncidentDetailTriagePage() {
 
         {/* Duplicate Archive Warning Banner */}
         {incident.duplicate_of_id && (
-          <div className="p-4 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-2xl flex items-center justify-between text-xs text-brand-900 dark:text-brand-200 shadow-sm">
+          <div className="p-4 bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 rounded-lg flex items-center justify-between text-xs text-brand-900 dark:text-brand-200 shadow-sm">
             <div className="flex items-center space-x-2.5">
               <Shield className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" />
               <span>
@@ -280,7 +280,7 @@ export default function IncidentDetailTriagePage() {
         )}
 
         {/* Incident Summary Card */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
             <div className="flex items-center space-x-2.5">
               <span className="font-mono text-base font-bold text-slate-800 dark:text-slate-100">
@@ -324,7 +324,7 @@ export default function IncidentDetailTriagePage() {
           {/* Left 2 Cols: Report Comparison & AI Explainability */}
           <div className="lg:col-span-2 space-y-6">
             {/* Raw vs Normalized Text */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <FileText className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -337,7 +337,7 @@ export default function IncidentDetailTriagePage() {
                   <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-1">
                     Original Citizen Submission
                   </span>
-                  <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans">
+                  <div className="p-4 bg-slate-50 dark:bg-slate-800/60 rounded-md border border-slate-200 dark:border-slate-700 text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-sans">
                     {incident.raw_text}
                   </div>
                 </div>
@@ -347,7 +347,7 @@ export default function IncidentDetailTriagePage() {
                     <span className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider block mb-1">
                       AI Normalized Structured Summary
                     </span>
-                    <div className="p-4 bg-brand-50/30 dark:bg-brand-950/40 rounded-xl border border-brand-100 dark:border-brand-800 text-xs text-brand-900 dark:text-brand-200 leading-relaxed font-sans">
+                    <div className="p-4 bg-brand-50/30 dark:bg-brand-950/40 rounded-md border border-brand-100 dark:border-brand-800 text-xs text-brand-900 dark:text-brand-200 leading-relaxed font-sans">
                       {incident.normalized_text}
                     </div>
                   </div>
@@ -370,12 +370,12 @@ export default function IncidentDetailTriagePage() {
                             href={fileSrc}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:opacity-90 transition"
+                            className="block group rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:opacity-90 transition"
                           >
                             <img
                               src={fileSrc}
                               alt="Incident evidence"
-                              className="w-full h-32 object-cover group-hover:scale-105 transition duration-200"
+                              className="w-full h-32 object-cover transition duration-200"
                             />
                           </a>
                         );
@@ -395,7 +395,7 @@ export default function IncidentDetailTriagePage() {
             />
 
             {/* Interactive Location Map */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                 <span className="font-bold text-sm text-slate-800 dark:text-slate-100 flex items-center space-x-1.5">
                   <MapPin className="w-4 h-4 text-red-600 dark:text-red-400" />
@@ -437,7 +437,7 @@ export default function IncidentDetailTriagePage() {
 
             {/* AI Dispatch & Responder Recommendations */}
             {recommendations && (
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+              <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
                   <div className="flex items-center space-x-2">
                     <Users className="w-4 h-4 text-brand-600 dark:text-brand-400" />
@@ -452,14 +452,14 @@ export default function IncidentDetailTriagePage() {
 
                 <div className="space-y-3">
                   {(!recommendations.recommended_volunteers || recommendations.recommended_volunteers.length === 0) ? (
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-center text-xs text-slate-400 dark:text-slate-500">
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-md text-center text-xs text-slate-400 dark:text-slate-500">
                       No standby approved volunteers found in this operational zone.
                     </div>
                   ) : (
                     recommendations.recommended_volunteers.slice(0, 3).map((v) => (
                       <div
                         key={v.volunteer_id}
-                        className="p-3.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs space-y-2 transition"
+                        className="p-3.5 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-xs space-y-2 transition"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <div className="flex items-center space-x-2">
@@ -504,7 +504,7 @@ export default function IncidentDetailTriagePage() {
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {recommendations.recommended_resources.slice(0, 4).map((r) => (
-                        <div key={r.resource_id} className="p-2.5 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-800 rounded-xl text-xs space-y-1">
+                        <div key={r.resource_id} className="p-2.5 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-100 dark:border-brand-800 rounded-md text-xs space-y-1">
                           <div className="flex justify-between font-semibold">
                             <span className="text-brand-900 dark:text-brand-200 line-clamp-1">{r.name}</span>
                             <span className="text-brand-700 dark:text-brand-300 font-mono font-bold">
@@ -526,7 +526,7 @@ export default function IncidentDetailTriagePage() {
           {/* Right 1 Col: Human-In-The-Loop Triage Actions & Notes */}
           <div className="space-y-6">
             {/* Verification Action Box */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                 <Shield className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                 <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -542,7 +542,7 @@ export default function IncidentDetailTriagePage() {
                 <button
                   onClick={handleVerify}
                   disabled={incident.verification_state === "verified"}
-                  className={`w-full py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 ${
+                  className={`w-full py-2.5 rounded-md text-xs font-bold transition flex items-center justify-center space-x-2 ${
                     incident.verification_state === "verified"
                       ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed"
                       : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
@@ -559,7 +559,7 @@ export default function IncidentDetailTriagePage() {
                 <button
                   onClick={handleReject}
                   disabled={incident.verification_state === "rejected"}
-                  className={`w-full py-2 rounded-xl text-xs font-semibold transition flex items-center justify-center space-x-2 ${
+                  className={`w-full py-2 rounded-md text-xs font-semibold transition flex items-center justify-center space-x-2 ${
                     incident.verification_state === "rejected"
                       ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed"
                       : "bg-red-50 dark:bg-red-950/60 hover:bg-red-100 dark:hover:bg-red-950 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"
@@ -574,7 +574,7 @@ export default function IncidentDetailTriagePage() {
               <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                 <Link
                   href="/coordinator/tasks"
-                  className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center justify-center space-x-2"
+                  className="w-full py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold transition shadow-sm flex items-center justify-center space-x-2"
                 >
                   <Package className="w-4 h-4" />
                   <span>Dispatch Volunteer Mission →</span>
@@ -583,7 +583,7 @@ export default function IncidentDetailTriagePage() {
             </div>
 
             {/* Coordinator Notes & Manual Overrides Form */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 border-b border-slate-100 dark:border-slate-800 pb-3">
                 Triage Notes & Overrides
               </h3>
@@ -598,7 +598,7 @@ export default function IncidentDetailTriagePage() {
                     placeholder="Enter verification notes, police dispatch call notes, or instructions..."
                     value={coordinatorNotes}
                     onChange={(e) => setCoordinatorNotes(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md p-3 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -641,7 +641,7 @@ export default function IncidentDetailTriagePage() {
                 <button
                   type="submit"
                   disabled={savingNotes}
-                  className="w-full mt-2 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5"
+                  className="w-full mt-2 py-2 bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white rounded-md text-xs font-bold transition flex items-center justify-center space-x-1.5"
                 >
                   {savingNotes ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
