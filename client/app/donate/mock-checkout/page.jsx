@@ -57,11 +57,11 @@ function MockCheckoutInner() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl p-6 sm:p-8">
+      <div className="max-w-md w-full bg-slate-900 rounded-lg border border-slate-800 shadow-md p-6 sm:p-8">
         {/* Simulator Badge */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-black">
+            <div className="w-8 h-8 rounded-md bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold">
               S
             </div>
             <div>
@@ -77,15 +77,15 @@ function MockCheckoutInner() {
         {/* Payment Summary */}
         <div className="text-center my-6">
           <div className="text-xs text-slate-400">Total Due for Relief Contribution</div>
-          <div className="text-4xl font-black text-emerald-400 font-mono mt-1">
+          <div className="text-4xl font-bold text-emerald-400 font-mono mt-1">
             {formatNPR(amountPaisa)}
           </div>
-          <div className="mt-3 inline-block px-3 py-1 bg-slate-900/60 rounded-xl border border-slate-700 text-xs font-mono text-slate-300">
+          <div className="mt-3 inline-block px-3 py-1 bg-slate-900/60 rounded-md border border-slate-700 text-xs font-mono text-slate-300">
             Order Ref: <span className="font-bold text-white">{ref || "N/A"}</span>
           </div>
         </div>
 
-        <div className="bg-slate-900/40 rounded-2xl p-4 border border-slate-700/60 text-xs space-y-2 mb-6">
+        <div className="bg-slate-900/40 rounded-lg p-4 border border-slate-700/60 text-xs space-y-2 mb-6">
           <div className="flex justify-between">
             <span className="text-slate-400">Contributor:</span>
             <span className="font-bold text-white">{donorName}</span>
@@ -104,17 +104,15 @@ function MockCheckoutInner() {
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-900/40 border border-red-700 text-red-200 text-xs">
+          <div className="mb-4 p-3 rounded-md bg-red-900/40 border border-red-700 text-red-200 text-xs">
             {error}
           </div>
         )}
-
-        {/* Action Buttons */}
         <div className="space-y-3">
           <button
             onClick={() => handleAction("success")}
             disabled={loading}
-            className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm flex items-center justify-center space-x-2 transition shadow-lg shadow-emerald-900/30 active:scale-95 disabled:opacity-50"
+            className="w-full py-3.5 px-4 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 transition shadow-sm shadow-emerald-900/30 disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{loading ? "Authorizing..." : `Authorize & Pay ${formatNPR(amountPaisa)} (Simulate Success)`}</span>
@@ -123,7 +121,7 @@ function MockCheckoutInner() {
           <button
             onClick={() => handleAction("failed")}
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-xl bg-red-900/30 hover:bg-red-900/50 border border-red-700/50 text-red-300 font-bold text-xs flex items-center justify-center space-x-2 transition active:scale-95 disabled:opacity-50"
+            className="w-full py-2.5 px-4 rounded-md bg-red-900/30 hover:bg-red-900/50 border border-red-700/50 text-red-300 font-bold text-xs flex items-center justify-center space-x-2 transition disabled:opacity-50"
           >
             <XCircle className="w-4 h-4" />
             <span>Simulate Gateway Payment Failure</span>
@@ -132,7 +130,7 @@ function MockCheckoutInner() {
           <button
             onClick={() => router.push("/donate")}
             disabled={loading}
-            className="w-full py-2 px-4 rounded-xl text-slate-400 hover:text-white text-xs font-semibold flex items-center justify-center space-x-1 transition"
+            className="w-full py-2 px-4 rounded-md text-slate-400 hover:text-white text-xs font-semibold flex items-center justify-center space-x-1 transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Cancel Transaction</span>
