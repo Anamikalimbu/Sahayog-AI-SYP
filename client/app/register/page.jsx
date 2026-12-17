@@ -239,7 +239,7 @@ export default function RegisterPage() {
 
               {/* Volunteer Approval Notice */}
               {role === "volunteer" && (
-                <div className="p-3.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-xl flex items-start space-x-3 text-xs text-amber-800 dark:text-amber-300">
+                <div className="p-3.5 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 rounded-md flex items-start space-x-3 text-xs text-amber-800 dark:text-amber-300">
                   <ShieldAlert className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-700 dark:text-amber-400" />
                   <div className="min-w-0">
                     <p className="font-semibold text-amber-900 dark:text-amber-200">
@@ -346,7 +346,7 @@ export default function RegisterPage() {
 
               {/* Volunteer Specific Fields */}
               {role === "volunteer" && (
-                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
+                <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-md border border-slate-200 dark:border-slate-700 space-y-3">
                   <p className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                     {t("auth.volunteer_qualifications")}
                   </p>
