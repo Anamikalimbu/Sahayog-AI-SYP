@@ -30,8 +30,8 @@ export default function CoordinatorSettingsPage() {
   return (
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Command Center Configuration">
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center space-x-4">
-          <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl shrink-0">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center space-x-4">
+          <div className="w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl shrink-0">
             <Settings className="w-6 h-6" />
           </div>
           <div>
@@ -43,7 +43,7 @@ export default function CoordinatorSettingsPage() {
         </div>
 
         {saved && (
-          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-md flex items-center justify-between">
+          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-md shadow-md flex items-center justify-between">
             <span>Settings saved successfully.</span>
             <button onClick={() => setSaved(false)} className="text-white font-bold ml-2">
               ×
@@ -53,7 +53,7 @@ export default function CoordinatorSettingsPage() {
 
         <form onSubmit={handleSave} className="space-y-6">
           {/* Dispatch & Triage Thresholds */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <Sliders className="w-4 h-4 text-brand-600 dark:text-brand-400" />
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">
@@ -80,7 +80,7 @@ export default function CoordinatorSettingsPage() {
                 </p>
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-md border border-slate-200 dark:border-slate-700">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-100">Auto-refresh Dashboard Feed</p>
                   <p className="text-[11px] text-slate-400 dark:text-slate-500">
@@ -95,7 +95,7 @@ export default function CoordinatorSettingsPage() {
                 />
               </div>
 
-              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-md border border-slate-200 dark:border-slate-700">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-100">High Priority Audio Chime</p>
                   <p className="text-[11px] text-slate-400 dark:text-slate-500">
@@ -113,7 +113,7 @@ export default function CoordinatorSettingsPage() {
           </div>
 
           {/* Department Unit Details */}
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <Building className="w-4 h-4 text-brand-600 dark:text-brand-400" />
               <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">Assigned Department / Hub</h3>
@@ -134,7 +134,7 @@ export default function CoordinatorSettingsPage() {
           <div className="flex justify-end">
             <button
               type="submit"
-              className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-sm"
+              className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold transition shadow-sm"
             >
               <Save className="w-4 h-4" />
               <span>Save Configuration</span>
