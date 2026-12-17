@@ -174,7 +174,7 @@ export default function IncidentTimeline({ events = [], simplified = false, titl
   const displayTitle = title || (simplified ? (t("timeline.simplified_title") || "Response Timeline") : (t("timeline.title") || "Incident Timeline"));
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+    <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
       <div className="flex items-center space-x-2 border-b border-slate-100 dark:border-slate-800 pb-3">
         <Clock className="w-4 h-4 text-brand-600 dark:text-brand-400" />
         <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100">{displayTitle}</h3>
@@ -198,12 +198,12 @@ export default function IncidentTimeline({ events = [], simplified = false, titl
               <div key={ev.id || idx} className="relative group">
                 {/* Node icon circle */}
                 <div
-                  className={`absolute -left-6 top-0 w-6 h-6 rounded-full ${config.bg} text-white flex items-center justify-center text-xs ring-4 ring-white dark:ring-slate-900 shadow-sm transition group-hover:scale-110`}
+                  className={`absolute -left-6 top-0 w-6 h-6 rounded-full ${config.bg} text-white flex items-center justify-center text-xs ring-4 ring-white dark:ring-slate-900 shadow-sm transition`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                 </div>
 
-                <div className="bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 transition space-y-1">
+                <div className="bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md p-3.5 transition space-y-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="font-bold text-xs text-slate-900 dark:text-slate-100">
                       {ev.label || config.defaultLabel}
