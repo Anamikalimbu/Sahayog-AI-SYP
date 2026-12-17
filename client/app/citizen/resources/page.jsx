@@ -180,9 +180,9 @@ export default function CitizenResourcesPage() {
     >
       <div className="space-y-6">
         {/* Banner */}
-        <div className="bg-gradient-hero rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+        <div className="bg-gradient-hero rounded-lg p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-xs rounded-full text-xs font-bold mb-3">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-bold mb-3">
               <Package className="w-3.5 h-3.5" />
               <span>
                 {locale === "ne"
@@ -190,7 +190,7 @@ export default function CitizenResourcesPage() {
                   : "Verified Humanitarian Resource Staging Directory"}
               </span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight leading-tight">
               {locale === "ne"
                 ? "सुरक्षित आश्रय, शुद्ध पानी तथा चिकित्सा पोइन्टहरू"
                 : "Safe Shelters, Clean Water & Medical Aid Points"}
@@ -215,7 +215,7 @@ export default function CitizenResourcesPage() {
               <button
                 key={cat.id}
                 onClick={() => setSelectedType(cat.id)}
-                className={`inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
+                className={`inline-flex items-center space-x-2 px-3.5 py-2 rounded-md text-xs font-bold whitespace-nowrap transition-all border ${
                   isSelected
                     ? "bg-brand-600 text-white border-brand-600 shadow-xs"
                     : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800"
@@ -229,7 +229,7 @@ export default function CitizenResourcesPage() {
         </div>
 
         {/* Search & District Filter */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-4 sm:p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div className="sm:col-span-8 relative">
               <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -242,7 +242,7 @@ export default function CitizenResourcesPage() {
                     ? "स्रोत, स्थान वा केन्द्रको नाम खोज्नुहोस्..."
                     : "Search shelters, water points, hospitals, supplies..."
                 }
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-4 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               />
             </div>
 
@@ -251,7 +251,7 @@ export default function CitizenResourcesPage() {
                 value={selectedDistrict}
                 onChange={(e) => setSelectedDistrict(e.target.value)}
                 aria-label="Filter by district"
-                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               >
                 {districts.map((d) => (
                   <option key={d} value={d}>
@@ -265,12 +265,12 @@ export default function CitizenResourcesPage() {
 
         {/* Resources Grid */}
         {loading ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
             <div className="inline-block animate-spin w-8 h-8 border-4 border-brand-500 border-t-transparent rounded-full mb-3" />
             <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Loading community relief stations...</p>
           </div>
         ) : filteredResources.length === 0 ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2">
             <Info className="w-8 h-8 text-slate-400 dark:text-slate-500 mx-auto" />
             <p className="text-sm font-bold text-slate-700 dark:text-slate-200">No relief centers found</p>
             <p className="text-xs text-slate-400 dark:text-slate-500">
@@ -284,7 +284,7 @@ export default function CitizenResourcesPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between"
+                  className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     {/* Status & District Badge */}
@@ -298,7 +298,7 @@ export default function CitizenResourcesPage() {
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
-                            isAvail ? "bg-emerald-500 animate-pulse" : "bg-amber-500"
+                            isAvail ? "bg-emerald-500" : "bg-amber-500"
                           }`}
                         />
                         <span>{isAvail ? "Available" : "In Staging"}</span>
@@ -316,7 +316,7 @@ export default function CitizenResourcesPage() {
                     </h3>
 
                     {/* Quantity & Capacity */}
-                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-xl flex items-center justify-between">
+                    <div className="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 rounded-md flex items-center justify-between">
                       <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Quantity / Capacity</span>
                       <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
                         {item.quantity} {item.unit || "units"}
