@@ -82,14 +82,14 @@ function AnalyticsSkeleton() {
         {[1, 2, 3, 4].map((n) => (
           <div
             key={n}
-            className="h-32 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse border border-slate-200 dark:border-slate-800"
+            className="h-32 rounded-lg bg-slate-200/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800"
           />
         ))}
       </div>
-      <div className="h-72 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse border border-slate-200 dark:border-slate-800" />
+      <div className="h-72 rounded-lg bg-slate-200/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800" />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="h-64 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse border border-slate-200 dark:border-slate-800" />
-        <div className="h-64 rounded-2xl bg-slate-200/70 dark:bg-slate-800/70 animate-pulse border border-slate-200 dark:border-slate-800" />
+        <div className="h-64 rounded-lg bg-slate-200/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800" />
+        <div className="h-64 rounded-lg bg-slate-200/70 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-800" />
       </div>
     </div>
   );
@@ -253,14 +253,14 @@ function AnalyticsDashboardInner() {
   return (
     <div className="space-y-6">
       {/* Header & URL Filter Controls */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+      <div className="p-5 sm:p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-11 h-11 rounded-lg bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-xs">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg sm:text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+              <h1 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                 {t("analytics.page_title")}
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
@@ -274,7 +274,7 @@ function AnalyticsDashboardInner() {
               type="button"
               onClick={() => fetchSummary(false)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
               <span>{t("analytics.refresh")}</span>
@@ -284,7 +284,7 @@ function AnalyticsDashboardInner() {
               type="button"
               onClick={handleExportSummaryCsv}
               disabled={!data || loading}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white shadow-xs transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white shadow-xs transition disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{t("analytics.export_csv")}</span>
@@ -306,7 +306,7 @@ function AnalyticsDashboardInner() {
                   type="button"
                   onClick={() => updateUrlFilters(preset.key, selectedDistrict)}
                   aria-pressed={active}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                  className={`px-3 py-1.5 rounded-md text-xs font-bold transition ${
                     active
                       ? "bg-brand-600 text-white shadow-xs"
                       : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -327,7 +327,7 @@ function AnalyticsDashboardInner() {
               id="analytics-district-select"
               value={selectedDistrict}
               onChange={(e) => updateUrlFilters(rangeKey, e.target.value)}
-              className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="px-3 py-1.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
               <option value="">{t("analytics.all_districts")}</option>
               {knownDistricts.map((dist) => (
@@ -346,12 +346,12 @@ function AnalyticsDashboardInner() {
       ) : error ? (
         <div
           role="alert"
-          className="p-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3"
+          className="p-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center space-y-3"
         >
-          <div className="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
+          <div className="w-11 h-11 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
             <AlertTriangle className="w-5 h-5" />
           </div>
-          <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             {t("analytics.error_title")}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
@@ -360,7 +360,7 @@ function AnalyticsDashboardInner() {
           <button
             type="button"
             onClick={() => fetchSummary(true)}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition"
+            className="px-4 py-2 rounded-md text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 transition"
           >
             {t("analytics.retry")}
           </button>
@@ -370,16 +370,16 @@ function AnalyticsDashboardInner() {
           {/* Top Row: 4 KPI Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {/* 1. Total Reports */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+            <div className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   {t("analytics.kpi_total_reports")}
                 </span>
-                <span className="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400">
+                <span className="p-2 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400">
                   <FileSpreadsheet className="w-4 h-4" />
                 </span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">
+              <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
                 {data?.total_reports ?? 0}
               </div>
               <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -388,16 +388,16 @@ function AnalyticsDashboardInner() {
             </div>
 
             {/* 2. Resolution Rate */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+            <div className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   {t("analytics.kpi_resolution_rate")}
                 </span>
-                <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                <span className="p-2 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-4 h-4" />
                 </span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">
+              <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
                 {data?.resolution_rate ?? 0}%
               </div>
               <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -406,16 +406,16 @@ function AnalyticsDashboardInner() {
             </div>
 
             {/* 3. Avg Time to Resolve (transparent N/A + assign latency) */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+            <div className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   {t("analytics.kpi_avg_resolve")}
                 </span>
-                <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+                <span className="p-2 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
                   <Clock className="w-4 h-4" />
                 </span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">
+              <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
                 {t("analytics.kpi_not_available")}
               </div>
               <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -433,16 +433,16 @@ function AnalyticsDashboardInner() {
             </div>
 
             {/* 4. Active Volunteers */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
+            <div className="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                   {t("analytics.kpi_active_volunteers")}
                 </span>
-                <span className="p-2 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
+                <span className="p-2 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400">
                   <Users className="w-4 h-4" />
                 </span>
               </div>
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">
+              <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
                 {data?.active_volunteers ?? 0}
               </div>
               <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -452,7 +452,7 @@ function AnalyticsDashboardInner() {
           </div>
 
           {data?.total_reports === 0 && (
-            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center space-y-1">
+            <div className="p-5 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-center space-y-1">
               <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
                 {t("analytics.empty_title")}
               </p>
