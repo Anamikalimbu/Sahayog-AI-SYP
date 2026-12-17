@@ -62,7 +62,7 @@ export default function MyReportsPage() {
 
           <Link
             href="/citizen/report"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl shadow-sm transition"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-md shadow-sm transition"
           >
             <Plus className="w-4 h-4" />
             <span>Report New Crisis</span>
@@ -70,7 +70,7 @@ export default function MyReportsPage() {
         </div>
 
         {/* Filter Strip & Search */}
-        <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
           {/* Status Tabs */}
           <div className="flex items-center space-x-1 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
             {["all", "reported", "verified", "assigned", "resolved"].map((st) => (
@@ -117,7 +117,7 @@ export default function MyReportsPage() {
             {incidents.map((inc) => (
               <div
                 key={inc.id}
-                className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="bg-white dark:bg-slate-900 p-5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm transition flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
@@ -164,7 +164,7 @@ export default function MyReportsPage() {
                 <div className="flex items-center space-x-2 self-end sm:self-center">
                   <Link
                     href={`/citizen/track?id=${inc.public_id}`}
-                    className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-950/60 text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-300 text-xs font-semibold rounded-xl transition"
+                    className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-950/60 text-slate-700 dark:text-slate-200 hover:text-brand-700 dark:hover:text-brand-300 text-xs font-semibold rounded-md transition"
                   >
                     <span>Track Status</span>
                     <ArrowRight className="w-3.5 h-3.5" />
