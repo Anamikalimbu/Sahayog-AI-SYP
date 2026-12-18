@@ -228,12 +228,12 @@ export default function ChatbotWidget() {
         <div className="fixed bottom-6 right-6 z-50 flex items-center space-x-2">
           <button
             onClick={() => setIsOpen(true)}
-            className="group flex items-center space-x-2.5 px-4 py-3 bg-gradient-brand hover:bg-gradient-brand-strong text-white rounded-full shadow-xl shadow-brand-600/30 border border-brand-400/40 transition-all transform hover:-translate-y-0.5 active:scale-95"
+            className="group flex items-center space-x-2.5 px-4 py-3 bg-gradient-brand hover:bg-gradient-brand-strong text-white rounded-full shadow-md border border-brand-400/40 transition-all transform hover:-translate-y-0.5"
             aria-label="Open Sahayog AI Crisis Assistant"
           >
             <div className="relative">
               <Bot className="w-5 h-5 text-white" />
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-white animate-pulse" />
+              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-white" />
             </div>
             <span className="text-xs font-bold tracking-wide">
               AI Crisis Bot
@@ -244,11 +244,10 @@ export default function ChatbotWidget() {
 
       {/* Chat Window Panel */}
       {isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[85vh] sm:h-[600px] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200 font-sans">
-          {/* Header */}
+        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[420px] max-h-[640px] h-[85vh] sm:h-[600px] bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200/90 dark:border-slate-800 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200 font-sans">
           <div className="px-5 py-3.5 bg-gradient-hero text-white flex items-center justify-between shadow-md shrink-0">
             <div className="flex items-center space-x-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-brand flex items-center justify-center shadow-inner">
+              <div className="w-9 h-9 rounded-md bg-gradient-brand flex items-center justify-center shadow-inner">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -315,7 +314,7 @@ export default function ChatbotWidget() {
                   {/* Bubble */}
                   <div className={`max-w-[85%] space-y-2`}>
                     <div
-                      className={`p-3.5 rounded-2xl shadow-xs leading-relaxed ${
+                      className={`p-3.5 rounded-lg shadow-xs leading-relaxed ${
                         isUser
                           ? "bg-brand-600 text-white rounded-tr-none"
                           : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-tl-none"
@@ -382,7 +381,7 @@ export default function ChatbotWidget() {
                 <div className="w-7 h-7 rounded-lg bg-gradient-brand text-white flex items-center justify-center shrink-0">
                   <Bot className="w-4 h-4" />
                 </div>
-                <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-none shadow-xs flex items-center space-x-2 text-slate-500 dark:text-slate-400">
+                <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg rounded-tl-none shadow-xs flex items-center space-x-2 text-slate-500 dark:text-slate-400">
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600 dark:text-brand-400" />
                   <span className="text-[11px] font-medium">Analyzing crisis query & guidelines...</span>
                 </div>
@@ -427,12 +426,12 @@ export default function ChatbotWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 disabled={loading}
-                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
+                className="flex-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2.5 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white dark:focus:bg-slate-900 transition"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="w-9 h-9 rounded-xl bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 disabled:opacity-40 text-white flex items-center justify-center shadow-xs transition shrink-0"
+                className="w-9 h-9 rounded-md bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 disabled:opacity-40 text-white flex items-center justify-center shadow-xs transition shrink-0"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
