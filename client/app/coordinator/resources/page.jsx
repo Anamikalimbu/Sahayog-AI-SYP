@@ -271,15 +271,15 @@ export default function CoordinatorResourcesPage() {
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Resource Pool & Staging">
       <div className="space-y-6">
         {/* Header with Title and Add Button */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
+              <div className="w-12 h-12 rounded-lg bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
                 <Package className="w-6 h-6" />
               </div>
               <div>
                 <div className="flex items-center space-x-2">
-                  <h1 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+                  <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                     Crisis Resource Pool & Staging Hub
                   </h1>
                   <span className="px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 text-xs font-bold border border-brand-200 dark:border-brand-800">
@@ -297,7 +297,7 @@ export default function CoordinatorResourcesPage() {
             <button
               onClick={() => fetchAiPrioritization()}
               disabled={aiLoading}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-xs font-bold transition"
               title="Refresh AI Prioritization Matrix"
             >
               <Sparkles className={`w-3.5 h-3.5 text-brand-600 dark:text-brand-400 ${aiLoading ? "animate-spin" : ""}`} />
@@ -306,7 +306,7 @@ export default function CoordinatorResourcesPage() {
 
             <button
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold shadow-xs transition shrink-0"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold shadow-xs transition shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Resource</span>
@@ -315,7 +315,7 @@ export default function CoordinatorResourcesPage() {
         </div>
 
         {actionToast && (
-          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 rounded-2xl text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center justify-between shadow-2xs animate-in slide-in-from-top">
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center justify-between shadow-2xs animate-in slide-in-from-top">
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{actionToast}</span>
@@ -327,16 +327,16 @@ export default function CoordinatorResourcesPage() {
         )}
 
         {/* Top AI Urgency Overview Banner */}
-        <div className="bg-gradient-hero rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+        <div className="bg-gradient-hero rounded-lg p-6 text-white shadow-md relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
             <div>
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold mb-2 backdrop-blur-md">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 <span>AI Dispatch Prioritization Active</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-black tracking-tight">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">
                 Crisis Supply Triage & Prioritized Allocation
               </h2>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl">
@@ -346,8 +346,8 @@ export default function CoordinatorResourcesPage() {
             </div>
 
             <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
-              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                <div className="text-2xl font-black text-red-400 font-mono">
+              <div className="text-center px-4 py-2.5 rounded-lg bg-white/5 border border-white/10">
+                <div className="text-2xl font-bold text-red-400 font-mono">
                   {aiPrioritization.critical_allocations_count}
                 </div>
                 <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
@@ -355,8 +355,8 @@ export default function CoordinatorResourcesPage() {
                 </div>
               </div>
 
-              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                <div className="text-2xl font-black text-emerald-400 font-mono">
+              <div className="text-center px-4 py-2.5 rounded-lg bg-white/5 border border-white/10">
+                <div className="text-2xl font-bold text-emerald-400 font-mono">
                   {Math.round(totalAvailable).toLocaleString()}
                 </div>
                 <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
@@ -370,7 +370,7 @@ export default function CoordinatorResourcesPage() {
           <div className="mt-6 pt-4 border-t border-white/10 flex items-center space-x-2 text-xs font-bold">
             <button
               onClick={() => setActiveTab("ai_priority")}
-              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+              className={`px-4 py-2 rounded-md transition flex items-center space-x-2 ${
                 activeTab === "ai_priority"
                   ? "bg-white text-slate-900 shadow-md"
                   : "bg-white/5 text-slate-300 hover:bg-white/10"
@@ -382,7 +382,7 @@ export default function CoordinatorResourcesPage() {
 
             <button
               onClick={() => setActiveTab("inventory")}
-              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+              className={`px-4 py-2 rounded-md transition flex items-center space-x-2 ${
                 activeTab === "inventory"
                   ? "bg-white text-slate-900 shadow-md"
                   : "bg-white/5 text-slate-300 hover:bg-white/10"
@@ -394,7 +394,7 @@ export default function CoordinatorResourcesPage() {
 
             <button
               onClick={() => setActiveTab("gap_analysis")}
-              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+              className={`px-4 py-2 rounded-md transition flex items-center space-x-2 ${
                 activeTab === "gap_analysis"
                   ? "bg-white text-slate-900 shadow-md"
                   : "bg-white/5 text-slate-300 hover:bg-white/10"
@@ -411,7 +411,7 @@ export default function CoordinatorResourcesPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-extrabold text-sm text-slate-900 dark:text-slate-100">
+                <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                   Top Urgency Crisis Allocations
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -421,12 +421,12 @@ export default function CoordinatorResourcesPage() {
             </div>
 
             {aiLoading ? (
-              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                 <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-600 dark:text-brand-400" />
                 <p className="text-sm font-semibold">Analyzing active incidents and supply inventory...</p>
               </div>
             ) : aiPrioritization.prioritized_allocations.length === 0 ? (
-              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                 <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-emerald-500" />
                 <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No Pending Emergency Demands</p>
                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
@@ -442,7 +442,7 @@ export default function CoordinatorResourcesPage() {
                   return (
                     <div
                       key={`${item.incident_id}-${item.resource_id}-${idx}`}
-                      className={`bg-white dark:bg-slate-900 rounded-3xl p-5 border shadow-sm transition hover:shadow-md flex flex-col justify-between ${
+                      className={`bg-white dark:bg-slate-900 rounded-lg p-5 border shadow-sm transition hover:shadow-md flex flex-col justify-between ${
                         isCritical
                           ? "border-red-200 dark:border-red-900 ring-1 ring-red-400/20"
                           : isHigh
@@ -454,7 +454,7 @@ export default function CoordinatorResourcesPage() {
                         {/* Header: Urgency Score & Public ID */}
                         <div className="flex items-center justify-between mb-2.5">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               isCritical
                                 ? "bg-red-50 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"
                                 : isHigh
@@ -483,10 +483,10 @@ export default function CoordinatorResourcesPage() {
                         </div>
 
                         {/* Supply Matching Box */}
-                        <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 space-y-2">
+                        <div className="mt-4 p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 space-y-2">
                           <div className="flex justify-between items-center text-xs">
                             <span className="text-slate-500 dark:text-slate-400 font-medium">Needed Resource:</span>
-                            <span className="font-extrabold text-slate-900 dark:text-slate-100">{item.resource_name}</span>
+                            <span className="font-semibold text-slate-900 dark:text-slate-100">{item.resource_name}</span>
                           </div>
 
                           <div className="flex justify-between items-center text-xs">
@@ -503,20 +503,18 @@ export default function CoordinatorResourcesPage() {
 
                           <div className="flex justify-between items-center text-xs pt-1 border-t border-slate-200 dark:border-slate-700">
                             <span className="text-slate-600 dark:text-slate-300 font-medium">Suggested Dispatch:</span>
-                            <span className="font-mono font-black text-brand-700 dark:text-brand-400">
+                            <span className="font-mono font-bold text-brand-700 dark:text-brand-400">
                               {item.suggested_dispatch_quantity} {item.resource_unit}
                             </span>
                           </div>
                         </div>
 
                         {/* Explainable AI Rationale */}
-                        <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-300 bg-amber-50/60 dark:bg-amber-950/40 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-800 leading-relaxed">
+                        <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-300 bg-amber-50/60 dark:bg-amber-950/40 p-2.5 rounded-md border border-amber-200/60 dark:border-amber-800 leading-relaxed">
                           <span className="font-bold text-amber-900 dark:text-amber-300">AI Priority Rationale: </span>
                           {item.ai_rationale}
                         </div>
                       </div>
-
-                      {/* Action Button */}
                       <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                         <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
                           Available: {item.available_quantity} {item.resource_unit}
@@ -524,7 +522,7 @@ export default function CoordinatorResourcesPage() {
 
                         <button
                           onClick={() => openAllocateModal(item)}
-                          className="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 text-white text-xs font-bold transition shadow-xs flex items-center space-x-1"
+                          className="px-3.5 py-1.5 rounded-md bg-slate-900 dark:bg-slate-800 hover:bg-brand-600 dark:hover:bg-brand-600 text-white text-xs font-bold transition shadow-xs flex items-center space-x-1"
                         >
                           <Send className="w-3 h-3" />
                           <span>Dispatch Units</span>
@@ -543,7 +541,7 @@ export default function CoordinatorResourcesPage() {
           <div className="space-y-4">
             {/* KPI Summary Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Total Cataloged
                 </p>
@@ -551,7 +549,7 @@ export default function CoordinatorResourcesPage() {
                 <span className="text-[11px] text-slate-400 dark:text-slate-500">Tracked items</span>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Available Units
                 </p>
@@ -561,7 +559,7 @@ export default function CoordinatorResourcesPage() {
                 <span className="text-[11px] text-emerald-600/80 dark:text-emerald-400/80 font-medium">Ready for dispatch</span>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+              <div className="bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm">
                 <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Currently Allocated
                 </p>
@@ -572,7 +570,7 @@ export default function CoordinatorResourcesPage() {
               </div>
 
               <div
-                className={`p-4 rounded-2xl border shadow-sm ${
+                className={`p-4 rounded-lg border shadow-sm ${
                   lowStockCount > 0
                     ? "bg-red-50/50 dark:bg-red-950/30 border-red-200 dark:border-red-800 text-red-900 dark:text-red-200"
                     : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100"
@@ -596,7 +594,7 @@ export default function CoordinatorResourcesPage() {
             </div>
 
             {/* Filters & Category Pills */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 {/* Search Bar */}
                 <div className="relative flex-1 max-w-md">
@@ -606,7 +604,7 @@ export default function CoordinatorResourcesPage() {
                     placeholder="Search resources by name, location, or provider..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -631,7 +629,7 @@ export default function CoordinatorResourcesPage() {
                     <button
                       key={cat.id}
                       onClick={() => setSelectedCategory(cat.id)}
-                      className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                      className={`inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition ${
                         isSelected
                           ? "bg-brand-600 text-white shadow-sm"
                           : "bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
@@ -646,7 +644,7 @@ export default function CoordinatorResourcesPage() {
             </div>
 
             {/* Resources Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               {loading ? (
                 <div className="p-12 text-center text-slate-400 dark:text-slate-500">
                   <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
@@ -685,7 +683,7 @@ export default function CoordinatorResourcesPage() {
                             {/* Name & Type */}
                             <td className="px-6 py-4">
                               <div className="flex items-start space-x-3">
-                                <div className="w-9 h-9 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <div className="w-9 h-9 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0 mt-0.5">
                                   <Package className="w-4 h-4" />
                                 </div>
                                 <div>
@@ -709,7 +707,7 @@ export default function CoordinatorResourcesPage() {
                             <td className="px-6 py-4">
                               <div className="space-y-1.5 min-w-[140px]">
                                 <div className="flex justify-between text-xs">
-                                  <span className="font-black text-slate-900 dark:text-slate-100">
+                                  <span className="font-bold text-slate-900 dark:text-slate-100">
                                     {item.available_quantity} {item.unit}
                                   </span>
                                   <span className="text-slate-400 dark:text-slate-500">Total: {item.quantity}</span>
@@ -738,7 +736,7 @@ export default function CoordinatorResourcesPage() {
                               {prioMatch ? (
                                 <div className="space-y-1">
                                   <span
-                                    className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                                    className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                                       prioMatch.urgency_label === "CRITICAL"
                                         ? "bg-red-50 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"
                                         : "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800"
@@ -807,9 +805,9 @@ export default function CoordinatorResourcesPage() {
 
         {/* TAB 3: Deficit & Gap Analysis */}
         {activeTab === "gap_analysis" && (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
             <div>
-              <h3 className="font-extrabold text-sm text-slate-900 dark:text-slate-100">
+              <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                 Regional Demand vs Supply Gap Analysis
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -824,18 +822,18 @@ export default function CoordinatorResourcesPage() {
                 return (
                   <div
                     key={summaryItem.resource_type}
-                    className={`p-5 rounded-2xl border transition ${
+                    className={`p-5 rounded-lg border transition ${
                       isDeficit
                         ? "bg-red-50/40 dark:bg-red-950/30 border-red-200 dark:border-red-800"
                         : "bg-slate-50/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-black text-sm uppercase text-slate-900 dark:text-slate-100">
+                      <span className="font-bold text-sm uppercase text-slate-900 dark:text-slate-100">
                         {summaryItem.resource_type}
                       </span>
                       {isDeficit ? (
-                        <span className="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 font-extrabold text-[10px] uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 font-semibold text-[10px] uppercase">
                           Deficit Alert
                         </span>
                       ) : (
@@ -860,7 +858,7 @@ export default function CoordinatorResourcesPage() {
                       </div>
 
                       {isDeficit && (
-                        <div className="flex justify-between pt-2 border-t border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 font-extrabold">
+                        <div className="flex justify-between pt-2 border-t border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 font-semibold">
                           <span>Regional Shortfall:</span>
                           <span className="font-mono">-{summaryItem.deficit_quantity} units</span>
                         </div>
@@ -880,8 +878,8 @@ export default function CoordinatorResourcesPage() {
 
         {/* Modal: Allocate Resource to Incident */}
         {showAllocateModal && allocationTarget && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800 animate-in fade-in zoom-in-95">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg max-w-lg w-full p-6 shadow-md relative border border-slate-100 dark:border-slate-800 animate-in fade-in zoom-in-95">
               <button
                 onClick={() => setShowAllocateModal(false)}
                 className="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
@@ -890,11 +888,11 @@ export default function CoordinatorResourcesPage() {
               </button>
 
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
                   <Send className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-slate-100">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                     Dispatch Resource to Incident
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -903,7 +901,7 @@ export default function CoordinatorResourcesPage() {
                 </div>
               </div>
 
-              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs space-y-1.5 mb-4">
+              <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-200 dark:border-slate-700 text-xs space-y-1.5 mb-4">
                 <div className="flex justify-between">
                   <span className="text-slate-500 dark:text-slate-400">Resource:</span>
                   <span className="font-bold text-slate-800 dark:text-slate-100">{allocationTarget.resource_name}</span>
@@ -916,7 +914,7 @@ export default function CoordinatorResourcesPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-500 dark:text-slate-400">AI Suggested Quantity:</span>
-                  <span className="font-mono font-black text-brand-700 dark:text-brand-400">
+                  <span className="font-mono font-bold text-brand-700 dark:text-brand-400">
                     {allocationTarget.suggested_dispatch_quantity} {allocationTarget.resource_unit}
                   </span>
                 </div>
@@ -935,7 +933,7 @@ export default function CoordinatorResourcesPage() {
                     required
                     value={allocateQty}
                     onChange={(e) => setAllocateQty(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm font-bold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -948,7 +946,7 @@ export default function CoordinatorResourcesPage() {
                     placeholder="e.g. Priority dispatch for Koshi embankment community evacuation..."
                     value={allocateNotes}
                     onChange={(e) => setAllocateNotes(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -956,14 +954,14 @@ export default function CoordinatorResourcesPage() {
                   <button
                     type="button"
                     onClick={() => setShowAllocateModal(false)}
-                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-xs font-bold transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={allocating}
-                    className="px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center space-x-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold transition shadow-xs flex items-center space-x-1.5 disabled:opacity-50"
                   >
                     {allocating && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>Confirm Dispatch & Update Stock</span>
@@ -976,8 +974,8 @@ export default function CoordinatorResourcesPage() {
 
         {/* Modal: Add New Resource */}
         {showAddModal && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg max-w-lg w-full p-6 shadow-md relative border border-slate-100 dark:border-slate-800 max-h-[90vh] overflow-y-auto">
               <button
                 onClick={() => setShowAddModal(false)}
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
@@ -986,7 +984,7 @@ export default function CoordinatorResourcesPage() {
               </button>
 
               <div className="flex items-center space-x-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center">
                   <Package className="w-5 h-5" />
                 </div>
                 <div>
@@ -998,7 +996,7 @@ export default function CoordinatorResourcesPage() {
               </div>
 
               {formError && (
-                <div className="p-3 mb-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300 text-xs">
+                <div className="p-3 mb-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-md text-red-700 dark:text-red-300 text-xs">
                   {formError}
                 </div>
               )}
@@ -1014,7 +1012,7 @@ export default function CoordinatorResourcesPage() {
                     placeholder="e.g., Inflatable 6-Person Rescue Boat"
                     value={newResource.name}
                     onChange={(e) => setNewResource({ ...newResource, name: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -1028,7 +1026,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, resource_type: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 capitalize"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 capitalize"
                     >
                       {availableTypes.map((typeKey) => (
                         <option key={typeKey} value={typeKey}>
@@ -1048,7 +1046,7 @@ export default function CoordinatorResourcesPage() {
                       placeholder="e.g. units, kits, boxes"
                       value={newResource.unit}
                       onChange={(e) => setNewResource({ ...newResource, unit: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -1067,7 +1065,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, quantity: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
 
@@ -1084,7 +1082,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, low_stock_threshold: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -1101,7 +1099,7 @@ export default function CoordinatorResourcesPage() {
                     onChange={(e) =>
                       setNewResource({ ...newResource, location_text: e.target.value })
                     }
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -1117,7 +1115,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, latitude: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                   <div>
@@ -1131,7 +1129,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, longitude: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -1148,7 +1146,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, provider_org: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                   <div>
@@ -1162,7 +1160,7 @@ export default function CoordinatorResourcesPage() {
                       onChange={(e) =>
                         setNewResource({ ...newResource, contact_info: e.target.value })
                       }
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -1171,14 +1169,14 @@ export default function CoordinatorResourcesPage() {
                   <button
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-sm font-semibold transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={formSubmitting}
-                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-sm font-semibold transition shadow-sm"
+                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-sm font-semibold transition shadow-sm"
                   >
                     {formSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>Save Resource</span>
@@ -1191,8 +1189,8 @@ export default function CoordinatorResourcesPage() {
 
         {/* Modal: Adjust Stock */}
         {showEditModal && selectedResource && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-6 shadow-md relative border border-slate-100 dark:border-slate-800">
               <button
                 onClick={() => setShowEditModal(false)}
                 className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
@@ -1215,7 +1213,7 @@ export default function CoordinatorResourcesPage() {
                     required
                     value={editQuantity}
                     onChange={(e) => setEditQuantity(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1">
                     Currently allocated: {selectedResource.allocated_quantity} {selectedResource.unit}
@@ -1229,7 +1227,7 @@ export default function CoordinatorResourcesPage() {
                   <select
                     value={editAvailability}
                     onChange={(e) => setEditAvailability(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     <option value="available">Available</option>
                     <option value="limited">Limited Reserves</option>
@@ -1241,14 +1239,14 @@ export default function CoordinatorResourcesPage() {
                   <button
                     type="button"
                     onClick={() => setShowEditModal(false)}
-                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-sm font-semibold transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={formSubmitting}
-                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-sm font-semibold transition shadow-sm"
+                    className="inline-flex items-center space-x-1.5 px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-sm font-semibold transition shadow-sm"
                   >
                     {formSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>Update Stock</span>
