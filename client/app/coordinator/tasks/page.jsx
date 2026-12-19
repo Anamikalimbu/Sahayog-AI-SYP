@@ -297,14 +297,14 @@ export default function CoordinatorTasksPage() {
     <AppLayout allowedRoles={["coordinator", "admin"]} title="Task Dispatch & Tracking">
       <div className="space-y-6">
         {/* Top Header Card */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
+            <div className="w-12 h-12 rounded-lg bg-gradient-brand text-white flex items-center justify-center font-bold shadow-sm">
               <CheckSquare className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h1 className="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
+                <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                   Mission Task Dispatch & Verification
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950/70 text-brand-700 dark:text-brand-300 text-xs font-bold border border-brand-200 dark:border-brand-800">
@@ -321,7 +321,7 @@ export default function CoordinatorTasksPage() {
             <button
               onClick={() => fetchAiPrioritization()}
               disabled={aiLoading}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-xs font-bold transition"
               title="Refresh AI Prioritization"
             >
               <Sparkles className={`w-3.5 h-3.5 text-brand-600 dark:text-brand-400 ${aiLoading ? "animate-spin" : ""}`} />
@@ -333,7 +333,7 @@ export default function CoordinatorTasksPage() {
                 setShowCreateModal(true);
                 setSuggestedTasks([]);
               }}
-              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold shadow-xs transition shrink-0"
+              className="inline-flex items-center space-x-2 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold shadow-xs transition shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Assign New Task</span>
@@ -343,7 +343,7 @@ export default function CoordinatorTasksPage() {
 
         {/* Toast */}
         {toastMessage && (
-          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 rounded-2xl text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center justify-between shadow-2xs animate-in slide-in-from-top">
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-800 dark:text-emerald-200 text-xs font-bold flex items-center justify-between shadow-2xs animate-in slide-in-from-top">
             <div className="flex items-center space-x-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span>{toastMessage}</span>
@@ -355,16 +355,16 @@ export default function CoordinatorTasksPage() {
         )}
 
         {/* AI Task Urgency Banner */}
-        <div className="bg-gradient-hero rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+        <div className="bg-gradient-hero rounded-lg p-6 text-white shadow-md relative overflow-hidden">
           <div className="absolute right-0 top-0 translate-x-10 -translate-y-10 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
             <div>
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold mb-2 backdrop-blur-md">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                 <span>AI Task Urgency & Health Active</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-black tracking-tight">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight">
                 Disaster Response Task Prioritization & Health
               </h2>
               <p className="text-xs text-slate-300 mt-1 max-w-2xl">
@@ -374,8 +374,8 @@ export default function CoordinatorTasksPage() {
             </div>
 
             <div className="flex items-center space-x-3 self-start md:self-auto shrink-0">
-              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                <div className="text-2xl font-black text-red-400 font-mono">
+              <div className="text-center px-4 py-2.5 rounded-lg bg-white/5 border border-white/10">
+                <div className="text-2xl font-bold text-red-400 font-mono">
                   {aiPrioritization.critical_tasks_count}
                 </div>
                 <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
@@ -383,8 +383,8 @@ export default function CoordinatorTasksPage() {
                 </div>
               </div>
 
-              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                <div className="text-2xl font-black text-amber-400 font-mono">
+              <div className="text-center px-4 py-2.5 rounded-lg bg-white/5 border border-white/10">
+                <div className="text-2xl font-bold text-amber-400 font-mono">
                   {aiPrioritization.stalled_tasks_count}
                 </div>
                 <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
@@ -392,8 +392,8 @@ export default function CoordinatorTasksPage() {
                 </div>
               </div>
 
-              <div className="text-center px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
-                <div className="text-2xl font-black text-emerald-400 font-mono">
+              <div className="text-center px-4 py-2.5 rounded-lg bg-white/5 border border-white/10">
+                <div className="text-2xl font-bold text-emerald-400 font-mono">
                   {aiPrioritization.total_active_tasks}
                 </div>
                 <div className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
@@ -407,7 +407,7 @@ export default function CoordinatorTasksPage() {
           <div className="mt-6 pt-4 border-t border-white/10 flex items-center space-x-2 text-xs font-bold">
             <button
               onClick={() => setActiveTab("ai_priority")}
-              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+              className={`px-4 py-2 rounded-md transition flex items-center space-x-2 ${
                 activeTab === "ai_priority"
                   ? "bg-white text-slate-900 shadow-md"
                   : "bg-white/5 text-slate-300 hover:bg-white/10"
@@ -419,7 +419,7 @@ export default function CoordinatorTasksPage() {
 
             <button
               onClick={() => setActiveTab("all_tasks")}
-              className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+              className={`px-4 py-2 rounded-md transition flex items-center space-x-2 ${
                 activeTab === "all_tasks"
                   ? "bg-white text-slate-900 shadow-md"
                   : "bg-white/5 text-slate-300 hover:bg-white/10"
@@ -432,7 +432,7 @@ export default function CoordinatorTasksPage() {
             {aiPrioritization.stalled_tasks_count > 0 && (
               <button
                 onClick={() => setActiveTab("stalled")}
-                className={`px-4 py-2 rounded-xl transition flex items-center space-x-2 ${
+                className={`px-4 py-2 rounded-md transition flex items-center space-x-2 ${
                   activeTab === "stalled"
                     ? "bg-red-500 text-white shadow-md"
                     : "bg-red-500/20 text-red-300 hover:bg-red-500/30"
@@ -450,7 +450,7 @@ export default function CoordinatorTasksPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-extrabold text-sm text-slate-900 dark:text-slate-100">
+                <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100">
                   AI Task Urgency Rankings
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -460,12 +460,12 @@ export default function CoordinatorTasksPage() {
             </div>
 
             {aiLoading ? (
-              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                 <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-600 dark:text-brand-400" />
                 <p className="text-sm font-semibold">Computing dynamic task urgency scores...</p>
               </div>
             ) : aiPrioritization.prioritized_tasks.length === 0 ? (
-              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+              <div className="p-12 text-center text-slate-400 dark:text-slate-500 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                 <CheckCircle2 className="w-10 h-10 mx-auto mb-2 text-emerald-500" />
                 <p className="text-sm font-bold text-slate-800 dark:text-slate-100">No Active Mission Tasks</p>
                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
@@ -481,7 +481,7 @@ export default function CoordinatorTasksPage() {
                   return (
                     <div
                       key={task.task_id}
-                      className={`bg-white dark:bg-slate-900 rounded-3xl p-5 border shadow-sm transition hover:shadow-md flex flex-col justify-between ${
+                      className={`bg-white dark:bg-slate-900 rounded-lg p-5 border shadow-sm transition hover:shadow-md flex flex-col justify-between ${
                         task.is_stalled
                           ? "border-red-300 dark:border-red-800 ring-2 ring-red-400/20 bg-red-50/20 dark:bg-red-950/20"
                           : isCritical
@@ -495,7 +495,7 @@ export default function CoordinatorTasksPage() {
                         {/* Top: Score & Public ID */}
                         <div className="flex items-center justify-between mb-2.5">
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                               isCritical
                                 ? "bg-red-50 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800"
                                 : isHigh
@@ -520,7 +520,7 @@ export default function CoordinatorTasksPage() {
                         </p>
 
                         {/* Meta Box */}
-                        <div className="mt-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-xs space-y-1.5">
+                        <div className="mt-4 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-xs space-y-1.5">
                           <div className="flex justify-between">
                             <span className="text-slate-500 dark:text-slate-400">Status:</span>
                             <span className="font-bold uppercase text-[10px] px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">
@@ -545,7 +545,7 @@ export default function CoordinatorTasksPage() {
                         </div>
 
                         {/* AI Rationale */}
-                        <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/40 p-2.5 rounded-xl border border-amber-200/60 dark:border-amber-800 leading-relaxed">
+                        <div className="mt-3 text-[11px] text-slate-600 dark:text-slate-300 bg-amber-50/70 dark:bg-amber-950/40 p-2.5 rounded-md border border-amber-200/60 dark:border-amber-800 leading-relaxed">
                           <span className="font-bold text-amber-900 dark:text-amber-300">AI Priority Rationale: </span>
                           {task.ai_rationale}
                         </div>
@@ -562,7 +562,7 @@ export default function CoordinatorTasksPage() {
                           <button
                             onClick={() => handleAiAutoReassign(task.task_id)}
                             disabled={reassigningId === task.task_id}
-                            className="w-full py-1.5 px-3 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center justify-center space-x-1.5"
+                            className="w-full py-1.5 px-3 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-md transition shadow-xs flex items-center justify-center space-x-1.5"
                           >
                             {reassigningId === task.task_id ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -599,9 +599,9 @@ export default function CoordinatorTasksPage() {
         {/* TAB 2: Stalled & At-Risk Tasks */}
         {activeTab === "stalled" && (
           <div className="space-y-4">
-            <div className="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-3xl flex items-center justify-between">
+            <div className="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-lg flex items-center justify-between">
               <div>
-                <h3 className="font-black text-sm text-red-900 dark:text-red-200">
+                <h3 className="font-bold text-sm text-red-900 dark:text-red-200">
                   Stalled & Rejected Dispatch Interventions
                 </h3>
                 <p className="text-xs text-red-700 dark:text-red-300 mt-0.5">
@@ -615,11 +615,11 @@ export default function CoordinatorTasksPage() {
               {stalledTasks.map((task) => (
                 <div
                   key={task.task_id}
-                  className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-red-200 dark:border-red-800 shadow-sm space-y-3"
+                  className="bg-white dark:bg-slate-900 rounded-lg p-5 border border-red-200 dark:border-red-800 shadow-sm space-y-3"
                 >
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 text-[10px] font-black uppercase">
+                      <span className="px-2.5 py-0.5 rounded-full bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 text-[10px] font-bold uppercase">
                         STALLED • {task.elapsed_hours}h
                       </span>
                       <h4 className="font-bold text-sm text-slate-900 dark:text-slate-100 mt-2">{task.title}</h4>
@@ -629,7 +629,7 @@ export default function CoordinatorTasksPage() {
                     <span className="font-mono text-xs font-bold text-slate-400 dark:text-slate-500">{task.incident_public_id}</span>
                   </div>
 
-                  <div className="p-3 bg-red-50/50 dark:bg-red-950/30 rounded-2xl border border-red-100 dark:border-red-900 text-xs space-y-1">
+                  <div className="p-3 bg-red-50/50 dark:bg-red-950/30 rounded-lg border border-red-100 dark:border-red-900 text-xs space-y-1">
                     <p className="text-red-900 dark:text-red-200 font-semibold">{task.action_recommendation}</p>
                     <p className="text-slate-600 dark:text-slate-400 text-[11px]">Current Assignee: {task.assignee_name}</p>
                   </div>
@@ -638,7 +638,7 @@ export default function CoordinatorTasksPage() {
                     <button
                       onClick={() => handleAiAutoReassign(task.task_id)}
                       disabled={reassigningId === task.task_id}
-                      className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow-xs flex items-center space-x-1.5"
+                      className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-md transition shadow-xs flex items-center space-x-1.5"
                     >
                       {reassigningId === task.task_id ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -658,7 +658,7 @@ export default function CoordinatorTasksPage() {
         {activeTab === "all_tasks" && (
           <div className="space-y-4">
             {/* Filters Bar */}
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div className="bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 {/* Search */}
                 <div className="relative flex-1 max-w-md">
@@ -668,7 +668,7 @@ export default function CoordinatorTasksPage() {
                     placeholder="Search tasks by title, volunteer, or resource..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md pl-9 pr-4 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
@@ -678,7 +678,7 @@ export default function CoordinatorTasksPage() {
                   <select
                     value={priorityFilter}
                     onChange={(e) => setPriorityFilter(e.target.value)}
-                    className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     <option value="all">All Priorities</option>
                     <option value="critical">Critical</option>
@@ -702,7 +702,7 @@ export default function CoordinatorTasksPage() {
                   <button
                     key={tab.id}
                     onClick={() => setStatusFilter(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    className={`px-3.5 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition ${
                       statusFilter === tab.id
                         ? "bg-brand-600 text-white shadow-sm"
                         : "bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
@@ -715,7 +715,7 @@ export default function CoordinatorTasksPage() {
             </div>
 
             {/* Task Table */}
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
               {loading ? (
                 <div className="p-12 text-center text-slate-400 dark:text-slate-500">
                   <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
@@ -877,8 +877,8 @@ export default function CoordinatorTasksPage() {
 
         {/* Modal: Create & Dispatch Task with AI Assistance */}
         {showCreateModal && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full p-6 shadow-2xl relative border border-slate-100 dark:border-slate-800 max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95">
+          <div className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+            <div className="bg-white dark:bg-slate-900 rounded-lg max-w-xl w-full p-6 shadow-md relative border border-slate-100 dark:border-slate-800 max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in-95">
               <button
                 onClick={() => setShowCreateModal(false)}
                 className="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold"
@@ -887,11 +887,11 @@ export default function CoordinatorTasksPage() {
               </button>
 
               <div className="flex items-center space-x-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
                   <CheckSquare className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-slate-100">Dispatch Emergency Task</h3>
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Dispatch Emergency Task</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Assign a field responder and allocate relief supplies with AI assistance
                   </p>
@@ -899,7 +899,7 @@ export default function CoordinatorTasksPage() {
               </div>
 
               {formError && (
-                <div className="p-3 mb-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300 text-xs">
+                <div className="p-3 mb-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 rounded-md text-red-700 dark:text-red-300 text-xs">
                   {formError}
                 </div>
               )}
@@ -933,7 +933,7 @@ export default function CoordinatorTasksPage() {
                       setNewTask({ ...newTask, incident_id: incId });
                       if (incId) handleAiSuggestTasks(incId);
                     }}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     <option value="">-- Choose verified crisis incident --</option>
                     {incidents.map((inc) => (
@@ -946,7 +946,7 @@ export default function CoordinatorTasksPage() {
 
                 {/* Suggested Tasks Pills */}
                 {suggestedTasks.length > 0 && (
-                  <div className="p-3.5 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 rounded-2xl space-y-2">
+                  <div className="p-3.5 bg-brand-50/50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 rounded-lg space-y-2">
                     <div className="flex items-center space-x-1.5 text-xs font-bold text-brand-900 dark:text-brand-200">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
                       <span>AI Recommended Mission Sub-Tasks (Click to Auto-Fill):</span>
@@ -957,10 +957,10 @@ export default function CoordinatorTasksPage() {
                         <div
                           key={sugg.task_key}
                           onClick={() => handleApplySuggestion(sugg)}
-                          className="p-2.5 bg-white dark:bg-slate-900 rounded-xl border border-brand-100 dark:border-brand-800 hover:border-brand-400 dark:hover:border-brand-500 cursor-pointer transition shadow-2xs text-xs space-y-1"
+                          className="p-2.5 bg-white dark:bg-slate-900 rounded-md border border-brand-100 dark:border-brand-800 hover:border-brand-400 dark:hover:border-brand-500 cursor-pointer transition shadow-2xs text-xs space-y-1"
                         >
                           <div className="flex justify-between items-center">
-                            <span className="font-extrabold text-slate-900 dark:text-slate-100">{sugg.title}</span>
+                            <span className="font-semibold text-slate-900 dark:text-slate-100">{sugg.title}</span>
                             <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-brand-100 dark:bg-brand-950/70 text-brand-800 dark:text-brand-300">
                               {sugg.priority}
                             </span>
@@ -997,7 +997,7 @@ export default function CoordinatorTasksPage() {
                     required
                     value={newTask.assigned_to}
                     onChange={(e) => setNewTask({ ...newTask, assigned_to: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     <option value="">-- Select available volunteer --</option>
                     {volunteers.map((vol) => (
@@ -1022,7 +1022,7 @@ export default function CoordinatorTasksPage() {
                       placeholder="e.g., Deliver water purification kits"
                       value={newTask.title}
                       onChange={(e) => setNewTask({ ...newTask, title: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
 
@@ -1033,7 +1033,7 @@ export default function CoordinatorTasksPage() {
                     <select
                       value={newTask.priority}
                       onChange={(e) => setNewTask({ ...newTask, priority: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 capitalize"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 capitalize"
                     >
                       <option value="critical">Critical</option>
                       <option value="high">High</option>
@@ -1054,12 +1054,12 @@ export default function CoordinatorTasksPage() {
                     placeholder="Provide specific instructions, contact person on site, and safety cautions."
                     value={newTask.description}
                     onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
                 {/* Optional Resource Allocation */}
-                <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl space-y-3">
+                <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-md space-y-3">
                   <p className="text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center space-x-1.5">
                     <Package className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
                     <span>Allocate Equipment or Supplies (Optional)</span>
@@ -1070,7 +1070,7 @@ export default function CoordinatorTasksPage() {
                       <select
                         value={newTask.resource_id}
                         onChange={(e) => setNewTask({ ...newTask, resource_id: e.target.value })}
-                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-none"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs text-slate-800 dark:text-slate-100 focus:outline-none"
                       >
                         <option value="">-- No supply item --</option>
                         {resources.map((res) => (
@@ -1089,7 +1089,7 @@ export default function CoordinatorTasksPage() {
                         placeholder="Quantity to assign"
                         value={newTask.allocated_quantity}
                         onChange={(e) => setNewTask({ ...newTask, allocated_quantity: e.target.value })}
-                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
+                        className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md px-3 py-2 text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1099,14 +1099,14 @@ export default function CoordinatorTasksPage() {
                   <button
                     type="button"
                     onClick={() => setShowCreateModal(false)}
-                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-bold transition"
+                    className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md text-xs font-bold transition"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={formSubmitting}
-                    className="px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center space-x-1.5 disabled:opacity-50"
+                    className="px-5 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-xs font-bold transition shadow-xs flex items-center space-x-1.5 disabled:opacity-50"
                   >
                     {formSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                     <span>Dispatch Mission Task</span>
