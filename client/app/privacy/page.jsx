@@ -23,15 +23,13 @@ export default function PrivacyPolicyPage() {
           </span>
         </div>
       </header>
-
-      {/* Main Content */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         <div className="space-y-2">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold uppercase tracking-wider">
             <Shield className="w-3.5 h-3.5" />
             <span>Data Protection Policy</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-slate-950 dark:text-slate-100 tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-slate-950 dark:text-slate-100 tracking-tight">
             Privacy Policy & Crisis Data Principles
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
@@ -40,7 +38,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Prototype Disclosure Alert */}
-        <div className="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-300 space-y-1.5">
+        <div className="p-5 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-300 space-y-1.5">
           <span className="font-bold block text-sm text-amber-900 dark:text-amber-200">
             Prototype & Simulated Data Notice
           </span>
@@ -50,7 +48,7 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Section 1: Minimal Data Collection */}
-        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <div className="flex items-center space-x-2.5 text-brand-600 dark:text-brand-400">
             <Database className="w-5 h-5" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">1. Minimal Data Collection Policy</h2>
@@ -66,7 +64,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         {/* Section 2: Public Map Anonymization */}
-        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <div className="flex items-center space-x-2.5 text-brand-600 dark:text-brand-400">
             <EyeOff className="w-5 h-5" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">2. Public Map Anonymization & Grid Snapping</h2>
@@ -81,7 +79,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         {/* Section 3: Role-Based Access Control */}
-        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <div className="flex items-center space-x-2.5 text-emerald-600 dark:text-emerald-400">
             <Lock className="w-5 h-5" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">3. Role-Based Access Control (RBAC)</h2>
@@ -97,7 +95,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         {/* Section 4: Audit Logging */}
-        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
+        <section className="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-lg border border-slate-200 dark:border-slate-800 shadow-xs space-y-3">
           <div className="flex items-center space-x-2.5 text-amber-600 dark:text-amber-400">
             <FileText className="w-5 h-5" />
             <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">4. Tamper-Evident Audit Logging</h2>
@@ -111,7 +109,7 @@ export default function PrivacyPolicyPage() {
         <div className="pt-6 text-center">
           <Link
             href="/"
-            className="inline-flex items-center space-x-2 px-6 py-3 rounded-2xl bg-slate-900 dark:bg-brand-600 text-white font-bold text-xs hover:bg-slate-800 dark:hover:bg-brand-500 transition"
+            className="inline-flex items-center space-x-2 px-6 py-3 rounded-lg bg-slate-900 dark:bg-brand-600 text-white font-bold text-xs hover:bg-slate-800 dark:hover:bg-brand-500 transition"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Landing Page</span>
