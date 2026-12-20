@@ -174,7 +174,7 @@ export default function DemoTourBanner() {
   }
 
   return (
-    <div className="mb-6 bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-300 dark:border-amber-800 rounded-2xl p-4 sm:p-5 shadow-sm relative transition-all">
+    <div className="mb-6 bg-amber-50 dark:bg-amber-950/30 border-2 border-amber-300 dark:border-amber-800 rounded-lg p-4 sm:p-5 shadow-sm relative transition-all">
       {/* Close button */}
       <button
         onClick={handleDismiss}
@@ -209,7 +209,7 @@ export default function DemoTourBanner() {
       {/* Admin Demo Reset Notice / Message */}
       {resetMessage && (
         <div
-          className={`mt-3 p-2.5 rounded-xl text-xs font-medium flex items-center space-x-2 ${
+          className={`mt-3 p-2.5 rounded-md text-xs font-medium flex items-center space-x-2 ${
             resetMessage.type === "success"
               ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800"
               : "bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-300 dark:border-red-800"
@@ -239,15 +239,13 @@ export default function DemoTourBanner() {
             />
           ))}
         </div>
-
-        {/* Action Buttons */}
         <div className="flex items-center flex-wrap gap-2">
           {/* Admin Reset Demo Data Button */}
           {role === "admin" && (
             <button
               onClick={handleResetDemoData}
               disabled={resetting}
-              className="px-3 py-1.5 bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-1.5 disabled:opacity-50"
+              className="px-3 py-1.5 bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white font-semibold text-xs rounded-md shadow-sm transition flex items-center space-x-1.5 disabled:opacity-50"
             >
               {resetting ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -261,7 +259,7 @@ export default function DemoTourBanner() {
           {currentStep > 0 && (
             <button
               onClick={() => setCurrentStep((s) => s - 1)}
-              className="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs rounded-xl transition flex items-center space-x-1"
+              className="px-3 py-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-semibold text-xs rounded-md transition flex items-center space-x-1"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>{t("demo.btn_prev")}</span>
@@ -271,7 +269,7 @@ export default function DemoTourBanner() {
           {currentStep < totalSteps - 1 ? (
             <button
               onClick={() => setCurrentStep((s) => s + 1)}
-              className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 dark:hover:bg-amber-500 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-1"
+              className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 dark:hover:bg-amber-500 text-white font-semibold text-xs rounded-md shadow-sm transition flex items-center space-x-1"
             >
               <span>{t("demo.btn_next")}</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -279,7 +277,7 @@ export default function DemoTourBanner() {
           ) : (
             <button
               onClick={handleDismiss}
-              className="px-3 py-1.5 bg-slate-900 dark:bg-brand-600 hover:bg-slate-800 dark:hover:bg-brand-500 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center space-x-1"
+              className="px-3 py-1.5 bg-slate-900 dark:bg-brand-600 hover:bg-slate-800 dark:hover:bg-brand-500 text-white font-semibold text-xs rounded-md shadow-sm transition flex items-center space-x-1"
             >
               <span>{t("demo.btn_finish")}</span>
             </button>
