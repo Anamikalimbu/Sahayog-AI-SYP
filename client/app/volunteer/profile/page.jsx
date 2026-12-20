@@ -114,9 +114,9 @@ export default function VolunteerProfilePage() {
     <AppLayout allowedRoles={["volunteer", "coordinator", "admin"]} title="Volunteer Readiness Profile">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center space-x-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl shrink-0">
+            <div className="w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-xl shrink-0">
               <User className="w-6 h-6" />
             </div>
             <div>
@@ -146,7 +146,7 @@ export default function VolunteerProfilePage() {
         </div>
 
         {toastMessage && (
-          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-md flex items-center justify-between">
+          <div className="p-3 bg-emerald-600 text-white text-xs font-semibold rounded-md shadow-md flex items-center justify-between">
             <span>{toastMessage}</span>
             <button onClick={() => setToastMessage(null)} className="text-white font-bold ml-2">
               ×
@@ -155,7 +155,7 @@ export default function VolunteerProfilePage() {
         )}
 
         {/* Profile Form */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+        <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm p-6">
           {loading ? (
             <div className="p-12 text-center text-slate-400 dark:text-slate-500">
               <Loader2 className="w-8 h-8 animate-spin mx-auto mb-2 text-brand-500" />
@@ -164,7 +164,7 @@ export default function VolunteerProfilePage() {
           ) : (
             <form onSubmit={handleSave} className="space-y-6">
               {/* Availability Switch */}
-              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-md border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold text-slate-800 dark:text-slate-100">Dispatch Availability</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -199,7 +199,7 @@ export default function VolunteerProfilePage() {
                         type="button"
                         key={skill}
                         onClick={() => toggleSkill(skill)}
-                        className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition border ${
+                        className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition border ${
                           active
                             ? "bg-brand-600 text-white border-brand-600 shadow-sm"
                             : "bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
@@ -222,7 +222,7 @@ export default function VolunteerProfilePage() {
                   <select
                     value={vehicleType}
                     onChange={(e) => setVehicleType(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                   >
                     {VEHICLE_OPTIONS.map((v) => (
                       <option key={v} value={v}>
@@ -243,7 +243,7 @@ export default function VolunteerProfilePage() {
                       step="any"
                       value={latitude}
                       onChange={(e) => setLatitude(e.target.value)}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                   <div>
@@ -255,7 +255,7 @@ export default function VolunteerProfilePage() {
                       step="any"
                       value={longitude}
                       onChange={(e) => setLongitude(e.target.value)}
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md px-3.5 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
                 </div>
@@ -271,7 +271,7 @@ export default function VolunteerProfilePage() {
                   placeholder="e.g., Equipped with 2-way VHF radio, familiar with Koshi river settlements, available for night rescue."
                   value={capacityNotes}
                   onChange={(e) => setCapacityNotes(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-md p-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />
               </div>
 
@@ -280,7 +280,7 @@ export default function VolunteerProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-xl text-sm font-bold shadow-sm transition"
+                  className="inline-flex items-center space-x-2 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white rounded-md text-sm font-bold shadow-sm transition"
                 >
                   {saving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
