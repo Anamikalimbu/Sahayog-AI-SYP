@@ -59,9 +59,9 @@ export default function VolunteerTaskMapPage() {
     <AppLayout allowedRoles={["volunteer", "coordinator", "admin"]} title="Task Dispatch Map">
       <div className="space-y-4">
         {/* Banner */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white dark:bg-slate-900 rounded-lg p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-md bg-brand-50 dark:bg-brand-950/70 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
@@ -77,7 +77,7 @@ export default function VolunteerTaskMapPage() {
         </div>
 
         {/* Map Container */}
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden h-[540px] relative z-0">
+        <div className="bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden h-[540px] relative z-0">
           {!mounted || loading ? (
             <div className="w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
               <Loader2 className="w-8 h-8 animate-spin text-brand-500 mb-2" />
