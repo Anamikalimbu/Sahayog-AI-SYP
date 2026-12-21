@@ -23,7 +23,7 @@ export default function AboutSection() {
 
             <h2
               id="about-heading"
-              className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white tracking-tight"
+              className="text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white tracking-tight"
             >
               {t("landing.about_title")}
             </h2>
@@ -36,7 +36,7 @@ export default function AboutSection() {
               {t("landing.about_p2")}
             </p>
 
-            <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl flex items-start space-x-3 text-xs text-slate-700 dark:text-slate-300">
+            <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-lg flex items-start space-x-3 text-xs text-slate-700 dark:text-slate-300">
               <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-slate-900 dark:text-slate-100 block">Strict Human-in-the-Loop Guarantee</span>
@@ -49,41 +49,41 @@ export default function AboutSection() {
 
           {/* Right Highlights Cards */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-brand-100 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div className="w-9 h-9 rounded-md bg-brand-100 dark:bg-brand-950/80 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold">
                 <MapPin className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Geospatial Routing</h4>
+              <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">Geospatial Routing</h4>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 PostGIS spatial indexing matches nearest relief stockpiles and volunteer squads within reachable road radius.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div className="w-9 h-9 rounded-md bg-sky-100 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 flex items-center justify-center font-bold">
                 <Eye className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Full Audit Ledger</h4>
+              <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">Full Audit Ledger</h4>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Every task assignment, verification status update, and duplicate merge is recorded on an append-only tamper-evident ledger.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div className="w-9 h-9 rounded-md bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold">
                 <Heart className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Community Focused</h4>
+              <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">Community Focused</h4>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Designed specifically for local wards and municipalities across Koshi, Bagmati, and all provinces of Nepal.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-              <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 flex items-center justify-center font-bold">
+            <div className="p-6 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div className="w-9 h-9 rounded-md bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 flex items-center justify-center font-bold">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-extrabold text-slate-900 dark:text-slate-100">Privacy First</h4>
+              <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">Privacy First</h4>
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                 Public crisis maps round incident coordinates to ~500m. Personal contact details are only visible to authorized triage staff.
               </p>
