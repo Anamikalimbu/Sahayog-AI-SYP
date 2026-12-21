@@ -408,20 +408,20 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(0,0,0,0.05)] dark:shadow-[0_1px_3px_0_rgba(0,0,0,0.3)] h-16 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 md:px-8">
+      <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 border-b border-slate-200/80 dark:border-slate-800 shadow-[0_1px_3px_0_rgba(0,0,0,0.05)] dark:shadow-[0_1px_3px_0_rgba(0,0,0,0.3)] h-16 flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 md:px-8">
 
         {/* ================= LEFT SECTION: Navigation & Clean Single-Line Header ================= */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <button
             onClick={onToggleSidebar}
-            className="md:hidden min-h-[44px] min-w-[44px] -ml-1.5 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 shrink-0"
+            className="md:hidden min-h-[44px] min-w-[44px] -ml-1.5 rounded-md flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 dark:active:bg-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 shrink-0"
             aria-label="Toggle navigation sidebar"
           >
             <Menu className="w-5 h-5" />
           </button>
 
           {/* Page Title */}
-          <h1 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+          <h1 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white tracking-tight truncate">
             {title}
           </h1>
         </div>
@@ -452,7 +452,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           <button
             type="button"
             onClick={() => setShowSearchModal(true)}
-            className="xl:hidden min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="xl:hidden min-h-[44px] min-w-[44px] rounded-md flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             aria-label="Open search dialog"
             title="Search (Ctrl+K)"
           >
@@ -464,9 +464,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           {role === "citizen" && (
             <Link
               href="/citizen/report"
-              className="inline-flex items-center space-x-1.5 min-h-[44px] px-2.5 sm:px-3.5 py-2 bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white text-xs font-black rounded-xl shadow-xs hover:shadow-md transition-all transform active:scale-95 group whitespace-nowrap"
+              className="inline-flex items-center space-x-1.5 min-h-[44px] px-2.5 sm:px-3.5 py-2 bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white text-xs font-bold rounded-md shadow-xs hover:shadow-md transition-all transform group whitespace-nowrap"
             >
-              <AlertTriangle className="w-3.5 h-3.5 animate-pulse text-amber-200 shrink-0" />
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-200 shrink-0" />
               <span className="hidden sm:inline">
                 {locale === "ne" ? "+ रिपोर्ट गर्नुहोस्" : "+ Report Crisis"}
               </span>
@@ -478,7 +478,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           {role === "volunteer" && (
             <button
               onClick={toggleDuty}
-              className={`hidden md:inline-flex items-center space-x-2 min-h-[44px] px-3 py-1.5 text-xs font-bold rounded-xl border transition-all shadow-2xs whitespace-nowrap ${
+              className={`hidden md:inline-flex items-center space-x-2 min-h-[44px] px-3 py-1.5 text-xs font-bold rounded-md border transition-all shadow-2xs whitespace-nowrap ${
                 onDuty
                   ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -487,7 +487,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
             >
               <span
                 className={`w-2 h-2 rounded-full ${
-                  onDuty ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                  onDuty ? "bg-emerald-500" : "bg-slate-400"
                 }`}
               />
               <span>
@@ -506,10 +506,10 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           {role === "coordinator" && (
             <Link
               href="/coordinator/incidents"
-              className="hidden md:inline-flex items-center space-x-2 min-h-[44px] px-3 py-1.5 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold rounded-xl transition shadow-2xs whitespace-nowrap"
+              className="hidden md:inline-flex items-center space-x-2 min-h-[44px] px-3 py-1.5 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold rounded-md transition shadow-2xs whitespace-nowrap"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className=" absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
               </span>
               <span>{locale === "ne" ? "२६ सक्रिय घटना" : "26 Active Ops"}</span>
@@ -520,9 +520,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           {role === "admin" && (
             <Link
               href="/admin/audit"
-              className="hidden md:inline-flex items-center space-x-1.5 min-h-[44px] px-3 py-1.5 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold rounded-xl transition shadow-2xs whitespace-nowrap"
+              className="hidden md:inline-flex items-center space-x-1.5 min-h-[44px] px-3 py-1.5 bg-brand-50 dark:bg-brand-950/60 hover:bg-brand-100 dark:hover:bg-brand-900/60 border border-brand-200 dark:border-brand-800 text-brand-700 dark:text-brand-300 text-xs font-bold rounded-md transition shadow-2xs whitespace-nowrap"
             >
-              <Activity className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 animate-pulse" />
+              <Activity className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
               <span>{locale === "ne" ? "प्रणाली: सक्रिय" : "System: 100% OK"}</span>
             </Link>
           )}
@@ -530,12 +530,12 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           {/* 2. EMERGENCY HOTLINE BUTTON */}
           <button
             onClick={() => setShowEmergencyModal(true)}
-            className="inline-flex items-center justify-center space-x-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-1.5 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold rounded-xl border border-red-200/90 dark:border-red-900/80 transition shadow-2xs group whitespace-nowrap"
+            className="inline-flex items-center justify-center space-x-1.5 min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-1.5 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 text-xs font-bold rounded-md border border-red-200/90 dark:border-red-900/80 transition shadow-2xs group whitespace-nowrap"
             title="Nepal Emergency Hotlines: 100 Police • 101 Fire • 102 Ambulance"
             aria-label="Open Nepal Emergency Hotlines"
           >
             <PhoneCall className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-red-600 dark:text-red-400 group-hover:animate-bounce shrink-0" />
-            <span className="hidden 2xl:inline font-mono font-black text-red-800 dark:text-red-200">
+            <span className="hidden 2xl:inline font-mono font-bold text-red-800 dark:text-red-200">
               100 | 101 | 102
             </span>
             <span className="2xl:hidden hidden lg:inline">
@@ -544,12 +544,12 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           </button>
 
           {/* 3. LANGUAGE TOGGLE (hidden on xs mobile, accessible inside menu on <sm) */}
-          <div className="hidden sm:inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-bold shadow-2xs min-h-[44px]">
+          <div className="hidden sm:inline-flex items-center rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 p-0.5 text-xs font-bold shadow-2xs min-h-[44px]">
             <button
               onClick={() => setLocale("en")}
               className={`px-2.5 py-1.5 rounded-lg transition-all ${
                 locale === "en"
-                  ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-extrabold"
+                  ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-semibold"
                   : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -559,7 +559,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
               onClick={() => setLocale("ne")}
               className={`px-2.5 py-1.5 rounded-lg transition-all ${
                 locale === "ne"
-                  ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-extrabold"
+                  ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-semibold"
                   : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -572,7 +572,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
             onClick={toggleTheme}
             className={`${
               user ? "hidden sm:flex" : "flex"
-            } p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition min-h-[44px] min-w-[44px] items-center justify-center focus:outline-none`}
+            } p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition min-h-[44px] min-w-[44px] items-center justify-center focus:outline-none`}
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
             aria-label="Toggle dark mode"
           >
@@ -587,12 +587,12 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           <div className="relative" ref={notifRef}>
             <button
               onClick={() => setShowNotifications(!showNotifications)}
-              className="relative min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none"
+              className="relative min-h-[44px] min-w-[44px] rounded-md flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none"
               aria-label="View notifications"
             >
               <Bell className="w-5 h-5" />
               {unreadCount > 0 && (
-                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-black text-white shadow-xs animate-pulse">
+                <span className="absolute top-2 right-2 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white shadow-xs">
                   {unreadCount}
                 </span>
               )}
@@ -600,10 +600,10 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
 
             {/* Notification Dropdown Menu */}
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 max-w-[calc(100vw-1.5rem)] bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200/90 dark:border-slate-800 py-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
                 <div className="flex items-center justify-between px-4 py-2 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center space-x-2">
-                    <h3 className="font-black text-sm text-slate-900 dark:text-white">
+                    <h3 className="font-bold text-sm text-slate-900 dark:text-white">
                       {locale === "ne" ? "सूचना तथा सतर्कता" : "Notifications"}
                     </h3>
                     {unreadCount > 0 && (
@@ -681,7 +681,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                   <Link
                     href={`/${role}/notifications`}
                     onClick={() => setShowNotifications(false)}
-                    className="w-full py-2 text-center text-xs font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 hover:bg-white dark:hover:bg-slate-800 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition block shadow-2xs"
+                    className="w-full py-2 text-center text-xs font-bold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 hover:bg-white dark:hover:bg-slate-800 rounded-md border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition block shadow-2xs"
                   >
                     {locale === "ne"
                       ? "सबै सूचनाहरू हेर्नुहोस् →"
@@ -697,12 +697,12 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
             <div className="relative" ref={userMenuRef}>
               <button
                 onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex items-center space-x-2 min-h-[44px] min-w-[44px] justify-center p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-all focus:outline-none"
+                className="flex items-center space-x-2 min-h-[44px] min-w-[44px] justify-center p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition-all focus:outline-none"
                 aria-expanded={showUserMenu}
                 aria-label="User account menu"
               >
                 <div
-                  className={`w-8 h-8 rounded-full ${config.avatarBg} text-white flex items-center justify-center font-black text-xs ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ${config.ringClass} shadow-xs shrink-0`}
+                  className={`w-8 h-8 rounded-full ${config.avatarBg} text-white flex items-center justify-center font-bold text-xs ring-2 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 ${config.ringClass} shadow-xs shrink-0`}
                 >
                   {user.full_name?.charAt(0).toUpperCase() || "U"}
                 </div>
@@ -719,21 +719,21 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
 
               {/* User Dropdown */}
               {showUserMenu && (
-                <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/90 dark:border-slate-800 py-2 z-50 text-sm animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200/90 dark:border-slate-800 py-2 z-50 text-sm animate-in fade-in slide-in-from-top-2 duration-150">
                   <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800">
-                    <p className="font-black text-slate-900 dark:text-white truncate text-sm">
+                    <p className="font-bold text-slate-900 dark:text-white truncate text-sm">
                       {user.full_name}
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{user.email}</p>
                     <div className="mt-2 flex items-center space-x-1.5">
                       <span
-                        className={`inline-block px-2 py-0.5 text-[10px] font-black rounded-md uppercase border ${config.badgeClass}`}
+                        className={`inline-block px-2 py-0.5 text-[10px] font-bold rounded-md uppercase border ${config.badgeClass}`}
                       >
                         {user.role}
                       </span>
                       {user.role === "volunteer" && user.approval_status && (
                         <span
-                          className={`text-[9px] px-1.5 py-0.5 rounded font-black uppercase ${
+                          className={`text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${
                             user.approval_status === "approved"
                               ? "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300"
                               : "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300"
@@ -752,7 +752,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                         onClick={() => setLocale("en")}
                         className={`px-2 py-1 rounded-md transition-all ${
                           locale === "en"
-                            ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-extrabold"
+                            ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-semibold"
                             : "text-slate-500 dark:text-slate-400"
                         }`}
                       >
@@ -762,7 +762,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                         onClick={() => setLocale("ne")}
                         className={`px-2 py-1 rounded-md transition-all ${
                           locale === "ne"
-                            ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-extrabold"
+                            ? "bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-xs font-semibold"
                             : "text-slate-500 dark:text-slate-400"
                         }`}
                       >
@@ -824,7 +824,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                         setShowUserMenu(false);
                         logout();
                       }}
-                      className="w-full flex items-center space-x-2.5 px-4 py-2.5 text-xs font-black text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 text-left transition"
+                      className="w-full flex items-center space-x-2.5 px-4 py-2.5 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 text-left transition"
                     >
                       <LogOut className="w-4 h-4" />
                       <span>{t("nav.logout") || "Log Out"}</span>
@@ -836,7 +836,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center min-h-[44px] px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs transition whitespace-nowrap"
+              className="inline-flex items-center min-h-[44px] px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-md shadow-xs transition whitespace-nowrap"
             >
               Sign In
             </Link>
@@ -847,12 +847,12 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
       {/* ================= MODAL 1: SEARCH / COMMAND PALETTE ================= */}
       {showSearchModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 p-4"
+          className="fixed inset-0 z-50 bg-slate-950/70 flex items-start justify-center pt-16 sm:pt-24 p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowSearchModal(false);
           }}
         >
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 rounded-lg max-w-xl w-full shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
             <form onSubmit={handleSearchSubmit} className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center space-x-3">
               <Search className="w-5 h-5 text-brand-600 dark:text-brand-400 shrink-0" />
               <input
@@ -867,7 +867,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
               <button
                 type="button"
                 onClick={() => setShowSearchModal(false)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                 aria-label="Close search modal"
               >
                 <X className="w-4 h-4" />
@@ -890,9 +890,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/citizen/report");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-red-50 dark:hover:bg-red-950/40 text-xs text-red-900 dark:text-red-300 font-bold transition group"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-red-50 dark:hover:bg-red-950/40 text-xs text-red-900 dark:text-red-300 font-bold transition group"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
                       <AlertTriangle className="w-4 h-4" />
                     </div>
                     <div>
@@ -907,9 +907,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/citizen/track");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
                       <Compass className="w-4 h-4" />
                     </div>
                     <div>
@@ -924,9 +924,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/citizen/alerts");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                       <Bell className="w-4 h-4" />
                     </div>
                     <div>
@@ -941,9 +941,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/citizen/resources");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                       <LifeBuoy className="w-4 h-4" />
                     </div>
                     <div>
@@ -962,9 +962,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/volunteer/map");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
@@ -979,9 +979,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/volunteer");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
                       <CheckSquare className="w-4 h-4" />
                     </div>
                     <div>
@@ -996,9 +996,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/volunteer/history");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
@@ -1017,9 +1017,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/coordinator/incidents");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
                       <AlertTriangle className="w-4 h-4" />
                     </div>
                     <div>
@@ -1034,9 +1034,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/coordinator/resources");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
                       <Building2 className="w-4 h-4" />
                     </div>
                     <div>
@@ -1051,9 +1051,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/coordinator/analytics");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
                       <Activity className="w-4 h-4" />
                     </div>
                     <div>
@@ -1072,9 +1072,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/admin/reports");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 flex items-center justify-center shrink-0">
                       <FileText className="w-4 h-4" />
                     </div>
                     <div>
@@ -1089,9 +1089,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/admin/users");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
                       <User className="w-4 h-4" />
                     </div>
                     <div>
@@ -1106,9 +1106,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/admin/settings");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
                       <Sliders className="w-4 h-4" />
                     </div>
                     <div>
@@ -1123,9 +1123,9 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                       setShowSearchModal(false);
                       router.push("/admin/audit");
                     }}
-                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
+                    className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-left hover:bg-slate-100 dark:hover:bg-slate-800 text-xs text-slate-800 dark:text-slate-100 font-bold transition"
                   >
-                    <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
                       <Shield className="w-4 h-4" />
                     </div>
                     <div>
@@ -1143,26 +1143,26 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
       {/* ================= MODAL 2: OFFICIAL EMERGENCY HOTLINES ================= */}
       {showEmergencyModal && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowEmergencyModal(false);
           }}
         >
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative border border-red-100 dark:border-red-900/50 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-slate-900 rounded-lg max-w-md w-full p-6 sm:p-7 shadow-md relative border border-red-100 dark:border-red-900/50 animate-in fade-in zoom-in-95 duration-150">
             <button
               onClick={() => setShowEmergencyModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 transition"
               aria-label="Close hotline modal"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center space-x-3.5 mb-4 pr-10">
-              <div className="w-12 h-12 rounded-2xl bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 flex items-center justify-center shadow-xs shrink-0">
-                <Siren className="w-6 h-6 animate-pulse" />
+              <div className="w-12 h-12 rounded-lg bg-red-100 dark:bg-red-950/80 text-red-600 dark:text-red-400 flex items-center justify-center shadow-xs shrink-0">
+                <Siren className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white leading-tight">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">
                   {locale === "ne" ? "नेपाल आपतकालीन सम्पर्क" : "Nepal Emergency Hotlines"}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
@@ -1171,7 +1171,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
               </div>
             </div>
 
-            <div className="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/90 dark:border-amber-800/60 rounded-2xl text-xs text-amber-950 dark:text-amber-200 mb-5 leading-relaxed">
+            <div className="p-3.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200/90 dark:border-amber-800/60 rounded-lg text-xs text-amber-950 dark:text-amber-200 mb-5 leading-relaxed">
               <strong>{locale === "ne" ? "महत्वपूर्ण सूचना:" : "Critical Public Safety Notice:"}</strong>{" "}
               {locale === "ne"
                 ? "जीवन जोखिममा परेको अवस्थामा सर्वप्रथम स्थानीय सरकारी उद्धारकर्तालाई सम्पर्क गर्नुहोस्। सहयोग एआई समन्वयमा मद्दत गर्दछ, सरकारी उद्धारकर्ताको विकल्प होइन।"
@@ -1181,7 +1181,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
             {/* The 3 Verified Official Nepal Hotlines */}
             <div className="space-y-3">
               {/* Nepal Police: 100 */}
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-50/30 dark:hover:bg-brand-950/30 transition">
+              <div className="flex items-center justify-between p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 hover:bg-brand-50/30 dark:hover:bg-brand-950/30 transition">
                 <div>
                   <div className="flex items-center space-x-1.5">
                     <Shield className="w-4 h-4 text-brand-600 dark:text-brand-400" />
@@ -1196,14 +1196,14 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => handleCopy("100")}
-                    className="min-h-[40px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-white dark:hover:bg-slate-800 text-xs font-bold border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shadow-2xs"
+                    className="min-h-[40px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white dark:hover:bg-slate-800 text-xs font-bold border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shadow-2xs"
                     title="Copy number"
                   >
                     {copiedNum === "100" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : "Copy"}
                   </button>
                   <a
                     href="tel:100"
-                    className="min-h-[40px] inline-flex items-center px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-mono font-black text-sm rounded-xl shadow-xs transition"
+                    className="min-h-[40px] inline-flex items-center px-4 py-2 bg-brand-600 hover:bg-brand-700 dark:hover:bg-brand-500 text-white font-mono font-bold text-sm rounded-md shadow-xs transition"
                   >
                     100
                   </a>
@@ -1211,7 +1211,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
               </div>
 
               {/* Fire Service: 101 */}
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-red-300 dark:hover:border-red-700 hover:bg-red-50/30 dark:hover:bg-red-950/30 transition">
+              <div className="flex items-center justify-between p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-red-300 dark:hover:border-red-700 hover:bg-red-50/30 dark:hover:bg-red-950/30 transition">
                 <div>
                   <div className="flex items-center space-x-1.5">
                     <Flame className="w-4 h-4 text-red-600 dark:text-red-400" />
@@ -1226,14 +1226,14 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => handleCopy("101")}
-                    className="min-h-[40px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-white dark:hover:bg-slate-800 text-xs font-bold border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shadow-2xs"
+                    className="min-h-[40px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white dark:hover:bg-slate-800 text-xs font-bold border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shadow-2xs"
                     title="Copy number"
                   >
                     {copiedNum === "101" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : "Copy"}
                   </button>
                   <a
                     href="tel:101"
-                    className="min-h-[40px] inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white font-mono font-black text-sm rounded-xl shadow-xs transition"
+                    className="min-h-[40px] inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 dark:hover:bg-red-500 text-white font-mono font-bold text-sm rounded-md shadow-xs transition"
                   >
                     101
                   </a>
@@ -1241,7 +1241,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
               </div>
 
               {/* Ambulance: 102 */}
-              <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition">
+              <div className="flex items-center justify-between p-3.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/30 transition">
                 <div>
                   <div className="flex items-center space-x-1.5">
                     <LifeBuoy className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -1256,14 +1256,14 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
                 <div className="flex items-center space-x-2">
                   <button
                     onClick={() => handleCopy("102")}
-                    className="min-h-[40px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-xl hover:bg-white dark:hover:bg-slate-800 text-xs font-bold border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shadow-2xs"
+                    className="min-h-[40px] px-2.5 py-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-md hover:bg-white dark:hover:bg-slate-800 text-xs font-bold border border-transparent hover:border-slate-200 dark:hover:border-slate-700 shadow-2xs"
                     title="Copy number"
                   >
                     {copiedNum === "102" ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : "Copy"}
                   </button>
                   <a
                     href="tel:102"
-                    className="min-h-[40px] inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-black text-sm rounded-xl shadow-xs transition"
+                    className="min-h-[40px] inline-flex items-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-bold text-sm rounded-md shadow-xs transition"
                   >
                     102
                   </a>
@@ -1274,7 +1274,7 @@ export default function Navbar({ onToggleSidebar, title = "Sahayog AI" }) {
             <div className="mt-6 text-center">
               <button
                 onClick={() => setShowEmergencyModal(false)}
-                className="w-full min-h-[44px] py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition"
+                className="w-full min-h-[44px] py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-md transition"
               >
                 {locale === "ne" ? "बन्द गर्नुहोस्" : "Dismiss"}
               </button>
