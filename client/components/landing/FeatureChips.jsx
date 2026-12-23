@@ -41,13 +41,13 @@ export default function FeatureChips() {
           {chips.map((chip, idx) => (
             <div
               key={idx}
-              className={`p-4 rounded-2xl border ${chip.bg} transition-all duration-150 hover:shadow-xs flex items-start space-x-3.5`}
+              className={`p-4 rounded-lg border ${chip.bg} transition-all duration-150 hover:shadow-xs flex items-start space-x-3.5`}
             >
-              <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 shadow-xs shrink-0 mt-0.5">
+              <div className="p-2.5 rounded-md bg-white dark:bg-slate-900 shadow-xs shrink-0 mt-0.5">
                 {chip.icon}
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-slate-100 leading-snug">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug">
                   {chip.title}
                 </h4>
                 <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
