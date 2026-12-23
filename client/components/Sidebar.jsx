@@ -118,11 +118,10 @@ export default function Sidebar({ isOpen, onClose }) {
 
   return (
     <>
-      {/* Mobile Backdrop */}
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/50 md:hidden"
         />
       )}
 
@@ -133,10 +132,9 @@ export default function Sidebar({ isOpen, onClose }) {
         }`}
       >
         <div>
-          {/* Logo / Header */}
           <div className="h-16 flex items-center px-6 border-b border-slate-800">
             <Link href="/" className="flex items-center space-x-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-brand flex items-center justify-center font-black text-white text-lg shadow-sm">
+              <div className="w-9 h-9 rounded-md bg-gradient-brand flex items-center justify-center font-bold text-white text-lg shadow-sm">
                 S
               </div>
               <div>
@@ -149,8 +147,6 @@ export default function Sidebar({ isOpen, onClose }) {
               </div>
             </Link>
           </div>
-
-          {/* User Role Badge Banner */}
           <div className="px-6 py-3.5 bg-slate-800/60 border-b border-slate-800">
             <div className="flex items-center justify-between">
               <span className="text-xs text-slate-400 font-medium capitalize">
@@ -172,8 +168,6 @@ export default function Sidebar({ isOpen, onClose }) {
               {user.full_name}
             </p>
           </div>
-
-          {/* Nav Items */}
           <nav className="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -186,7 +180,7 @@ export default function Sidebar({ isOpen, onClose }) {
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+                  className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition ${
                     isActive
                       ? "bg-brand-600 text-white shadow-sm"
                       : item.highlight
@@ -207,7 +201,7 @@ export default function Sidebar({ isOpen, onClose }) {
                   {typeof item.badge === "number" && (
                     <span
                       aria-label={`${item.badge} pending`}
-                      className={`ml-auto px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
+                      className={`ml-auto px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                         isActive
                           ? "bg-white/20 text-white"
                           : item.badge > 0
@@ -230,7 +224,7 @@ export default function Sidebar({ isOpen, onClose }) {
           <Link
             href="/donate"
             onClick={onClose}
-            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-emerald-400 hover:bg-emerald-950/40 hover:text-emerald-300 transition border border-emerald-500/20 bg-emerald-500/5 mb-2"
+            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-md text-sm font-medium text-emerald-400 hover:bg-emerald-950/40 hover:text-emerald-300 transition border border-emerald-500/20 bg-emerald-500/5 mb-2"
           >
             <HeartHandshake className="w-4 h-4" />
             <span>Donate to Relief Fund</span>
@@ -240,7 +234,7 @@ export default function Sidebar({ isOpen, onClose }) {
               onClose();
               logout();
             }}
-            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-400 hover:bg-red-950/40 hover:text-red-400 transition"
+            className="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-md text-sm font-medium text-slate-400 hover:bg-red-950/40 hover:text-red-400 transition"
           >
             <LogOut className="w-4 h-4" />
             <span>{t("nav.logout")}</span>
