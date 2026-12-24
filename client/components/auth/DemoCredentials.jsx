@@ -27,7 +27,7 @@ const DEMO_ACCOUNTS = [
 
 export default function DemoCredentials({ onFill }) {
   return (
-    <div className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 text-xs">
+    <div className="bg-slate-800/80 border border-slate-700/80 rounded-lg p-4 text-xs">
       <p className="font-bold text-slate-300 uppercase tracking-wider text-[11px] mb-2">
         Demo Credentials — Anamika Limbu (Click to fill):
       </p>
