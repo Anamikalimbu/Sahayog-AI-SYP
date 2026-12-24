@@ -49,15 +49,15 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
   return (
     <section
       aria-label={t("analytics.table_title")}
-      className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
+      className="p-5 sm:p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200/70 dark:border-brand-800">
+          <div className="p-2 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 border border-brand-200/70 dark:border-brand-800">
             <Users className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
               {t("analytics.table_title")}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -71,7 +71,7 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
       </div>
 
       {sortedRows.length === 0 ? (
-        <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/40 rounded-xl border border-slate-200/70 dark:border-slate-800">
+        <div className="py-10 text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/40 rounded-md border border-slate-200/70 dark:border-slate-800">
           {t("analytics.no_volunteer_tasks")}
         </div>
       ) : (
@@ -83,7 +83,7 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
                   <button
                     type="button"
                     onClick={() => handleSort("name")}
-                    className="inline-flex items-center gap-1.5 font-extrabold hover:text-brand-600 dark:hover:text-brand-400 transition"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-brand-600 dark:hover:text-brand-400 transition"
                   >
                     <span>{t("analytics.col_volunteer")}</span>
                     <SortIcon col="name" />
@@ -93,7 +93,7 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
                   <button
                     type="button"
                     onClick={() => handleSort("open_tasks")}
-                    className="inline-flex items-center gap-1.5 font-extrabold hover:text-brand-600 dark:hover:text-brand-400 transition"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-brand-600 dark:hover:text-brand-400 transition"
                   >
                     <span>{t("analytics.col_open_tasks")}</span>
                     <SortIcon col="open_tasks" />
@@ -103,7 +103,7 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
                   <button
                     type="button"
                     onClick={() => handleSort("completed_tasks")}
-                    className="inline-flex items-center gap-1.5 font-extrabold hover:text-brand-600 dark:hover:text-brand-400 transition"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-brand-600 dark:hover:text-brand-400 transition"
                   >
                     <span>{t("analytics.col_completed_tasks")}</span>
                     <SortIcon col="completed_tasks" />
@@ -113,7 +113,7 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
                   <button
                     type="button"
                     onClick={() => handleSort("total_tasks")}
-                    className="inline-flex items-center gap-1.5 font-extrabold hover:text-brand-600 dark:hover:text-brand-400 transition"
+                    className="inline-flex items-center gap-1.5 font-semibold hover:text-brand-600 dark:hover:text-brand-400 transition"
                   >
                     <span>{t("analytics.col_total_tasks")}</span>
                     <SortIcon col="total_tasks" />
@@ -131,12 +131,12 @@ export default function VolunteerWorkloadTable({ rows = [] }) {
                     {row.name}
                   </td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300">
                       {row.open_tasks}
                     </span>
                   </td>
                   <td className="py-3 px-4">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">
                       {row.completed_tasks}
                     </span>
                   </td>
