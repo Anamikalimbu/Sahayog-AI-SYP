@@ -128,11 +128,11 @@ export function ReportsTrendChart({ title, data = [], xLabel, yLabel }) {
   return (
     <section
       aria-label={title}
-      className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs"
+      className="p-5 sm:p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
+          <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
             {title}
           </h3>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -282,12 +282,12 @@ export function CategoryBarChart({
   return (
     <section
       aria-label={title}
-      className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between"
+      className="p-5 sm:p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
               {title}
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -330,7 +330,7 @@ export function CategoryBarChart({
                       <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${style.dot}`} />
                       <span className="truncate">{item.label}</span>
                     </span>
-                    <span className="font-extrabold text-slate-900 dark:text-slate-100 shrink-0">
+                    <span className="font-semibold text-slate-900 dark:text-slate-100 shrink-0">
                       {item.count}{" "}
                       <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
                         ({sharePct}%)
@@ -372,12 +372,12 @@ export function StatusStackedChart({ title, items = [], axisLabel, countLabel })
   return (
     <section
       aria-label={title}
-      className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between"
+      className="p-5 sm:p-6 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100">
               {title}
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -401,7 +401,7 @@ export function StatusStackedChart({ title, items = [], axisLabel, countLabel })
             <div
               role="img"
               aria-label={`${title}: ${safeItems.map((i) => `${i.label} ${i.count}`).join(", ")}`}
-              className="w-full h-7 rounded-xl overflow-hidden flex bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              className="w-full h-7 rounded-md overflow-hidden flex bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
             >
               {safeItems
                 .filter((i) => i.count > 0)
@@ -437,7 +437,7 @@ export function StatusStackedChart({ title, items = [], axisLabel, countLabel })
                       <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${style.dot}`} />
                       <span className="truncate">{item.label}</span>
                     </span>
-                    <span className="font-extrabold text-slate-900 dark:text-slate-100">
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">
                       {item.count}
                     </span>
                   </div>
