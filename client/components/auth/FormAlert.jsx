@@ -17,7 +17,7 @@ export default function FormAlert({
   return (
     <div
       role="alert"
-      className="mb-6 p-4 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded-xl flex items-start justify-between gap-3 text-sm text-red-700 dark:text-red-300"
+      className="mb-6 p-4 bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 rounded-md flex items-start justify-between gap-3 text-sm text-red-700 dark:text-red-300"
     >
       <div className="flex items-start space-x-3 min-w-0">
         <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5 text-red-500 dark:text-red-400" />
