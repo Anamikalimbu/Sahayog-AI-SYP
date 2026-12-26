@@ -81,9 +81,9 @@ export default function GoogleAuthModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="google-modal-title"
-      className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
     >
-      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95">
+      <div className="bg-white dark:bg-slate-900 rounded-lg max-w-sm w-full p-6 shadow-md border border-slate-200 dark:border-slate-800 animate-in fade-in zoom-in-95">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
@@ -162,14 +162,14 @@ export default function GoogleAuthModal({
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="w-1/2 min-h-[44px] py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
+              className="w-1/2 min-h-[44px] py-2 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-md text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-1/2 min-h-[44px] py-2 bg-gradient-brand hover:bg-gradient-brand-strong text-white rounded-xl text-xs font-bold transition flex items-center justify-center space-x-1.5 disabled:opacity-70"
+              className="w-1/2 min-h-[44px] py-2 bg-gradient-brand hover:bg-gradient-brand-strong text-white rounded-md text-xs font-bold transition flex items-center justify-center space-x-1.5 disabled:opacity-70"
             >
               {loading ? (
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
