@@ -38,7 +38,7 @@ export default function EmergencyBanner({ emergencyContacts = [] }) {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-1.5 bg-slate-950 hover:bg-slate-900 active:bg-slate-800 text-amber-400 text-xs font-extrabold rounded-xl shadow-xs transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 focus:ring-offset-amber-500 min-h-[38px]"
+              className="inline-flex items-center justify-center space-x-1.5 px-3.5 py-1.5 bg-slate-950 hover:bg-slate-900 active:bg-slate-800 text-amber-400 text-xs font-semibold rounded-md shadow-xs transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 focus:ring-offset-amber-500 min-h-[38px]"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span>{t("app.emergency_numbers") || "Emergency Numbers"}</span>
