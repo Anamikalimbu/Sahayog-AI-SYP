@@ -74,7 +74,7 @@ export default function RoleSelector({
               disabled={disabled}
               onClick={() => onChange(opt.value)}
               onKeyDown={handleKeyDown}
-              className={`relative min-h-[44px] p-3.5 rounded-xl border text-left transition flex items-start space-x-3 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 disabled:cursor-not-allowed ${
+              className={`relative min-h-[44px] p-3.5 rounded-md border text-left transition flex items-start space-x-3 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-60 disabled:cursor-not-allowed ${
                 isSelected
                   ? "border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-950/40 ring-1 ring-brand-600/20"
                   : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800/50"
