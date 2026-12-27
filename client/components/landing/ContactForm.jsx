@@ -68,10 +68,9 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
-      {/* Feedback Toast */}
       {feedback && (
         <div
-          className={`p-3.5 rounded-2xl flex items-start space-x-2 text-xs font-semibold ${
+          className={`p-3.5 rounded-lg flex items-start space-x-2 text-xs font-semibold ${
             feedback.type === "success"
               ? "bg-emerald-50 text-emerald-900 border border-emerald-200"
               : "bg-red-50 text-red-900 border border-red-200"
@@ -114,7 +113,7 @@ export default function ContactForm() {
             onChange={(e) => setName(e.target.value)}
             placeholder={t("landing.contact_name") + " *"}
             disabled={submitting}
-            className={`w-full px-4 py-2.5 rounded-xl border text-xs bg-slate-900/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition ${
+            className={`w-full px-4 py-2.5 rounded-md border text-xs bg-slate-900/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition ${
               errors.name ? "border-red-500" : "border-slate-700"
             }`}
           />
@@ -134,7 +133,7 @@ export default function ContactForm() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t("landing.contact_email") + " *"}
             disabled={submitting}
-            className={`w-full px-4 py-2.5 rounded-xl border text-xs bg-slate-900/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition ${
+            className={`w-full px-4 py-2.5 rounded-md border text-xs bg-slate-900/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition ${
               errors.email ? "border-red-500" : "border-slate-700"
             }`}
           />
@@ -156,7 +155,7 @@ export default function ContactForm() {
           onChange={(e) => setMessage(e.target.value)}
           placeholder={t("landing.contact_message") + " *"}
           disabled={submitting}
-          className={`w-full px-4 py-2.5 rounded-xl border text-xs bg-slate-900/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition resize-none ${
+          className={`w-full px-4 py-2.5 rounded-md border text-xs bg-slate-900/60 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 transition resize-none ${
             errors.message ? "border-red-500" : "border-slate-700"
           }`}
         />
@@ -169,7 +168,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 active:bg-brand-700 text-white font-extrabold text-xs transition shadow-sm flex items-center justify-center space-x-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-brand-500"
+        className="w-full sm:w-auto px-6 py-2.5 rounded-md bg-brand-600 hover:bg-brand-500 active:bg-brand-700 text-white font-semibold text-xs transition shadow-sm flex items-center justify-center space-x-2 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-brand-500"
       >
         {submitting ? (
           <>
