@@ -62,14 +62,13 @@ export default function WhoItsFor() {
       aria-labelledby="who-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">
             Platform Roles
           </span>
           <h2
             id="who-heading"
-            className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white mt-1.5 tracking-tight"
+            className="text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white mt-1.5 tracking-tight"
           >
             {t("landing.who_title")}
           </h2>
@@ -83,11 +82,11 @@ export default function WhoItsFor() {
           {roles.map((role) => (
             <div
               key={role.id}
-              className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+              className="bg-white dark:bg-slate-900 rounded-lg p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-2xs">
+                  <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-2xs">
                     {role.icon}
                   </div>
                   <span
@@ -97,7 +96,7 @@ export default function WhoItsFor() {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
                   {role.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed min-h-[48px]">
