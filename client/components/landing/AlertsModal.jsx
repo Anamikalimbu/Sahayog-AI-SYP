@@ -41,7 +41,7 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
     const l = (level || "").toLowerCase();
     if (l === "critical") {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800 uppercase">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800 uppercase">
           <ShieldAlert className="w-3.5 h-3.5" />
           <span>Critical</span>
         </span>
@@ -49,14 +49,14 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
     }
     if (l === "warning") {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase">
           <AlertTriangle className="w-3.5 h-3.5" />
           <span>Warning</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 uppercase">
+      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 uppercase">
         <Info className="w-3.5 h-3.5" />
         <span>Info</span>
       </span>
@@ -65,7 +65,7 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="all-alerts-title"
@@ -75,16 +75,15 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
     >
       <div
         ref={modalRef}
-        className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh]"
+        className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-lg shadow-md border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col max-h-[85vh]"
       >
-        {/* Modal Header */}
         <div className="bg-slate-900 dark:bg-slate-950 text-white p-5 sm:p-6 flex items-center justify-between shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-brand-600 rounded-2xl shadow-sm text-white">
+            <div className="p-2.5 bg-brand-600 rounded-lg shadow-sm text-white">
               <BellRing className="w-5 h-5" />
             </div>
             <div>
-              <h3 id="all-alerts-title" className="text-lg font-black tracking-tight">
+              <h3 id="all-alerts-title" className="text-lg font-bold tracking-tight">
                 {t("landing.alerts_title")}
               </h3>
               <p className="text-xs text-slate-400">
@@ -96,13 +95,11 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
             type="button"
             onClick={onClose}
             aria-label="Close alerts dialog"
-            className="p-2 text-slate-400 hover:text-white rounded-xl transition hover:bg-slate-800"
+            className="p-2 text-slate-400 hover:text-white rounded-md transition hover:bg-slate-800"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
-
-        {/* Filter Input */}
         <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 shrink-0">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -111,12 +108,10 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
               value={districtFilter}
               onChange={(e) => setDistrictFilter(e.target.value)}
               placeholder="Filter by district (e.g. Sunsari, Sindhupalchok, Morang)..."
-              className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-md text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
         </div>
-
-        {/* Alerts List */}
         <div className="p-4 sm:p-6 overflow-y-auto space-y-3.5">
           {filteredAlerts.length === 0 ? (
             <div className="py-12 text-center text-slate-400 dark:text-slate-500 text-xs font-semibold">
@@ -126,7 +121,7 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
             filteredAlerts.map((alert) => (
               <div
                 key={alert.id}
-                className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 transition-shadow hover:shadow-xs space-y-2"
+                className="p-4 sm:p-5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 transition-shadow hover:shadow-xs space-y-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
@@ -143,7 +138,7 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
                   </span>
                 </div>
 
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {locale === "ne" ? alert.title_ne || alert.title : alert.title}
                 </h4>
 
@@ -158,13 +153,11 @@ export default function AlertsModal({ isOpen, onClose, alerts = [] }) {
             ))
           )}
         </div>
-
-        {/* Modal Footer */}
         <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 dark:hover:bg-brand-500 transition"
+            className="px-5 py-2 rounded-md text-xs font-bold bg-brand-600 text-white hover:bg-brand-700 dark:hover:bg-brand-500 transition"
           >
             Close
           </button>
