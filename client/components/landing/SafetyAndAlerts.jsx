@@ -111,7 +111,7 @@ export default function SafetyAndAlerts() {
     const l = (level || "").toLowerCase();
     if (l === "critical") {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800 uppercase">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 dark:bg-red-950/70 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800 uppercase">
           <ShieldAlert className="w-3 h-3" />
           <span>Critical</span>
         </span>
@@ -119,14 +119,14 @@ export default function SafetyAndAlerts() {
     }
     if (l === "warning") {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 uppercase">
           <AlertTriangle className="w-3 h-3" />
           <span>Warning</span>
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 uppercase">
+      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 uppercase">
         <Info className="w-3 h-3" />
         <span>Info</span>
       </span>
@@ -149,16 +149,15 @@ export default function SafetyAndAlerts() {
         {/* Two Columns Grid matching wireframe */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* LEFT COLUMN: Safety Tips Checklist */}
-          <div className="bg-slate-50/70 dark:bg-slate-800/50 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 rounded-lg p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div>
-              {/* Header */}
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center space-x-2.5">
-                  <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800 shadow-2xs">
+                  <div className="p-2.5 rounded-md bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800 shadow-2xs">
                     <CheckSquare className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                    <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
                       {t("landing.safety_title")}
                     </h3>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">
@@ -191,7 +190,7 @@ export default function SafetyAndAlerts() {
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedHazard(tab.id)}
-                    className={`inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    className={`inline-flex items-center space-x-1 px-3 py-1.5 rounded-md text-xs font-bold transition ${
                       selectedHazard === tab.id
                         ? "bg-brand-600 text-white shadow-xs"
                         : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700"
@@ -207,7 +206,7 @@ export default function SafetyAndAlerts() {
               {loadingTips ? (
                 <div className="space-y-3 py-4">
                   {[1, 2, 3, 4].map((n) => (
-                    <div key={n} className="h-14 bg-slate-200/60 dark:bg-slate-700/60 rounded-2xl animate-pulse" />
+                    <div key={n} className="h-14 bg-slate-200/60 dark:bg-slate-700/60 rounded-lg" />
                   ))}
                 </div>
               ) : (
@@ -218,7 +217,7 @@ export default function SafetyAndAlerts() {
                       <div
                         key={tip.id}
                         onClick={() => toggleTip(tip.id)}
-                        className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start space-x-3 select-none ${
+                        className={`p-3.5 rounded-lg border transition-all cursor-pointer flex items-start space-x-3 select-none ${
                           isChecked
                             ? "bg-emerald-50/70 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200"
                             : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-800 dark:text-slate-200 shadow-2xs"
@@ -252,16 +251,15 @@ export default function SafetyAndAlerts() {
           </div>
 
           {/* RIGHT COLUMN: Recent Alerts */}
-          <div className="bg-slate-50/70 dark:bg-slate-800/50 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
+          <div className="bg-slate-50/70 dark:bg-slate-800/50 rounded-lg p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between">
             <div>
-              {/* Header */}
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center space-x-2.5">
-                  <div className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800 shadow-2xs">
+                  <div className="p-2.5 rounded-md bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800 shadow-2xs">
                     <BellRing className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                    <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
                       {t("landing.alerts_title")}
                     </h3>
                     <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">
@@ -279,12 +277,10 @@ export default function SafetyAndAlerts() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-
-              {/* Alerts List */}
               {loadingAlerts ? (
                 <div className="space-y-3 py-4">
                   {[1, 2, 3].map((n) => (
-                    <div key={n} className="h-20 bg-slate-200/60 dark:bg-slate-700/60 rounded-2xl animate-pulse" />
+                    <div key={n} className="h-20 bg-slate-200/60 dark:bg-slate-700/60 rounded-lg" />
                   ))}
                 </div>
               ) : alerts.length === 0 ? (
@@ -296,7 +292,7 @@ export default function SafetyAndAlerts() {
                   {alerts.slice(0, 3).map((alert) => (
                     <div
                       key={alert.id}
-                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs hover:border-slate-300 dark:hover:border-slate-600 transition space-y-1.5"
+                      className="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs hover:border-slate-300 dark:hover:border-slate-600 transition space-y-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center space-x-2">
@@ -313,7 +309,7 @@ export default function SafetyAndAlerts() {
                         </span>
                       </div>
 
-                      <h4 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
+                      <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         {locale === "ne" ? alert.title_ne || alert.title : alert.title}
                       </h4>
 
