@@ -33,10 +33,10 @@ export default function Footer() {
           {/* Brand & Mission Statement (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
             <Link href="/" className="inline-flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-brand flex items-center justify-center font-black text-xl text-white shadow-md">
+              <div className="w-10 h-10 rounded-md bg-gradient-brand flex items-center justify-center font-bold text-xl text-white shadow-md">
                 S
               </div>
-              <span className="text-xl font-extrabold text-white tracking-tight">
+              <span className="text-xl font-semibold text-white tracking-tight">
                 Sahayog <span className="text-brand-400">AI</span>
               </span>
             </Link>
@@ -44,8 +44,6 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
               {t("landing.footer_desc")}
             </p>
-
-            {/* Quick Navigation Links */}
             <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-400">
               <a
                 href="#about"
@@ -70,9 +68,9 @@ export default function Footer() {
           </div>
 
           {/* Contact Us Form Block (7 cols) matching wireframe */}
-          <div className="lg:col-span-7 bg-slate-900/50 p-6 sm:p-7 rounded-3xl border border-slate-800">
+          <div className="lg:col-span-7 bg-slate-900/50 p-6 sm:p-7 rounded-lg border border-slate-800">
             <div className="mb-4">
-              <h3 className="text-sm font-extrabold text-white tracking-wider uppercase">
+              <h3 className="text-sm font-semibold text-white tracking-wider uppercase">
                 {t("landing.contact_title")}
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
