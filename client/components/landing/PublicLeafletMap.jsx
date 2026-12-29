@@ -30,7 +30,7 @@ const createSeverityIcon = (severity) => {
 
   const html = `
     <div class="relative flex items-center justify-center cursor-pointer group" style="width: 32px; height: 32px;">
-      <div class="w-7 h-7 ${bgColor} ${shapeClass} shadow-md flex items-center justify-center text-[10px] font-black text-white transform transition-transform group-hover:scale-125">
+      <div class="w-7 h-7 ${bgColor} ${shapeClass} shadow-md flex items-center justify-center text-[10px] font-bold text-white transition-transform">
         <span class="${sev === 'critical' ? '-rotate-45' : ''}">${label}</span>
       </div>
     </div>
@@ -169,7 +169,7 @@ export default function PublicLeafletMap({ features = [], height = "440px" }) {
   }, [features, locale]);
 
   return (
-    <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-slate-100 dark:bg-slate-900">
+    <div className="relative rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm bg-slate-100 dark:bg-slate-900">
       <div
         ref={mapContainerRef}
         style={{ height }}
@@ -179,8 +179,8 @@ export default function PublicLeafletMap({ features = [], height = "440px" }) {
       />
 
       {/* Map Legend Overlay */}
-      <div className="absolute bottom-3 left-3 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs p-2.5 sm:p-3 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 pointer-events-auto">
-        <div className="font-extrabold text-[11px] text-slate-900 dark:text-white mb-1.5 uppercase tracking-wider">
+      <div className="absolute bottom-3 left-3 z-20 bg-white/95 dark:bg-slate-900/95 p-2.5 sm:p-3 rounded-lg shadow-md border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 pointer-events-auto">
+        <div className="font-semibold text-[11px] text-slate-900 dark:text-white mb-1.5 uppercase tracking-wider">
           {locale === "ne" ? "विपद् संकेत" : "Incident Severity Legend"}
         </div>
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px]">
@@ -208,7 +208,7 @@ export default function PublicLeafletMap({ features = [], height = "440px" }) {
 
       {/* Scroll wheel helper badge */}
       {!scrollEnabled && (
-        <div className="absolute top-3 right-3 z-20 bg-slate-900/70 text-white text-[10px] px-2.5 py-1 rounded-lg backdrop-blur-xs pointer-events-none hidden sm:block">
+        <div className="absolute top-3 right-3 z-20 bg-slate-900/70 text-white text-[10px] px-2.5 py-1 rounded-lg pointer-events-none hidden sm:block">
           Click map to enable zoom
         </div>
       )}
