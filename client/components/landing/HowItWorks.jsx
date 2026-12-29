@@ -41,14 +41,13 @@ export default function HowItWorks() {
       aria-labelledby="how-it-works-heading"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span className="text-xs font-bold text-brand-600 dark:text-brand-400 tracking-wider uppercase">
             Transparent Workflow
           </span>
           <h2
             id="how-it-works-heading"
-            className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white mt-1.5 tracking-tight"
+            className="text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white mt-1.5 tracking-tight"
           >
             {t("landing.how_it_works_title")}
           </h2>
@@ -69,20 +68,20 @@ export default function HowItWorks() {
             {steps.map((step, idx) => (
               <div
                 key={step.number}
-                className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-col justify-between"
+                className="bg-white dark:bg-slate-900 rounded-lg p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition-shadow duration-200 flex flex-col justify-between"
               >
                 <div>
                   {/* Step Number Circle + Icon */}
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/70 border border-brand-200/80 dark:border-brand-800 flex items-center justify-center font-black text-brand-700 dark:text-brand-300 text-lg shadow-xs">
+                    <div className="w-12 h-12 rounded-lg bg-brand-50 dark:bg-brand-950/70 border border-brand-200/80 dark:border-brand-800 flex items-center justify-center font-bold text-brand-700 dark:text-brand-300 text-lg shadow-xs">
                       {step.number}
                     </div>
-                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
+                    <div className="p-2.5 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700">
                       {step.icon}
                     </div>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                  <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
                     {step.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
