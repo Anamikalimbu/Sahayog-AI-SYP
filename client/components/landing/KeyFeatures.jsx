@@ -79,7 +79,7 @@ export default function KeyFeatures() {
           </span>
           <h2
             id="features-heading"
-            className="text-2xl sm:text-4xl font-black text-slate-950 dark:text-white mt-1.5 tracking-tight"
+            className="text-2xl sm:text-4xl font-bold text-slate-950 dark:text-white mt-1.5 tracking-tight"
           >
             {t("landing.features_title")}
           </h2>
@@ -95,12 +95,12 @@ export default function KeyFeatures() {
             return (
               <div
                 key={feat.id}
-                className="bg-slate-50/70 dark:bg-slate-800/50 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 transition-all duration-200 flex flex-col justify-between shadow-xs hover:shadow-md cursor-pointer group"
+                className="bg-slate-50/70 dark:bg-slate-800/50 rounded-lg p-6 sm:p-8 border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-700 transition-all duration-200 flex flex-col justify-between shadow-xs hover:shadow-md cursor-pointer group"
                 onClick={() => toggleCard(feat.id)}
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-xs group-hover:scale-105 transition-transform">
+                    <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-700 shadow-xs transition-transform">
                       {feat.icon}
                     </div>
                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${feat.tagColor}`}>
@@ -108,7 +108,7 @@ export default function KeyFeatures() {
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
+                  <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight leading-snug">
                     {feat.title}
                   </h3>
 
@@ -128,7 +128,7 @@ export default function KeyFeatures() {
 
                   {/* Expandable Detail Section */}
                   {isExpanded && (
-                    <div className="mt-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-brand-200/80 dark:border-brand-800 text-xs text-slate-600 dark:text-slate-300 animate-in fade-in duration-150">
+                    <div className="mt-4 p-4 rounded-lg bg-white dark:bg-slate-900 border border-brand-200/80 dark:border-brand-800 text-xs text-slate-600 dark:text-slate-300 animate-in fade-in duration-150">
                       <div className="flex items-center space-x-1.5 font-bold text-brand-900 dark:text-brand-300 mb-1">
                         <Sparkles className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />
                         <span>System Architecture Detail</span>
