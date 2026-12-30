@@ -9,7 +9,10 @@ The project contains a Next.js frontend and a FastAPI backend with a PostgreSQL/
 - Citizen incident reporting with crisis type, location, people affected, needs, media, and offline draft support
 - AI-assisted extraction, explainable incident priority scoring, duplicate rationale, and coordinator AI feedback analytics
 - Chronological incident timeline for coordinators (full actor roles) and citizen tracking (`SG-xxxx`, anonymized)
-- Public coordinate-snapped crisis map and public safety alerts
+- Public coordinate-snapped crisis map and admin-verified public safety alerts
+- Automated hazard alert ingestion pipeline (`MockFloodSource` + pluggable `BipadSource`/`DhmSource` stubs) that creates draft-only alerts reviewed via `/admin/alerts/pending` before publishing
+- SQL-aggregated Response Performance Analytics (`/analytics/summary`, `/coordinator/analytics`, `/admin/analytics`) with interactive accessible charts, sortable volunteer workload table, URL-synced filters, and CSV export
+- Installable Progressive Web App (PWA) with dynamic manifest, versioned service worker caching, `/offline` fallback page, exponential-backoff offline report queue, and logout cache clearing
 - Coordinator dashboards for verification, duplicate detection, department assignment, task dispatch, and single-page A4 Situation Report PDF/CSV export
 - Volunteer dashboards for assigned missions, status updates, and evidence uploads
 - Guided Demo Mode with one-click role logins, a dismissible 4-step tour banner, and admin demo data reset
@@ -136,6 +139,7 @@ Copy `.env.example` to `.env` and update values for your environment. Important 
 - `JWT_SECRET` and token expiration settings - authentication security
 - `CORS_ORIGINS` - comma-separated frontend origins
 - `AI_MODE` - `demo`, `gemini`, `openai`, or `anthropic`
+- `ALERT_INGEST_ENABLED` - `true` or `false` (disabled by default; periodic flood telemetry polling into draft alerts)
 - `DEMO_MODE` - `true` or `false` (disabled by default in production; allows `/auth/demo-login` when `true` or `ENVIRONMENT=development`)
 - `LLM_API_KEY` / `GEMINI_API_KEY` - external LLM credentials
 - `PAYMENT_MODE` - `mock`, `sandbox`, or `live`
@@ -165,6 +169,13 @@ cd server
 pytest
 ```
 
+Run the frontend unit tests (auth validation & offline PWA sync):
+
+```powershell
+cd client
+npm test
+```
+
 Run the direct API smoke test:
 
 ```powershell
@@ -185,10 +196,10 @@ The API is available under `/api/v1`. Main route groups include:
 - `/volunteers` - volunteer profiles and matching
 - `/tasks` - response task lifecycle
 - `/notifications` - notification and push subscription management
-- `/analytics` - operational statistics, AI accuracy, CSV and PDF SitRep exports
-- `/public` - public incidents, alerts, safety tips, and map data
+- `/analytics` - SQL-aggregated response performance summary (`/analytics/summary`), operational overview, AI accuracy, CSV and PDF SitRep exports
+- `/public` - public incidents, published non-expired alerts, safety tips, and map data
 - `/fund` - campaigns, donations, checkouts, and relief fund ledger
-- `/admin` - system settings, demo data reset, and administration
+- `/admin` - pending hazard alert ingestion/approval/rejection, system settings, demo data reset, and administration
 
 Interactive API documentation is available at http://localhost:8000/docs.
 
