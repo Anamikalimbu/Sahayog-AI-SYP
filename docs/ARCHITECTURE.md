@@ -100,4 +100,5 @@ stateDiagram-v2
 1. **No Autonomous Verification**: AI suggests priority scores and normalized summaries, but every report must be confirmed by a human coordinator.
 2. **No Autonomous Duplicate Merging**: The system detects duplicate candidates using spatial distance (<1km) and trigram similarity, but coordinators inspect the diff and execute the merge.
 3. **No Autonomous Dispatch**: AI ranks volunteers and supplies, but coordinators review directives and issue assignments.
-4. **Official Emergency Disclaimer**: Persistent disclaimer banners and Nepal emergency numbers (100 Police, 101 Fire, 102 Ambulance) remain visible across the UI.
+4. **No Autonomous Alert Publication**: Automated flood telemetry adapters (`MockFloodSource`, with `BipadSource`/`DhmSource` stubs) can only insert `status="draft"` alerts; public endpoints exclusively serve admin-approved, non-expired alerts.
+5. **Official Emergency Disclaimer**: Persistent disclaimer banners and Nepal emergency numbers (100 Police, 101 Fire, 102 Ambulance) remain visible across the UI, including offline and error fallback views.
