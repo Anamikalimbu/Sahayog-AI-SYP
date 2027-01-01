@@ -189,8 +189,8 @@ async def compute_task_prioritization(db: AsyncSession) -> Dict[str, Any]:
 
     for t in tasks:
         inc = t.incident
-        inc_priority = inc.priority_score if inc else 50.0
-        people = inc.people_affected if inc else 5
+        inc_priority = inc.priority_score if inc and inc.priority_score is not None else 50.0
+        people = inc.people_affected if inc and inc.people_affected is not None else 5
         crisis_type = (inc.crisis_type if inc else "other").lower()
         has_vulnerable = len(inc.vulnerable_groups if inc else []) > 0
 
