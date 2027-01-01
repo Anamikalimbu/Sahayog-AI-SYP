@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
             The public situational map renders only verified, active crisis points to prevent false rumors. To safeguard reporter security:
           </p>
           <ul className="list-disc pl-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5">
-            <li>Incident coordinates exposed via <code className="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-slate-800 dark:text-slate-200 font-mono text-xs">/api/v1/public/map</code> are mathematically snapped to a coarse ~500m ($0.005^\circ$) grid. Exact house coordinates are never published publicly.</li>
+            <li>Incident coordinates exposed via <code className="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-slate-800 dark:text-slate-200 font-mono text-xs">/api/v1/public/map</code> are mathematically snapped to a coarse ~500m (0.005°) grid. Exact house coordinates are never published publicly.</li>
             <li>Public map markers show only the crisis type, district, and time elapsed. Personal reporter identities and raw distress notes are excluded from public responses.</li>
           </ul>
         </section>
