@@ -225,7 +225,8 @@
     "contact_success": "Thank you! Your message has been received.",
     "footer_desc": "AI Assisted Community Crisis Intelligence Platform for Nepal. Built as a Second Year Project (SYP) at Itahari International College / London Metropolitan University.",
     "footer_prototype": "Prototype: simulated data for demonstration purposes.",
-    "footer_privacy": "Privacy Policy"
+    "footer_privacy": "Privacy Policy",
+    "footer_terms": "Terms of Service"
   },
   "timeline": {
     "title": "Incident Timeline",
