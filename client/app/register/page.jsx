@@ -420,7 +420,7 @@ export default function RegisterPage() {
                 />
               </div>
 
-              {/* Terms Checkbox (client-side only; Terms text rendered without link because /terms route does not exist) */}
+              {/* Terms Checkbox (client-side only) */}
               <div>
                 <div className="flex items-start space-x-2.5">
                   <input
@@ -454,9 +454,14 @@ export default function RegisterPage() {
                     className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"
                   >
                     {t("auth.terms_prefix")}{" "}
-                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                    <Link
+                      href="/terms"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 underline focus:outline-none focus:ring-2 focus:ring-brand-500 rounded"
+                    >
                       {t("auth.terms_link")}
-                    </span>{" "}
+                    </Link>{" "}
                     {t("auth.terms_and")}{" "}
                     <Link
                       href="/privacy"
