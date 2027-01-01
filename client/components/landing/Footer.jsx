@@ -64,6 +64,10 @@ export default function Footer() {
               <Link href="/privacy" className="hover:text-white transition">
                 {t("landing.footer_privacy")}
               </Link>
+              <span className="text-slate-700">•</span>
+              <Link href="/terms" className="hover:text-white transition">
+                {t("landing.footer_terms")}
+              </Link>
             </div>
           </div>
 
