@@ -112,6 +112,7 @@ Governed by a strict finite state machine (`VALID_TASK_TRANSITIONS`):
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
+| `GET` | `/analytics/summary` | Coordinator / Admin | SQL-aggregated response performance (`?from=&to=&district=`, max 1-year range): totals, status/crisis/district/severity breakdowns, daily trend, time-to-assign avg/median, duplicates merged, volunteer workload |
 | `GET` | `/analytics/overview` | Coordinator | Aggregated KPIs, crisis type, district, and velocity metrics |
 | `GET` | `/analytics/ai-accuracy` | Coordinator | Per-field AI extraction accuracy computed from coordinator feedback |
 | `GET` | `/analytics/export/csv` | Coordinator | Streams official CSV crisis situation report download |
@@ -141,5 +142,9 @@ Full audit-trailed system configuration managed by administrators.
 | `POST` | `/admin/resource-types` | Admin Only | Creates a new configurable resource type (`code`, `name`, `unit`) |
 | `PUT` | `/admin/resource-types/{id}` | Admin Only | Updates or renames an existing resource type |
 | `DELETE` | `/admin/resource-types/{id}` | Admin Only | Deactivates a resource type |
+| `GET` | `/admin/alerts` | Admin Only | Lists hazard alerts filtered by `?status=draft\|published\|rejected` |
+| `POST` | `/admin/alerts/ingest` | Admin Only | Runs `MockFloodSource` hazard ingestion to create draft-only alerts and notify admins (`fetched`, `created`, `skipped`) |
+| `POST` | `/admin/alerts/{id}/approve` | Admin Only | Approves and publishes a draft alert with optional EN/NE copy edits (audited) |
+| `POST` | `/admin/alerts/{id}/reject` | Admin Only | Rejects a draft alert with a required reason (audited; never shown publicly) |
 | `POST` | `/admin/reset-demo-data` | Admin Only (Dev / `DEMO_MODE`) | Safely re-runs database seeding for demo sandbox reset (audited) |
 
